@@ -1,4 +1,4 @@
 [submodule "vendor/xananode-protocol"]
 	path = vendor/xananode-protocol
-	url = https://github.com/kingc95/XanaNode.git
+	url = https://github.com/XanaNode/XanaNode.git
 	branch = main
