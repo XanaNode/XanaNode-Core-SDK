@@ -32,7 +32,23 @@ function walkJsonFiles(rootDir, files = []) {
 }
 
 function isNodeRecord(value) {
-  return isPlainObject(value) && Boolean(value.id && value.title && value.type);
+  return isPlainObject(value) && Boolean((value.id || value.protocol_id || value.protocolId) && value.title && value.type);
+}
+
+// The canonical node text field is `body` (schema:text in the JSON-LD context).
+// Some authored/bundled nodes still carry the legacy `content` alias; fold it into
+// `body` on ingestion so downstream consumers only ever see one field.
+function normalizeNodeBody(node) {
+  if (!isPlainObject(node)) return node;
+  const { content, ...rest } = node;
+  // Protocol JSON commonly uses `protocol_id` rather than the short legacy
+  // `id`. Portable projections need one stable `id`, so retain both and use
+  // the protocol identifier as the canonical runtime id when necessary.
+  if (!rest.id) rest.id = rest.protocol_id || rest.protocolId || "";
+  if (content !== undefined && (rest.body === undefined || rest.body === null || rest.body === "")) {
+    rest.body = content;
+  }
+  return rest;
 }
 
 function isRelationshipRecord(value) {
@@ -124,10 +140,10 @@ function collectJsonArtifact(value, filePath, rootDir, pack, output) {
   }
 
   if (isNodeRecord(value)) {
-    output.nodes.push(markImported({
+    output.nodes.push(markImported(normalizeNodeBody({
       ...value,
       relationships: asArray(value.relationships)
-    }, filePath, rootDir, pack));
+    }), filePath, rootDir, pack));
     return;
   }
 
@@ -276,11 +292,23 @@ export function applyPackIngress(packResult, options = {}) {
     ...packResult,
     ingress: { namespace_mappings: mappings },
     nodes: (packResult.nodes || []).map((node) => {
-      if (!mappings.some((mapping) => mapping.scope === "all")) return node;
-      return {
-        ...node,
-        id: remapProtocolRef(node.id, mappings, "nodes")
-      };
+      const mapped = { ...node, id: remapProtocolRef(node.id, mappings, "nodes") };
+      // Trail steps are relationship references even when encoded on the node.
+      const ref = value => remapProtocolRef(value, mappings, "relationships");
+      for (const key of ["nodes", "trail_nodes"]) {
+        if (node.type === "trail" && Array.isArray(node[key])) mapped[key] = node[key].map(ref);
+      }
+      for (const key of ["branches", "trail_branches"]) {
+        if (node.type === "trail" && Array.isArray(node[key])) mapped[key] = node[key].map(branch => ({
+          ...branch,
+          ...(branch.after ? { after: ref(branch.after) } : {}),
+          ...(Array.isArray(branch.choices) ? { choices: branch.choices.map(choice => ({
+            ...choice,
+            ...(Array.isArray(choice.nodes) ? { nodes: choice.nodes.map(ref) } : {})
+          })) } : {})
+        }));
+      }
+      return mapped;
     }),
     relationships: (packResult.relationships || []).map((relationship) => ({
       ...relationship,

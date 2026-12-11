@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/extends.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/extends.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/extends.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the extends relationship type.",
   "relationships": [],
   "content_id": "sha256:cdb482d42f2f078564fbdfd2eb2d41f00373805944504d4c2b38788de5232ef0",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/extends.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/extends.svg",
     "method": "archive",
     "content_id": "sha256:cdb482d42f2f078564fbdfd2eb2d41f00373805944504d4c2b38788de5232ef0",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Extends Relationship Projection Icon"
 }

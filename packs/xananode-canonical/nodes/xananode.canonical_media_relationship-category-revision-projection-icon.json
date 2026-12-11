@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/revision.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/revision.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/revision.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the revision relationship category.",
   "relationships": [],
   "content_id": "sha256:ecd2224f73ec84fb820b2e6c4018963ef55ef16d9d080d745ef3d3cac0ec8312",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/revision.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/revision.svg",
     "method": "archive",
     "content_id": "sha256:ecd2224f73ec84fb820b2e6c4018963ef55ef16d9d080d745ef3d3cac0ec8312",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "revision Relationship Category Projection Icon"
 }

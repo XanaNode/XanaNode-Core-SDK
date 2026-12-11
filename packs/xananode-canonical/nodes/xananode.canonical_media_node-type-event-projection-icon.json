@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/node-types/event.svg",
   "asset_role": "node_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/event.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/event.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the event node type.",
   "relationships": [],
   "content_id": "sha256:821724b7a2ee8d2d36d151d2ffb238cd2c0117eefe18b7aabb08d2ee1b982241",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/event.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/event.svg",
     "method": "archive",
     "content_id": "sha256:821724b7a2ee8d2d36d151d2ffb238cd2c0117eefe18b7aabb08d2ee1b982241",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Event Projection Icon"
 }

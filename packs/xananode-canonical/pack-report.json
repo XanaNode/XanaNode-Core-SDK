@@ -2,8 +2,8 @@
   "id": "xananode.canonical",
   "namespace": "xananode.canonical",
   "sources": [],
-  "nodes": 1118,
-  "relationships": 2650,
+  "nodes": 1221,
+  "relationships": 3294,
   "warnings": [],
   "duplicate_collapses": [],
   "raw_sources": [
@@ -12,6 +12,12 @@
       "source": "media/projection/node-types/claim.svg",
       "asset_path": "assets/raw/protocol/media/projection/node-types/claim.svg",
       "content_id": "sha256:163c94033a1e48602e426df6cd07a734d45443ab6e67e2f7b14e47c940aadac5"
+    },
+    {
+      "node": "xananode.canonical:media/node-type-code-projection-icon",
+      "source": "media/projection/node-types/code.svg",
+      "asset_path": "assets/raw/protocol/media/projection/node-types/code.svg",
+      "content_id": "sha256:28f3394e63e7ac168190b0b663d591b9f9608bb3f699df566b5a925f98bc4ff7"
     },
     {
       "node": "xananode.canonical:media/node-type-communication-projection-icon",
@@ -78,6 +84,12 @@
       "source": "media/projection/node-types/observation.svg",
       "asset_path": "assets/raw/protocol/media/projection/node-types/observation.svg",
       "content_id": "sha256:b9abadff9f24e8951750d5d7a47acbc161dd7de52339b080364540b32f37e42c"
+    },
+    {
+      "node": "xananode.canonical:media/node-type-organism-projection-icon",
+      "source": "media/projection/node-types/organism.svg",
+      "asset_path": "assets/raw/protocol/media/projection/node-types/organism.svg",
+      "content_id": "sha256:24810c0870d0d758f5c1e2ae830b94419fe51de325252337a7e7e439a35cd2a5"
     },
     {
       "node": "xananode.canonical:media/node-type-organization-projection-icon",
@@ -252,6 +264,12 @@
       "source": "media/projection/relationship-categories/evolution.svg",
       "asset_path": "assets/raw/protocol/media/projection/relationship-categories/evolution.svg",
       "content_id": "sha256:0f99fd8d00596d67f3d7fd7a66567dcb1db8654e0a242a0b81825aacde74312d"
+    },
+    {
+      "node": "xananode.canonical:media/relationship-category-execution-projection-icon",
+      "source": "media/projection/relationship-categories/execution.svg",
+      "asset_path": "assets/raw/protocol/media/projection/relationship-categories/execution.svg",
+      "content_id": "sha256:a2c04cc451291e97fc5d57cb36a31aee46f57a266048d73eb7ce735c24965ef8"
     },
     {
       "node": "xananode.canonical:media/relationship-category-explanation-projection-icon",
@@ -536,6 +554,12 @@
       "content_id": "sha256:c25683c0ea24f7051175ae6135f3fb1507a8d40d3cc21f9467aa652cf467e9db"
     },
     {
+      "node": "xananode.canonical:media/relationship-type-consumes-projection-icon",
+      "source": "media/projection/relationship-types/consumes.svg",
+      "asset_path": "assets/raw/protocol/media/projection/relationship-types/consumes.svg",
+      "content_id": "sha256:57d6e85cf48f3e60028d69aaf2bab15b04da06b1cf9f1af49aec3bdbe4f3c52b"
+    },
+    {
       "node": "xananode.canonical:media/relationship-type-contains-projection-icon",
       "source": "media/projection/relationship-types/contains.svg",
       "asset_path": "assets/raw/protocol/media/projection/relationship-types/contains.svg",
@@ -624,6 +648,12 @@
       "source": "media/projection/relationship-types/depicts.svg",
       "asset_path": "assets/raw/protocol/media/projection/relationship-types/depicts.svg",
       "content_id": "sha256:99ab089f63f868042066dca7c16fd7c51a0faa9a990f61e8a0b8032cc7bdc8db"
+    },
+    {
+      "node": "xananode.canonical:media/relationship-type-deploys_to-projection-icon",
+      "source": "media/projection/relationship-types/deploys_to.svg",
+      "asset_path": "assets/raw/protocol/media/projection/relationship-types/deploys_to.svg",
+      "content_id": "sha256:cf424164c7c93e9fabdb5912185f3cc0b59b90b1f48789b6a2bbbaf487b02652"
     },
     {
       "node": "xananode.canonical:media/relationship-type-derived_from-projection-icon",
@@ -854,6 +884,12 @@
       "content_id": "sha256:517a2e9e1738947991fbc649843bcbbe7d49b5f8337903d44e7b60dd65944740"
     },
     {
+      "node": "xananode.canonical:media/relationship-type-loads-projection-icon",
+      "source": "media/projection/relationship-types/loads.svg",
+      "asset_path": "assets/raw/protocol/media/projection/relationship-types/loads.svg",
+      "content_id": "sha256:fb331f96067ab9e179c23fb8efa921b83b81ee653e50723127f5c4f08c8d50c7"
+    },
+    {
       "node": "xananode.canonical:media/relationship-type-made_of-projection-icon",
       "source": "media/projection/relationship-types/made_of.svg",
       "asset_path": "assets/raw/protocol/media/projection/relationship-types/made_of.svg",
@@ -1010,6 +1046,12 @@
       "content_id": "sha256:a9cd515f38a2e428aee3d05f5b6d58b1ea4fdc155298b9f1f3db71c9633ce431"
     },
     {
+      "node": "xananode.canonical:media/relationship-type-registers_with-projection-icon",
+      "source": "media/projection/relationship-types/registers_with.svg",
+      "asset_path": "assets/raw/protocol/media/projection/relationship-types/registers_with.svg",
+      "content_id": "sha256:e70168c1c692b1b0e99585751dd786c242a943786f2bdf3e3f6dc1883ad138cd"
+    },
+    {
       "node": "xananode.canonical:media/relationship-type-related_to-projection-icon",
       "source": "media/projection/relationship-types/related_to.svg",
       "asset_path": "assets/raw/protocol/media/projection/relationship-types/related_to.svg",
@@ -1086,6 +1128,18 @@
       "source": "media/projection/relationship-types/results_from.svg",
       "asset_path": "assets/raw/protocol/media/projection/relationship-types/results_from.svg",
       "content_id": "sha256:5b4b0acdeac852de1a8fd744a1bea0d86eeebd0b507a9786e03a3c173e22094b"
+    },
+    {
+      "node": "xananode.canonical:media/relationship-type-routes_to-projection-icon",
+      "source": "media/projection/relationship-types/routes_to.svg",
+      "asset_path": "assets/raw/protocol/media/projection/relationship-types/routes_to.svg",
+      "content_id": "sha256:9d7b98e5690680cfbdfae5f94747c7afaddc142ead937b20b7f894fa9e8509a0"
+    },
+    {
+      "node": "xananode.canonical:media/relationship-type-runs-projection-icon",
+      "source": "media/projection/relationship-types/runs.svg",
+      "asset_path": "assets/raw/protocol/media/projection/relationship-types/runs.svg",
+      "content_id": "sha256:dfc8ee50d21ac5cc9f17cc7550f055fdac3d1c731abbec8e283960a6cd2e2bb8"
     },
     {
       "node": "xananode.canonical:media/relationship-type-same_concept-projection-icon",
@@ -1208,6 +1262,12 @@
       "content_id": "sha256:cbe1d4d19c940334cf45f92ac2f98d1b4d8d6745b80d3417ef4096dc142fa757"
     },
     {
+      "node": "xananode.canonical:media/relationship-type-updates-projection-icon",
+      "source": "media/projection/relationship-types/updates.svg",
+      "asset_path": "assets/raw/protocol/media/projection/relationship-types/updates.svg",
+      "content_id": "sha256:22f95423c904346e8eef72452a638d215346a724cf51f0ef4d54b56df32b8d68"
+    },
+    {
       "node": "xananode.canonical:media/relationship-type-uses-projection-icon",
       "source": "media/projection/relationship-types/uses.svg",
       "asset_path": "assets/raw/protocol/media/projection/relationship-types/uses.svg",
@@ -1265,25 +1325,25 @@
       "node": "xananode.canonical:schema/canonical-schema-substrate-manifest",
       "source": "schemas/substrate-manifest.schema.json",
       "asset_path": "assets/raw/protocol/schemas/substrate-manifest.schema.json",
-      "content_id": "sha256:70f06fa47eb996155b18c459e50ee9389d1d1501557f3320364fe06100acc592"
+      "content_id": "sha256:1859c97d26c53bdd297c0fe55170515cf1f66996c9ab3c2b92e4486f7845bfa6"
     },
     {
       "node": "xananode.canonical:schema/canonical-schema-substrate-node",
       "source": "schemas/substrate-node.schema.json",
       "asset_path": "assets/raw/protocol/schemas/substrate-node.schema.json",
-      "content_id": "sha256:bf220b30d78d74ca1b5fd5477497f93720e2d7d92aae2e1493ec64dd948e0ad0"
+      "content_id": "sha256:d9cb18e119ab1454f1fe22ce5ffb5608368dd415cd8aa025d17a6a75e8d2352d"
     },
     {
       "node": "xananode.canonical:schema/canonical-schema-substrate-relationships",
       "source": "schemas/substrate-relationships.schema.json",
       "asset_path": "assets/raw/protocol/schemas/substrate-relationships.schema.json",
-      "content_id": "sha256:f54850b79d92255a2ed8753086ec114a2bb425b0219e30f614072fbf117a53a2"
+      "content_id": "sha256:e7809123fd44768ce53f9a54850a9fe6cf224d0d428696969e23eebbe58cefeb"
     },
     {
       "node": "xananode.canonical:schema/canonical-schema-xananode-node-types",
       "source": "schemas/xananode-node-types.schema.v0.3.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-node-types.schema.v0.3.0.json",
-      "content_id": "sha256:d5e8252cda5cadde9ec710e1eb8608bbc69f0bbe48b2615576783febdbf07afe"
+      "content_id": "sha256:4227a0ddc34ee71a99705e57bd3797bb7df79a3b7ffd37d9ee10a04eec632d1c"
     },
     {
       "node": "xananode.canonical:schema/canonical-schema-xananode-property-registry",
@@ -1295,7 +1355,7 @@
       "node": "xananode.canonical:schema/canonical-schema-xananode-relationship-types",
       "source": "schemas/xananode-relationship-types.schema.v0.5.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-relationship-types.schema.v0.5.0.json",
-      "content_id": "sha256:05cca697d1cc06aa94c11fce8b0237e051ca4416e3f31eebf32a473e5e5e150d"
+      "content_id": "sha256:e306dfe0a4568df19967595de0d2fe494fd33c85d67e7c0b79cbc2d788c15636"
     },
     {
       "node": "xananode.canonical:schema/canonical-schemas-registry",
@@ -1307,13 +1367,13 @@
       "node": "xananode.canonical:schema/federation-targets-registry",
       "source": "registry/federation-targets.json",
       "asset_path": "assets/raw/protocol/registry/federation-targets.json",
-      "content_id": "sha256:b91e7d8b531ac3a9905b9ba70335a791ea44f7212e93d987c3224e6cf32678fe"
+      "content_id": "sha256:ac24b0c407a462c91b8d4251793f8170858dacc23ff061e9c562564123564f03"
     },
     {
       "node": "xananode.canonical:schema/known-implementations-registry",
       "source": "registry/known-implementations.json",
       "asset_path": "assets/raw/protocol/registry/known-implementations.json",
-      "content_id": "sha256:40fad1a6f4f139207a09fe8c98c74b734a6706a21352f8fa8180a139800d58dd"
+      "content_id": "sha256:780c24e43d6766d8ee9b385612f107ec8bd1397d9e7b9c20ae0acbdf51154212"
     },
     {
       "node": "xananode.canonical:schema/namespace-registry",
@@ -1331,13 +1391,13 @@
       "node": "xananode.canonical:schema/node-type-registry",
       "source": "schemas/xananode-node-types.v0.3.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-node-types.v0.3.0.json",
-      "content_id": "sha256:b93da0185714b2a40ce4a895e99e713f794e3088f8c02289e3fdba84cf267791"
+      "content_id": "sha256:1a6a36a0e659d005f9a682a3c2f648f107ec22a6f40e8885f8ff2fb652f03f2a"
     },
     {
       "node": "xananode.canonical:schema/property-registry",
       "source": "schemas/xananode-property-registry.v0.1.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-property-registry.v0.1.0.json",
-      "content_id": "sha256:e2e04473fc51138e1ccbd51463541b66c7b3dd47c1237f46accd43bdda005232"
+      "content_id": "sha256:8770b6488f978de466e0802d93d774008d6ef8cb00419b7910c34c928597d720"
     },
     {
       "node": "xananode.canonical:schema/property-registry-schema",
@@ -1349,7 +1409,7 @@
       "node": "xananode.canonical:schema/protocol-artifact-contexts-xananode.context.jsonld",
       "source": "contexts/xananode.context.jsonld",
       "asset_path": "assets/raw/protocol/contexts/xananode.context.jsonld",
-      "content_id": "sha256:8192a5d5477e28549cb66d77aed71019e071084fd92f9163e0f57d3dc5608a9f"
+      "content_id": "sha256:e02ed2a8a60985f6761e7a0139622f7f86977660149e92ca5a4ba67e9535c08f"
     },
     {
       "node": "xananode.canonical:schema/protocol-artifact-examples-federation-example-compatibility-report.json",
@@ -1574,16 +1634,34 @@
       "content_id": "sha256:5b8409efd5c9f79c5c891026889258aa114fc4451656ea08cd54ea9576b8e16e"
     },
     {
+      "node": "xananode.canonical:schema/protocol-artifact-registry-canonical-fragment-corrections.json",
+      "source": "registry/canonical-fragment-corrections.json",
+      "asset_path": "assets/raw/protocol/registry/canonical-fragment-corrections.json",
+      "content_id": "sha256:be910b9a6fd85ccf7fb064180d1b29e65721b139e8107b95e4163361067550b9"
+    },
+    {
+      "node": "xananode.canonical:schema/protocol-artifact-registry-canonical-repository-link-revision.json",
+      "source": "registry/canonical-repository-link-revision.json",
+      "asset_path": "assets/raw/protocol/registry/canonical-repository-link-revision.json",
+      "content_id": "sha256:e89be05fc5a8b25339ded78ec60886301a1504fb4f919912ff2d62b7b7eda751"
+    },
+    {
       "node": "xananode.canonical:schema/protocol-artifact-registry-canonical-schemas.json",
       "source": "registry/canonical-schemas.json",
       "asset_path": "assets/raw/protocol/registry/canonical-schemas.json",
       "content_id": "sha256:e3ab2c3bb83377f8f7963e60e5b33d0337144db5f83da7c27cc40e393e83c3e6"
     },
     {
+      "node": "xananode.canonical:schema/protocol-artifact-registry-ecosystem-inventory.json",
+      "source": "registry/ecosystem-inventory.json",
+      "asset_path": "assets/raw/protocol/registry/ecosystem-inventory.json",
+      "content_id": "sha256:b8f8bce3f5aafe7effe29661e58f33f9634fe45d89cb6d01d2cdadb5e915c5c3"
+    },
+    {
       "node": "xananode.canonical:schema/protocol-artifact-registry-federation-targets.json",
       "source": "registry/federation-targets.json",
       "asset_path": "assets/raw/protocol/registry/federation-targets.json",
-      "content_id": "sha256:b91e7d8b531ac3a9905b9ba70335a791ea44f7212e93d987c3224e6cf32678fe"
+      "content_id": "sha256:ac24b0c407a462c91b8d4251793f8170858dacc23ff061e9c562564123564f03"
     },
     {
       "node": "xananode.canonical:schema/protocol-artifact-registry-federation-targets.schema.json",
@@ -1595,7 +1673,7 @@
       "node": "xananode.canonical:schema/protocol-artifact-registry-known-implementations.json",
       "source": "registry/known-implementations.json",
       "asset_path": "assets/raw/protocol/registry/known-implementations.json",
-      "content_id": "sha256:40fad1a6f4f139207a09fe8c98c74b734a6706a21352f8fa8180a139800d58dd"
+      "content_id": "sha256:780c24e43d6766d8ee9b385612f107ec8bd1397d9e7b9c20ae0acbdf51154212"
     },
     {
       "node": "xananode.canonical:schema/protocol-artifact-registry-namespaces.json",
@@ -1661,61 +1739,67 @@
       "node": "xananode.canonical:schema/protocol-artifact-schemas-substrate-manifest.schema.json",
       "source": "schemas/substrate-manifest.schema.json",
       "asset_path": "assets/raw/protocol/schemas/substrate-manifest.schema.json",
-      "content_id": "sha256:70f06fa47eb996155b18c459e50ee9389d1d1501557f3320364fe06100acc592"
+      "content_id": "sha256:1859c97d26c53bdd297c0fe55170515cf1f66996c9ab3c2b92e4486f7845bfa6"
     },
     {
       "node": "xananode.canonical:schema/protocol-artifact-schemas-substrate-node.schema.json",
       "source": "schemas/substrate-node.schema.json",
       "asset_path": "assets/raw/protocol/schemas/substrate-node.schema.json",
-      "content_id": "sha256:bf220b30d78d74ca1b5fd5477497f93720e2d7d92aae2e1493ec64dd948e0ad0"
+      "content_id": "sha256:d9cb18e119ab1454f1fe22ce5ffb5608368dd415cd8aa025d17a6a75e8d2352d"
     },
     {
       "node": "xananode.canonical:schema/protocol-artifact-schemas-substrate-relationships.schema.json",
       "source": "schemas/substrate-relationships.schema.json",
       "asset_path": "assets/raw/protocol/schemas/substrate-relationships.schema.json",
-      "content_id": "sha256:f54850b79d92255a2ed8753086ec114a2bb425b0219e30f614072fbf117a53a2"
+      "content_id": "sha256:e7809123fd44768ce53f9a54850a9fe6cf224d0d428696969e23eebbe58cefeb"
+    },
+    {
+      "node": "xananode.canonical:schema/protocol-artifact-schemas-xananode-graph-projection.v0.1.0.schema.json",
+      "source": "schemas/xananode-graph-projection.v0.1.0.schema.json",
+      "asset_path": "assets/raw/protocol/schemas/xananode-graph-projection.v0.1.0.schema.json",
+      "content_id": "sha256:9d36f0996a85f1e470187a139235be310012d1a81fb9b3e681330d98724f47ac"
     },
     {
       "node": "xananode.canonical:schema/protocol-artifact-schemas-xananode-node-types.schema.v0.3.0.json",
       "source": "schemas/xananode-node-types.schema.v0.3.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-node-types.schema.v0.3.0.json",
-      "content_id": "sha256:d5e8252cda5cadde9ec710e1eb8608bbc69f0bbe48b2615576783febdbf07afe"
+      "content_id": "sha256:4227a0ddc34ee71a99705e57bd3797bb7df79a3b7ffd37d9ee10a04eec632d1c"
     },
     {
       "node": "xananode.canonical:schema/protocol-artifact-schemas-xananode-node-types.v0.3.0.json",
       "source": "schemas/xananode-node-types.v0.3.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-node-types.v0.3.0.json",
-      "content_id": "sha256:b93da0185714b2a40ce4a895e99e713f794e3088f8c02289e3fdba84cf267791"
+      "content_id": "sha256:1a6a36a0e659d005f9a682a3c2f648f107ec22a6f40e8885f8ff2fb652f03f2a"
     },
     {
       "node": "xananode.canonical:schema/protocol-artifact-schemas-xananode-property-registry.v0.1.0.json",
       "source": "schemas/xananode-property-registry.v0.1.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-property-registry.v0.1.0.json",
-      "content_id": "sha256:e2e04473fc51138e1ccbd51463541b66c7b3dd47c1237f46accd43bdda005232"
+      "content_id": "sha256:8770b6488f978de466e0802d93d774008d6ef8cb00419b7910c34c928597d720"
     },
     {
       "node": "xananode.canonical:schema/protocol-artifact-schemas-xananode-relationship-types.schema.v0.5.0.json",
       "source": "schemas/xananode-relationship-types.schema.v0.5.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-relationship-types.schema.v0.5.0.json",
-      "content_id": "sha256:05cca697d1cc06aa94c11fce8b0237e051ca4416e3f31eebf32a473e5e5e150d"
+      "content_id": "sha256:e306dfe0a4568df19967595de0d2fe494fd33c85d67e7c0b79cbc2d788c15636"
     },
     {
       "node": "xananode.canonical:schema/protocol-artifact-schemas-xananode-relationship-types.v0.5.0.json",
       "source": "schemas/xananode-relationship-types.v0.5.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-relationship-types.v0.5.0.json",
-      "content_id": "sha256:65d345b02b5d1859c2a59dbc88339973653e32d80fd2feb0156ecc377ab0b1a1"
+      "content_id": "sha256:3aff99e877d2a1938fc61137720a97d59e54f342224745dfdbbed515693b4fa6"
     },
     {
       "node": "xananode.canonical:schema/protocol-artifact-schemas-xananode-substrate-layout.v0.1.0.json",
       "source": "schemas/xananode-substrate-layout.v0.1.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-substrate-layout.v0.1.0.json",
-      "content_id": "sha256:0ef1a5307ba2e725c2ee4be1e3f4e7d40f8250695b38d1d9ef76b4801b02460b"
+      "content_id": "sha256:321d31c344e29139b37982d59f0891e6f8c7b7cc15b0c52f9b89317db4dd9f1d"
     },
     {
       "node": "xananode.canonical:schema/relationship-type-registry",
       "source": "schemas/xananode-relationship-types.v0.5.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-relationship-types.v0.5.0.json",
-      "content_id": "sha256:65d345b02b5d1859c2a59dbc88339973653e32d80fd2feb0156ecc377ab0b1a1"
+      "content_id": "sha256:3aff99e877d2a1938fc61137720a97d59e54f342224745dfdbbed515693b4fa6"
     },
     {
       "node": "xananode.canonical:schema/ro-crate-metadata-schema",
@@ -1823,7 +1907,7 @@
       "node": "xananode.canonical:source/protocol-artifact-proposals-readme.md",
       "source": "proposals/README.md",
       "asset_path": "assets/raw/protocol/proposals/README.md",
-      "content_id": "sha256:2247432bc955a1cb08c44001def4fe58ec5889aabe10da14f80902cd3a9a8e5a"
+      "content_id": "sha256:bd7ae9d82b6bd2ae05bb877e35f2c3f9fa5eeda04f522cee03b5529ac25587d4"
     },
     {
       "node": "xananode.canonical:source/protocol-artifact-proposals-xnp-0001-namespaces.md",
@@ -1898,10 +1982,16 @@
       "content_id": "sha256:e7645ce8343d094dd4d5138f31b237e2160f111bfe0f9f7fd6ebcb4f6e4637e7"
     },
     {
+      "node": "xananode.canonical:source/protocol-artifact-proposals-xnp-0013-query-and-traversal.md",
+      "source": "proposals/XNP-0013-query-and-traversal.md",
+      "asset_path": "assets/raw/protocol/proposals/XNP-0013-query-and-traversal.md",
+      "content_id": "sha256:84b45735d21a9b3f3f5fee45cc374b86b1b7124eb4037af25bd8b8741d1db901"
+    },
+    {
       "node": "xananode.canonical:source/protocol-artifact-readme.md",
       "source": "README.md",
       "asset_path": "assets/raw/protocol/README.md",
-      "content_id": "sha256:8919a8ff5ccf5bdedfd48979f12344c62d34df03199aa98b31139ac0dd86a894"
+      "content_id": "sha256:dbc37d765a27ce7e85ed07e7f0982d6ecd19d8c5f56dfcdfdd7ce322ae8098d2"
     },
     {
       "node": "xananode.canonical:source/protocol-artifact-registry-readme.md",
@@ -1914,6 +2004,12 @@
       "source": "schemas/README.md",
       "asset_path": "assets/raw/protocol/schemas/README.md",
       "content_id": "sha256:dd085f93c87166a671d409a35823ebe52037ba0055fa6e63bc81e5ed2ba81481"
+    },
+    {
+      "node": "xananode.canonical:source/protocol-artifact-specs-authoring-preservation-reference-2026-12.md",
+      "source": "specs/authoring-preservation-reference-2026-12.md",
+      "asset_path": "assets/raw/protocol/specs/authoring-preservation-reference-2026-12.md",
+      "content_id": "sha256:102ec68728b1e6c7a1bc067a94fc5a852a0a085ccdac3cee0677580ee2b154ff"
     },
     {
       "node": "xananode.canonical:source/protocol-artifact-specs-compatibility-levels.md",
@@ -1932,6 +2028,12 @@
       "source": "specs/implementation-compatibility.md",
       "asset_path": "assets/raw/protocol/specs/implementation-compatibility.md",
       "content_id": "sha256:ae0a610b3ab7207f0daa026baa104b1b95aaf85b96634b0fdf44a738a6b7de09"
+    },
+    {
+      "node": "xananode.canonical:source/protocol-artifact-specs-implementation-status-2026-12.md",
+      "source": "specs/implementation-status-2026-12.md",
+      "asset_path": "assets/raw/protocol/specs/implementation-status-2026-12.md",
+      "content_id": "sha256:65bb89d34025ff3dc9e62fa8828f3155b6d06a960a55914a25e00ba567aabd70"
     },
     {
       "node": "xananode.canonical:source/protocol-artifact-specs-interoperability.md",
@@ -1961,7 +2063,7 @@
       "node": "xananode.canonical:source/protocol-artifact-specs-readme.md",
       "source": "specs/README.md",
       "asset_path": "assets/raw/protocol/specs/README.md",
-      "content_id": "sha256:a7d0d63d0cd4d091260eec44895c930d06278ba1dbcbaf0816770033ed2bea28"
+      "content_id": "sha256:e8545413d237d0af5980824e0cdc98ec76e69c3b4da5770411c1739542e15915"
     },
     {
       "node": "xananode.canonical:source/protocol-artifact-specs-relationships.md",
@@ -2026,9 +2128,14 @@
   ],
   "raw_repository_files": [
     {
+      "source": "conformance/results/authoring-round-trip.json",
+      "asset_path": "assets/raw/protocol/conformance/results/authoring-round-trip.json",
+      "content_id": "sha256:6e5ae3b03f27662064663585d88ee6f9095dc1354d7572fb82a235cdc5cb1463"
+    },
+    {
       "source": "contexts/xananode.context.jsonld",
       "asset_path": "assets/raw/protocol/contexts/xananode.context.jsonld",
-      "content_id": "sha256:8192a5d5477e28549cb66d77aed71019e071084fd92f9163e0f57d3dc5608a9f"
+      "content_id": "sha256:e02ed2a8a60985f6761e7a0139622f7f86977660149e92ca5a4ba67e9535c08f"
     },
     {
       "source": "examples/federation-example/compatibility-report.json",
@@ -2356,6 +2463,11 @@
       "content_id": "sha256:163c94033a1e48602e426df6cd07a734d45443ab6e67e2f7b14e47c940aadac5"
     },
     {
+      "source": "media/projection/node-types/code.svg",
+      "asset_path": "assets/raw/protocol/media/projection/node-types/code.svg",
+      "content_id": "sha256:28f3394e63e7ac168190b0b663d591b9f9608bb3f699df566b5a925f98bc4ff7"
+    },
+    {
       "source": "media/projection/node-types/communication.svg",
       "asset_path": "assets/raw/protocol/media/projection/node-types/communication.svg",
       "content_id": "sha256:382ceb1ebe0137508636940d0d1e0f6373e190363dc6a6c14406433a8341d2d8"
@@ -2549,6 +2661,11 @@
       "source": "media/projection/relationship-categories/evolution.svg",
       "asset_path": "assets/raw/protocol/media/projection/relationship-categories/evolution.svg",
       "content_id": "sha256:0f99fd8d00596d67f3d7fd7a66567dcb1db8654e0a242a0b81825aacde74312d"
+    },
+    {
+      "source": "media/projection/relationship-categories/execution.svg",
+      "asset_path": "assets/raw/protocol/media/projection/relationship-categories/execution.svg",
+      "content_id": "sha256:a2c04cc451291e97fc5d57cb36a31aee46f57a266048d73eb7ce735c24965ef8"
     },
     {
       "source": "media/projection/relationship-categories/explanation.svg",
@@ -2781,6 +2898,11 @@
       "content_id": "sha256:c25683c0ea24f7051175ae6135f3fb1507a8d40d3cc21f9467aa652cf467e9db"
     },
     {
+      "source": "media/projection/relationship-types/consumes.svg",
+      "asset_path": "assets/raw/protocol/media/projection/relationship-types/consumes.svg",
+      "content_id": "sha256:57d6e85cf48f3e60028d69aaf2bab15b04da06b1cf9f1af49aec3bdbe4f3c52b"
+    },
+    {
       "source": "media/projection/relationship-types/contains.svg",
       "asset_path": "assets/raw/protocol/media/projection/relationship-types/contains.svg",
       "content_id": "sha256:9f5773ec7c3e60eb81df11903456e962e93750cf3634131000cfbed3275820f9"
@@ -2849,6 +2971,11 @@
       "source": "media/projection/relationship-types/depicts.svg",
       "asset_path": "assets/raw/protocol/media/projection/relationship-types/depicts.svg",
       "content_id": "sha256:99ab089f63f868042066dca7c16fd7c51a0faa9a990f61e8a0b8032cc7bdc8db"
+    },
+    {
+      "source": "media/projection/relationship-types/deploys_to.svg",
+      "asset_path": "assets/raw/protocol/media/projection/relationship-types/deploys_to.svg",
+      "content_id": "sha256:cf424164c7c93e9fabdb5912185f3cc0b59b90b1f48789b6a2bbbaf487b02652"
     },
     {
       "source": "media/projection/relationship-types/derived_from.svg",
@@ -3041,6 +3168,11 @@
       "content_id": "sha256:517a2e9e1738947991fbc649843bcbbe7d49b5f8337903d44e7b60dd65944740"
     },
     {
+      "source": "media/projection/relationship-types/loads.svg",
+      "asset_path": "assets/raw/protocol/media/projection/relationship-types/loads.svg",
+      "content_id": "sha256:fb331f96067ab9e179c23fb8efa921b83b81ee653e50723127f5c4f08c8d50c7"
+    },
+    {
       "source": "media/projection/relationship-types/made_of.svg",
       "asset_path": "assets/raw/protocol/media/projection/relationship-types/made_of.svg",
       "content_id": "sha256:61cc470dc7581f59520e5f7a14bff4eeb384d21dc8b24fd3bc9979fff5f17647"
@@ -3166,6 +3298,11 @@
       "content_id": "sha256:a9cd515f38a2e428aee3d05f5b6d58b1ea4fdc155298b9f1f3db71c9633ce431"
     },
     {
+      "source": "media/projection/relationship-types/registers_with.svg",
+      "asset_path": "assets/raw/protocol/media/projection/relationship-types/registers_with.svg",
+      "content_id": "sha256:e70168c1c692b1b0e99585751dd786c242a943786f2bdf3e3f6dc1883ad138cd"
+    },
+    {
       "source": "media/projection/relationship-types/related_to.svg",
       "asset_path": "assets/raw/protocol/media/projection/relationship-types/related_to.svg",
       "content_id": "sha256:d4ee637c86b45e22c77418976f45bb6ac30402ab309edbb96d5f7113c146f4c5"
@@ -3229,6 +3366,16 @@
       "source": "media/projection/relationship-types/results_from.svg",
       "asset_path": "assets/raw/protocol/media/projection/relationship-types/results_from.svg",
       "content_id": "sha256:5b4b0acdeac852de1a8fd744a1bea0d86eeebd0b507a9786e03a3c173e22094b"
+    },
+    {
+      "source": "media/projection/relationship-types/routes_to.svg",
+      "asset_path": "assets/raw/protocol/media/projection/relationship-types/routes_to.svg",
+      "content_id": "sha256:9d7b98e5690680cfbdfae5f94747c7afaddc142ead937b20b7f894fa9e8509a0"
+    },
+    {
+      "source": "media/projection/relationship-types/runs.svg",
+      "asset_path": "assets/raw/protocol/media/projection/relationship-types/runs.svg",
+      "content_id": "sha256:dfc8ee50d21ac5cc9f17cc7550f055fdac3d1c731abbec8e283960a6cd2e2bb8"
     },
     {
       "source": "media/projection/relationship-types/same_concept.svg",
@@ -3326,6 +3473,11 @@
       "content_id": "sha256:cbe1d4d19c940334cf45f92ac2f98d1b4d8d6745b80d3417ef4096dc142fa757"
     },
     {
+      "source": "media/projection/relationship-types/updates.svg",
+      "asset_path": "assets/raw/protocol/media/projection/relationship-types/updates.svg",
+      "content_id": "sha256:22f95423c904346e8eef72452a638d215346a724cf51f0ef4d54b56df32b8d68"
+    },
+    {
       "source": "media/projection/relationship-types/uses.svg",
       "asset_path": "assets/raw/protocol/media/projection/relationship-types/uses.svg",
       "content_id": "sha256:ab21c50099571720a8a9d0bc4ec96886f7cfc1b5be1fdb412cca5fb04f5f3c7d"
@@ -3348,7 +3500,7 @@
     {
       "source": "proposals/README.md",
       "asset_path": "assets/raw/protocol/proposals/README.md",
-      "content_id": "sha256:2247432bc955a1cb08c44001def4fe58ec5889aabe10da14f80902cd3a9a8e5a"
+      "content_id": "sha256:bd7ae9d82b6bd2ae05bb877e35f2c3f9fa5eeda04f522cee03b5529ac25587d4"
     },
     {
       "source": "proposals/XNP-0001-namespaces.md",
@@ -3411,9 +3563,24 @@
       "content_id": "sha256:e7645ce8343d094dd4d5138f31b237e2160f111bfe0f9f7fd6ebcb4f6e4637e7"
     },
     {
+      "source": "proposals/XNP-0013-query-and-traversal.md",
+      "asset_path": "assets/raw/protocol/proposals/XNP-0013-query-and-traversal.md",
+      "content_id": "sha256:84b45735d21a9b3f3f5fee45cc374b86b1b7124eb4037af25bd8b8741d1db901"
+    },
+    {
       "source": "README.md",
       "asset_path": "assets/raw/protocol/README.md",
-      "content_id": "sha256:8919a8ff5ccf5bdedfd48979f12344c62d34df03199aa98b31139ac0dd86a894"
+      "content_id": "sha256:dbc37d765a27ce7e85ed07e7f0982d6ecd19d8c5f56dfcdfdd7ce322ae8098d2"
+    },
+    {
+      "source": "registry/canonical-fragment-corrections.json",
+      "asset_path": "assets/raw/protocol/registry/canonical-fragment-corrections.json",
+      "content_id": "sha256:be910b9a6fd85ccf7fb064180d1b29e65721b139e8107b95e4163361067550b9"
+    },
+    {
+      "source": "registry/canonical-repository-link-revision.json",
+      "asset_path": "assets/raw/protocol/registry/canonical-repository-link-revision.json",
+      "content_id": "sha256:e89be05fc5a8b25339ded78ec60886301a1504fb4f919912ff2d62b7b7eda751"
     },
     {
       "source": "registry/canonical-schemas.json",
@@ -3421,9 +3588,14 @@
       "content_id": "sha256:e3ab2c3bb83377f8f7963e60e5b33d0337144db5f83da7c27cc40e393e83c3e6"
     },
     {
+      "source": "registry/ecosystem-inventory.json",
+      "asset_path": "assets/raw/protocol/registry/ecosystem-inventory.json",
+      "content_id": "sha256:b8f8bce3f5aafe7effe29661e58f33f9634fe45d89cb6d01d2cdadb5e915c5c3"
+    },
+    {
       "source": "registry/federation-targets.json",
       "asset_path": "assets/raw/protocol/registry/federation-targets.json",
-      "content_id": "sha256:b91e7d8b531ac3a9905b9ba70335a791ea44f7212e93d987c3224e6cf32678fe"
+      "content_id": "sha256:ac24b0c407a462c91b8d4251793f8170858dacc23ff061e9c562564123564f03"
     },
     {
       "source": "registry/federation-targets.schema.json",
@@ -3433,7 +3605,7 @@
     {
       "source": "registry/known-implementations.json",
       "asset_path": "assets/raw/protocol/registry/known-implementations.json",
-      "content_id": "sha256:40fad1a6f4f139207a09fe8c98c74b734a6706a21352f8fa8180a139800d58dd"
+      "content_id": "sha256:780c24e43d6766d8ee9b385612f107ec8bd1397d9e7b9c20ae0acbdf51154212"
     },
     {
       "source": "registry/namespaces.json",
@@ -3498,47 +3670,57 @@
     {
       "source": "schemas/substrate-manifest.schema.json",
       "asset_path": "assets/raw/protocol/schemas/substrate-manifest.schema.json",
-      "content_id": "sha256:70f06fa47eb996155b18c459e50ee9389d1d1501557f3320364fe06100acc592"
+      "content_id": "sha256:1859c97d26c53bdd297c0fe55170515cf1f66996c9ab3c2b92e4486f7845bfa6"
     },
     {
       "source": "schemas/substrate-node.schema.json",
       "asset_path": "assets/raw/protocol/schemas/substrate-node.schema.json",
-      "content_id": "sha256:bf220b30d78d74ca1b5fd5477497f93720e2d7d92aae2e1493ec64dd948e0ad0"
+      "content_id": "sha256:d9cb18e119ab1454f1fe22ce5ffb5608368dd415cd8aa025d17a6a75e8d2352d"
     },
     {
       "source": "schemas/substrate-relationships.schema.json",
       "asset_path": "assets/raw/protocol/schemas/substrate-relationships.schema.json",
-      "content_id": "sha256:f54850b79d92255a2ed8753086ec114a2bb425b0219e30f614072fbf117a53a2"
+      "content_id": "sha256:e7809123fd44768ce53f9a54850a9fe6cf224d0d428696969e23eebbe58cefeb"
+    },
+    {
+      "source": "schemas/xananode-graph-projection.v0.1.0.schema.json",
+      "asset_path": "assets/raw/protocol/schemas/xananode-graph-projection.v0.1.0.schema.json",
+      "content_id": "sha256:9d36f0996a85f1e470187a139235be310012d1a81fb9b3e681330d98724f47ac"
     },
     {
       "source": "schemas/xananode-node-types.schema.v0.3.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-node-types.schema.v0.3.0.json",
-      "content_id": "sha256:d5e8252cda5cadde9ec710e1eb8608bbc69f0bbe48b2615576783febdbf07afe"
+      "content_id": "sha256:4227a0ddc34ee71a99705e57bd3797bb7df79a3b7ffd37d9ee10a04eec632d1c"
     },
     {
       "source": "schemas/xananode-node-types.v0.3.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-node-types.v0.3.0.json",
-      "content_id": "sha256:b93da0185714b2a40ce4a895e99e713f794e3088f8c02289e3fdba84cf267791"
+      "content_id": "sha256:1a6a36a0e659d005f9a682a3c2f648f107ec22a6f40e8885f8ff2fb652f03f2a"
     },
     {
       "source": "schemas/xananode-property-registry.v0.1.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-property-registry.v0.1.0.json",
-      "content_id": "sha256:e2e04473fc51138e1ccbd51463541b66c7b3dd47c1237f46accd43bdda005232"
+      "content_id": "sha256:8770b6488f978de466e0802d93d774008d6ef8cb00419b7910c34c928597d720"
     },
     {
       "source": "schemas/xananode-relationship-types.schema.v0.5.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-relationship-types.schema.v0.5.0.json",
-      "content_id": "sha256:05cca697d1cc06aa94c11fce8b0237e051ca4416e3f31eebf32a473e5e5e150d"
+      "content_id": "sha256:e306dfe0a4568df19967595de0d2fe494fd33c85d67e7c0b79cbc2d788c15636"
     },
     {
       "source": "schemas/xananode-relationship-types.v0.5.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-relationship-types.v0.5.0.json",
-      "content_id": "sha256:65d345b02b5d1859c2a59dbc88339973653e32d80fd2feb0156ecc377ab0b1a1"
+      "content_id": "sha256:3aff99e877d2a1938fc61137720a97d59e54f342224745dfdbbed515693b4fa6"
     },
     {
       "source": "schemas/xananode-substrate-layout.v0.1.0.json",
       "asset_path": "assets/raw/protocol/schemas/xananode-substrate-layout.v0.1.0.json",
-      "content_id": "sha256:0ef1a5307ba2e725c2ee4be1e3f4e7d40f8250695b38d1d9ef76b4801b02460b"
+      "content_id": "sha256:321d31c344e29139b37982d59f0891e6f8c7b7cc15b0c52f9b89317db4dd9f1d"
+    },
+    {
+      "source": "specs/authoring-preservation-reference-2026-12.md",
+      "asset_path": "assets/raw/protocol/specs/authoring-preservation-reference-2026-12.md",
+      "content_id": "sha256:102ec68728b1e6c7a1bc067a94fc5a852a0a085ccdac3cee0677580ee2b154ff"
     },
     {
       "source": "specs/compatibility-levels.md",
@@ -3554,6 +3736,11 @@
       "source": "specs/implementation-compatibility.md",
       "asset_path": "assets/raw/protocol/specs/implementation-compatibility.md",
       "content_id": "sha256:ae0a610b3ab7207f0daa026baa104b1b95aaf85b96634b0fdf44a738a6b7de09"
+    },
+    {
+      "source": "specs/implementation-status-2026-12.md",
+      "asset_path": "assets/raw/protocol/specs/implementation-status-2026-12.md",
+      "content_id": "sha256:65bb89d34025ff3dc9e62fa8828f3155b6d06a960a55914a25e00ba567aabd70"
     },
     {
       "source": "specs/interoperability.md",
@@ -3578,7 +3765,7 @@
     {
       "source": "specs/README.md",
       "asset_path": "assets/raw/protocol/specs/README.md",
-      "content_id": "sha256:a7d0d63d0cd4d091260eec44895c930d06278ba1dbcbaf0816770033ed2bea28"
+      "content_id": "sha256:e8545413d237d0af5980824e0cdc98ec76e69c3b4da5770411c1739542e15915"
     },
     {
       "source": "specs/relationships.md",
@@ -3753,6 +3940,11 @@
       "content_id": "sha256:c25683c0ea24f7051175ae6135f3fb1507a8d40d3cc21f9467aa652cf467e9db"
     },
     {
+      "source": "media/projection/relationship-types/consumes.svg",
+      "asset_path": "assets/projection/relationship-types/consumes.svg",
+      "content_id": "sha256:57d6e85cf48f3e60028d69aaf2bab15b04da06b1cf9f1af49aec3bdbe4f3c52b"
+    },
+    {
       "source": "media/projection/relationship-types/contains.svg",
       "asset_path": "assets/projection/relationship-types/contains.svg",
       "content_id": "sha256:9f5773ec7c3e60eb81df11903456e962e93750cf3634131000cfbed3275820f9"
@@ -3826,6 +4018,11 @@
       "source": "media/projection/relationship-types/depicts.svg",
       "asset_path": "assets/projection/relationship-types/depicts.svg",
       "content_id": "sha256:99ab089f63f868042066dca7c16fd7c51a0faa9a990f61e8a0b8032cc7bdc8db"
+    },
+    {
+      "source": "media/projection/relationship-types/deploys_to.svg",
+      "asset_path": "assets/projection/relationship-types/deploys_to.svg",
+      "content_id": "sha256:cf424164c7c93e9fabdb5912185f3cc0b59b90b1f48789b6a2bbbaf487b02652"
     },
     {
       "source": "media/projection/relationship-types/derived_from.svg",
@@ -4018,6 +4215,11 @@
       "content_id": "sha256:517a2e9e1738947991fbc649843bcbbe7d49b5f8337903d44e7b60dd65944740"
     },
     {
+      "source": "media/projection/relationship-types/loads.svg",
+      "asset_path": "assets/projection/relationship-types/loads.svg",
+      "content_id": "sha256:fb331f96067ab9e179c23fb8efa921b83b81ee653e50723127f5c4f08c8d50c7"
+    },
+    {
       "source": "media/projection/relationship-types/made_of.svg",
       "asset_path": "assets/projection/relationship-types/made_of.svg",
       "content_id": "sha256:61cc470dc7581f59520e5f7a14bff4eeb384d21dc8b24fd3bc9979fff5f17647"
@@ -4143,6 +4345,11 @@
       "content_id": "sha256:a9cd515f38a2e428aee3d05f5b6d58b1ea4fdc155298b9f1f3db71c9633ce431"
     },
     {
+      "source": "media/projection/relationship-types/registers_with.svg",
+      "asset_path": "assets/projection/relationship-types/registers_with.svg",
+      "content_id": "sha256:e70168c1c692b1b0e99585751dd786c242a943786f2bdf3e3f6dc1883ad138cd"
+    },
+    {
       "source": "media/projection/relationship-types/related_to.svg",
       "asset_path": "assets/projection/relationship-types/related_to.svg",
       "content_id": "sha256:d4ee637c86b45e22c77418976f45bb6ac30402ab309edbb96d5f7113c146f4c5"
@@ -4206,6 +4413,16 @@
       "source": "media/projection/relationship-types/results_from.svg",
       "asset_path": "assets/projection/relationship-types/results_from.svg",
       "content_id": "sha256:5b4b0acdeac852de1a8fd744a1bea0d86eeebd0b507a9786e03a3c173e22094b"
+    },
+    {
+      "source": "media/projection/relationship-types/routes_to.svg",
+      "asset_path": "assets/projection/relationship-types/routes_to.svg",
+      "content_id": "sha256:9d7b98e5690680cfbdfae5f94747c7afaddc142ead937b20b7f894fa9e8509a0"
+    },
+    {
+      "source": "media/projection/relationship-types/runs.svg",
+      "asset_path": "assets/projection/relationship-types/runs.svg",
+      "content_id": "sha256:dfc8ee50d21ac5cc9f17cc7550f055fdac3d1c731abbec8e283960a6cd2e2bb8"
     },
     {
       "source": "media/projection/relationship-types/same_concept.svg",
@@ -4303,6 +4520,11 @@
       "content_id": "sha256:cbe1d4d19c940334cf45f92ac2f98d1b4d8d6745b80d3417ef4096dc142fa757"
     },
     {
+      "source": "media/projection/relationship-types/updates.svg",
+      "asset_path": "assets/projection/relationship-types/updates.svg",
+      "content_id": "sha256:22f95423c904346e8eef72452a638d215346a724cf51f0ef4d54b56df32b8d68"
+    },
+    {
       "source": "media/projection/relationship-types/uses.svg",
       "asset_path": "assets/projection/relationship-types/uses.svg",
       "content_id": "sha256:ab21c50099571720a8a9d0bc4ec96886f7cfc1b5be1fdb412cca5fb04f5f3c7d"
@@ -4376,6 +4598,11 @@
       "source": "media/projection/relationship-categories/evolution.svg",
       "asset_path": "assets/projection/relationship-categories/evolution.svg",
       "content_id": "sha256:0f99fd8d00596d67f3d7fd7a66567dcb1db8654e0a242a0b81825aacde74312d"
+    },
+    {
+      "source": "media/projection/relationship-categories/execution.svg",
+      "asset_path": "assets/projection/relationship-categories/execution.svg",
+      "content_id": "sha256:a2c04cc451291e97fc5d57cb36a31aee46f57a266048d73eb7ce735c24965ef8"
     },
     {
       "source": "media/projection/relationship-categories/explanation.svg",
@@ -4476,6 +4703,11 @@
       "source": "media/projection/node-types/claim.svg",
       "asset_path": "assets/projection/node-types/claim.svg",
       "content_id": "sha256:163c94033a1e48602e426df6cd07a734d45443ab6e67e2f7b14e47c940aadac5"
+    },
+    {
+      "source": "media/projection/node-types/code.svg",
+      "asset_path": "assets/projection/node-types/code.svg",
+      "content_id": "sha256:28f3394e63e7ac168190b0b663d591b9f9608bb3f699df566b5a925f98bc4ff7"
     },
     {
       "source": "media/projection/node-types/communication.svg",
@@ -4611,21 +4843,21 @@
   "source_assets": [],
   "duplicate_assets": [],
   "asset_conflicts": [],
-  "generated_at": "2026-06-30T05:09:31.104Z",
+  "generated_at": "2026-12-11T05:01:05.214Z",
   "build_metadata": {
     "version": "0.1.0",
-    "git_commit": "5789090f64d4ff9b44c7219cf30e17c21469b8f5",
+    "git_commit": "ccddb1fbd6bf495f989701dfaf6e2ed549249af0",
     "git_branch": "main",
-    "repository": "kingc95/XanaNode-Core-SDK",
-    "generated_at": "2026-06-30T05:09:31.104Z",
+    "repository": "XanaNode/XanaNode-Core-SDK",
+    "generated_at": "2026-12-11T05:01:05.214Z",
     "built_by": "@xananode/core",
-    "runtime": "node v24.16.0",
+    "runtime": "node v24.22.1",
     "platform": "win32/x64",
     "dependencies": [
       {
         "name": "XanaNode Protocol",
-        "version": "d5e40b5",
-        "repository": "kingc95/XanaNode",
+        "version": "e08ff2f",
+        "repository": "XanaNode/XanaNode",
         "relationship": "uses"
       }
     ]

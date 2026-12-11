@@ -1,6 +1,6 @@
 import { asArray } from "./ids.js";
 
-export function prepareNodeRemoval(nodes = [], targetRef) {
+export function prepareNodeRemoval(nodes = [], targetRef, { relationships: externalRelationships = [] } = {}) {
   const target = findNodeByRef(nodes, targetRef);
   if (!target) {
     throw new Error(`Node not found for removal: ${String(targetRef || "").trim() || "unknown node"}`);
@@ -60,17 +60,20 @@ export function prepareNodeRemoval(nodes = [], targetRef) {
   }
 
   const isolatedNodes = findIsolatedNodes(nodes, target, affectedNodes);
+  const removedExternalRelationships = asArray(externalRelationships)
+    .filter((relationship) => matchesRef(relationship?.target, targetRefs) || matchesRef(relationship?.source, targetRefs));
 
   return {
     target: summarizeNode(target),
     target_refs: [...targetRefs],
     affected_nodes: affectedNodes,
     removed_relationships: removedRelationships,
+    removed_external_relationships: removedExternalRelationships,
     touched_trails: touchedTrailNodes,
     isolated_nodes: isolatedNodes,
     warnings: buildRemovalWarnings({
       target,
-      removedRelationships,
+      removedRelationships: [...removedRelationships, ...removedExternalRelationships],
       touchedTrailNodes,
       isolatedNodes
     })

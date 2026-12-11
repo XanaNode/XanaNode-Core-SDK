@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/reasoning.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/reasoning.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/reasoning.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the reasoning relationship category.",
   "relationships": [],
   "content_id": "sha256:d21516c17ad8638796a0c9027a621f7a3455dd446772fa026591d89b646a7dde",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/reasoning.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/reasoning.svg",
     "method": "archive",
     "content_id": "sha256:d21516c17ad8638796a0c9027a621f7a3455dd446772fa026591d89b646a7dde",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "reasoning Relationship Category Projection Icon"
 }

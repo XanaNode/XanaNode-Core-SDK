@@ -1,0 +1,13 @@
+{
+  "id": "xananode.canonical:schema/node-subtype-organism-fungus",
+  "title": "Organism subtype: fungus",
+  "type": "schema",
+  "subtype": "node_subtype_schema",
+  "importance": 4,
+  "summary": "fungus is an allowed subtype of the organism node type.",
+  "version": "0.3.0",
+  "registry_type": "fungus",
+  "registry_namespace": "xananode",
+  "parent_node_type": "organism",
+  "relationships": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-admires",
+  "title": "Admires",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 5,
+  "summary": "The source holds the target in esteem, respect, or aspiration.",
+  "version": "0.5.1",
+  "registry_type": "admires",
+  "registry_namespace": "xananode",
+  "category": "social",
+  "directionality": "asymmetric",
+  "inverse": "admired_by",
+  "color": "#f59e0b",
+  "inverse_color": "#fde68a",
+  "line_style": "solid",
+  "inverse_line_style": "dashed",
+  "default_weight": 3,
+  "default_visibility": "secondary",
+  "relationships": []
+}

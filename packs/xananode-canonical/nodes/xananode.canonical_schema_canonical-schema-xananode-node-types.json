@@ -9,16 +9,16 @@
   "version": "0.3.0",
   "schema_path": "../schemas/xananode-node-types.schema.v0.3.0.json",
   "artifact_path": "../schemas/xananode-node-types.v0.3.0.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-node-types.schema.v0.3.0.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-node-types.schema.v0.3.0.json",
   "relationships": [],
   "asset_path": "assets/raw/protocol/schemas/xananode-node-types.schema.v0.3.0.json",
   "asset_role": "canonical_raw_source",
   "content_id": "sha256:80c9c2e6e1c8b81b3e018a555fe9ed0493de0b29ce230968ee28286ad336f2ca",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-node-types.schema.v0.3.0.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-node-types.schema.v0.3.0.json",
     "method": "archive",
-    "content_id": "sha256:d5e8252cda5cadde9ec710e1eb8608bbc69f0bbe48b2615576783febdbf07afe",
+    "content_id": "sha256:4227a0ddc34ee71a99705e57bd3797bb7df79a3b7ffd37d9ee10a04eec632d1c",
     "rights_status": "canonical-public",
     "tool": "@xananode/core"
   }

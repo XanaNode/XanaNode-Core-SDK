@@ -6,6 +6,6 @@
   "importance": 3,
   "summary": "The linked-data context files published by the XanaNode protocol.",
   "artifact_path": "contexts/",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/contexts/",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/contexts/",
   "relationships": []
 }

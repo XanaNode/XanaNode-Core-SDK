@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import { buildSharedViewerTreeMarkup, buildSharedViewerGraphScene } from '../src/viewer-graph.js';
+import { resolveViewerNodeMediaSrc } from '../src/browser.js';
+const nodes=[{id:'a',title:'Root',type:'concept'},{id:'b',title:'Child 2',type:'person',image:'/portrait.png'},{id:'c',title:'Child 10',type:'concept'}];
+const edges=[{source:'a',target:'b',type:'contains'},{source:'a',target:'c',type:'contains'},{source:'b',target:'c',type:'knows'},{source:'c',target:'a',type:'related'}];
+const tree=buildSharedViewerTreeMarkup(nodes,edges,{focusId:'a'});
+assert.ok(tree.includes('other connections'));assert.ok(tree.includes('/portrait.png'));assert.ok(tree.indexOf('Child 2')<tree.indexOf('Child 10'));
+assert.equal(resolveViewerNodeMediaSrc({image:'/new.png',source:{id:'a'}}),'/new.png');
+const all=buildSharedViewerGraphScene(nodes,edges,{focusId:'a',maxDepth:1,edgeScope:'all'});
+const focused=buildSharedViewerGraphScene(nodes,edges,{focusId:'a',maxDepth:1,edgeScope:'focus',edgeLabels:'none'});
+assert.equal(all.graph.edges.length,focused.graph.edges.length);
+const count=s=>(s.match(/class="graph-edge /g)||[]).length;
+assert.ok(count(focused.frame.markup)<count(all.frame.markup));
+assert.ok(!focused.frame.markup.includes('data-edge-label'));
+console.log('PASS tree cycles, cross-links, natural sorting, media hydration, non-destructive edge filtering and label controls');
+
+const chainNodes=[{id:'root',title:'Root',type:'concept'}, {id:'first',title:'First',type:'concept'}, {id:'second',title:'Second',type:'concept'}];
+const chainEdges=[{source:'root',target:'first',type:'supports'}, {source:'first',target:'second',type:'supports'}];
+const paths=buildSharedViewerGraphScene(chainNodes,chainEdges,{focusId:'root',maxDepth:2,edgeScope:'paths',edgeLabels:'nearby'});
+assert.equal(count(paths.frame.markup),2);
+assert.equal((paths.frame.markup.match(/data-edge-label/g)||[]).length,1);
+assert.ok(paths.frame.markup.includes('graph-node-type-ring'));
+const labeled=buildSharedViewerGraphScene(chainNodes,chainEdges,{focusId:'root',maxDepth:2,edgeScope:'paths',edgeLabels:'all'});
+assert.equal((labeled.frame.markup.match(/data-edge-label/g)||[]).length,2);
+console.log('PASS all-depth paths and depth-aware labels');

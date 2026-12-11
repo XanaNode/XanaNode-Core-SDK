@@ -4,7 +4,7 @@
   "type": "schema",
   "subtype": "property_registry_entry",
   "importance": 4,
-  "summary": "The authored prose, note text, or long-form body content for a node.",
+  "summary": "The authored Markdown body for any node. It may contain prose, inline code, and fenced code blocks; literal source, declarations, configuration, commands, and copyable examples use fenced blocks regardless of node type.",
   "registry_type": "content",
   "category": "communication",
   "aliases": [
@@ -13,6 +13,7 @@
     "markdown"
   ],
   "applies_to": [
+    "person",
     "concept",
     "claim",
     "question",
@@ -25,10 +26,13 @@
     "observation",
     "essay",
     "media",
+    "item",
+    "organism",
     "event",
     "place",
     "organization",
     "project",
+    "code",
     "technology",
     "publication",
     "community",

@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A governance document covering Schema Extension Rules.",
   "artifact_path": "governance/schema-extension-rules.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/governance/schema-extension-rules.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/governance/schema-extension-rules.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# Schema Extension Rules\n\nSubstrates may define custom node and relationship types.\n\nCustom types must be:\n\n- namespaced\n- versioned\n- human-readable\n- machine-readable\n- preserved even when not understood\n- optionally mapped to a core type\n\nA valid extension should include:\n\n- `id`\n- `namespace`\n- `type`\n- `label`\n- `purpose` or `meaning`\n- `core: false`\n- optional `extends`\n\nUnknown extension types should not break import. They should be marked opaque and preserved.\n",
   "asset_path": "assets/raw/protocol/governance/schema-extension-rules.md",
   "content_id": "sha256:faf22ba3636ce404d1ceee0e1829c44a87a9b44859eb00bbaec4c0935ee565ab",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/governance/schema-extension-rules.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/governance/schema-extension-rules.md",
     "method": "archive",
     "content_id": "sha256:faf22ba3636ce404d1ceee0e1829c44a87a9b44859eb00bbaec4c0935ee565ab",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# Schema Extension Rules\n\nSubstrates may define custom node and relationship types.\n\nCustom types must be:\n\n- namespaced\n- versioned\n- human-readable\n- machine-readable\n- preserved even when not understood\n- optionally mapped to a core type\n\nA valid extension should include:\n\n- `id`\n- `namespace`\n- `type`\n- `label`\n- `purpose` or `meaning`\n- `core: false`\n- optional `extends`\n\nUnknown extension types should not break import. They should be marked opaque and preserved.\n"
 }

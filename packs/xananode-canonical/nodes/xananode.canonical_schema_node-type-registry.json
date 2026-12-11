@@ -6,16 +6,16 @@
   "importance": 5,
   "summary": "The canonical registry of current XanaNode node types, subtypes, visual treatment hints, and frontmatter recommendations.",
   "version": "0.3.0",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-node-types.v0.3.0.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-node-types.v0.3.0.json",
   "relationships": [],
   "asset_path": "assets/raw/protocol/schemas/xananode-node-types.v0.3.0.json",
   "asset_role": "canonical_raw_source",
   "content_id": "sha256:8b0e0470cf4f12b43772a8dddf27df56d6689abf9772d36b5693360230469fbc",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-node-types.v0.3.0.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-node-types.v0.3.0.json",
     "method": "archive",
-    "content_id": "sha256:b93da0185714b2a40ce4a895e99e713f794e3088f8c02289e3fdba84cf267791",
+    "content_id": "sha256:1a6a36a0e659d005f9a682a3c2f648f107ec22a6f40e8885f8ff2fb652f03f2a",
     "rights_status": "canonical-public",
     "tool": "@xananode/core"
   }

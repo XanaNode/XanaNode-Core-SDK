@@ -1,0 +1,682 @@
+.xana-graph-svg,
+.graph-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  touch-action: none;
+  background: transparent;
+}
+
+.graph-surface,
+.graph-pan-surface {
+  fill: transparent;
+}
+
+.graph-layer {
+  will-change: transform;
+  transform-origin: 0 0;
+}
+
+.graph-travel-layer {
+  pointer-events: none;
+}
+
+.graph-edge path,
+.edge {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.graph-edge polygon,
+.edge-arrow {
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.graph-edge-label,
+.edge-label {
+  fill: #e2e8f0;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: rgba(5, 7, 10, 0.92);
+  stroke-width: 4.5px;
+}
+
+.edge-label {
+  pointer-events: auto;
+  cursor: context-menu;
+}
+
+.graph-node {
+  cursor: pointer;
+}
+
+.graph-node.dragging {
+  cursor: grabbing;
+}
+
+.graph-node.dragging circle {
+  filter: drop-shadow(0 0 18px rgba(85, 214, 190, 0.45));
+}
+
+.graph-node circle {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 2.2;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.38));
+}
+
+.graph-node.selected circle {
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 12px rgba(85, 214, 190, 0.22));
+}
+
+.graph-node text {
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  font-size: 14.5px;
+  font-weight: 800;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: rgba(5, 7, 10, 0.9);
+  stroke-width: 2.6px;
+  pointer-events: none;
+}
+
+.graph-node-title-chip rect {
+  fill: rgba(5, 10, 18, 0.94);
+  stroke: rgba(148, 163, 184, 0.48);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.graph-node-title {
+  fill: #f8fafc;
+  font-size: 13px;
+  font-weight: 850;
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, 0.82);
+  stroke-width: 2.2px;
+}
+
+.graph-node-icon {
+  font-size: 18px;
+  font-weight: 900;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 1.2px;
+  pointer-events: none;
+}
+
+.graph-node.selected .graph-node-icon {
+  font-size: 22px;
+}
+
+.graph-node-media,
+.graph-node-type-media {
+  pointer-events: none;
+  opacity: 0.96;
+}
+
+.graph-type-badge rect {
+  fill: rgba(2, 8, 13, 0.7);
+  stroke: rgba(85, 214, 190, 0.42);
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+}
+
+.graph-node .graph-type {
+  fill: rgba(159, 247, 232, 0.86);
+  font-size: 8.5px;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, 0.68);
+  stroke-width: 1.4px;
+  text-transform: uppercase;
+}
+
+.graph-node.selected .graph-node-title {
+  font-size: 14.5px;
+}
+
+.graph-node.distance-1 .graph-node-title {
+  font-size: 13px;
+}
+
+.graph-node.distance-2 .graph-node-title,
+.graph-node.distance-3 .graph-node-title,
+.graph-node.distance-4 .graph-node-title {
+  font-size: 12px;
+}
+
+.graph-node.distance-3 .graph-type-badge,
+.graph-node.distance-4 .graph-type-badge {
+  display: none;
+}
+
+.graph-travel-rail {
+  stroke: rgba(85, 214, 190, 0.94);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 10 8;
+  filter: drop-shadow(0 0 10px rgba(85, 214, 190, 0.38));
+  opacity: 0;
+  animation: graph-travel-rail 620ms ease-out var(--travel-delay, 0ms) forwards;
+}
+
+.graph-travel-start {
+  fill: rgba(255, 255, 255, 0.95);
+  stroke: rgba(85, 214, 190, 0.95);
+  stroke-width: 2;
+}
+
+.graph-travel-step {
+  fill: rgba(85, 214, 190, 0.95);
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: graph-travel-step 360ms ease-out var(--travel-delay, 0ms) forwards;
+}
+
+.xana-graph-svg.is-staged .graph-node,
+.xana-graph-svg.is-staged .graph-edge {
+  opacity: 0;
+  animation: graph-depth-reveal 520ms cubic-bezier(0.2, 0.85, 0.25, 1) forwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+.xana-graph-svg.is-staged .graph-node.selected {
+  animation-duration: 280ms;
+}
+
+@keyframes graph-depth-reveal {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  to {
+    opacity: var(--graph-depth-opacity, 1);
+    filter: blur(0);
+  }
+}
+
+@keyframes graph-travel-rail {
+  from {
+    stroke-dashoffset: 112;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0.96;
+  }
+}
+
+@keyframes graph-travel-step {
+  from {
+    transform: scale(0.58);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0.96;
+  }
+}
+
+/* Shared viewer shell: Hugo and Studio should consume the same center-shell styling. */
+
+.xana-searcher,
+.graph-search-shell {
+  position: absolute;
+  top: 1.1rem;
+  left: 50%;
+  z-index: 30;
+  width: min(28rem, calc(100% - 10rem));
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.xana-search-wrap,
+.graph-search-shell {
+  display: block;
+  position: relative;
+  border: 1px solid rgba(85, 214, 190, 0.24);
+  border-radius: 1.3rem;
+  background: rgba(5, 7, 10, 0.88);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px);
+}
+
+.xana-search-wrap {
+  padding: 0.55rem 0.6rem 0.4rem 1rem;
+}
+
+.xana-search-wrap:focus-within,
+.graph-search-shell:focus-within {
+  border-color: rgba(85, 214, 190, 0.4);
+}
+
+.xana-search-form {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.xana-search-form textarea,
+.graph-search-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.8rem 2.8rem 0.8rem 1rem;
+  border: 0;
+  border-radius: 1.3rem;
+  background: transparent;
+  color: #b8fff0;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  outline: none;
+  resize: none;
+  overflow-y: auto;
+}
+
+.xana-search-form textarea {
+  padding: 0.8rem 2.4rem 0.1rem 0;
+  min-height: 1.9rem;
+  max-height: 8rem;
+}
+
+.xana-search-prompt {
+  position: absolute;
+  z-index: 0;
+  top: 0.96rem;
+  left: 1rem;
+  right: 3.2rem;
+  display: inline-flex;
+  align-items: flex-start;
+  max-width: calc(100% - 4.2rem);
+  color: rgba(176, 246, 233, 0.84);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  overflow: hidden;
+  white-space: normal;
+  pointer-events: none;
+}
+
+.graph-search-clear,
+.xana-search-clear-btn {
+  position: absolute;
+  top: 0.42rem;
+  right: 0.45rem;
+  min-width: 2rem;
+  min-height: 2rem;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #64748b;
+  cursor: pointer;
+}
+
+.graph-search-clear:hover,
+.xana-search-clear-btn:hover {
+  color: #ff6b6b;
+  border-color: rgba(255, 107, 107, 0.5);
+  background: rgba(255, 107, 107, 0.1);
+}
+
+.graph-search-results,
+.xana-search-results {
+  margin-top: 0.45rem;
+  padding: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 12, 18, 0.98);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42);
+  max-height: min(22rem, 46vh);
+  overflow: auto;
+}
+
+.xana-search-results[hidden] {
+  display: none;
+}
+
+.graph-search-results ol,
+.xana-search-results ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.graph-search-meta,
+.xana-search-meta {
+  margin-bottom: 0.45rem;
+  color: #55d6be;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.graph-search-result,
+.xana-search-results button {
+  width: 100%;
+  margin: 0.25rem 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.85rem;
+  background: rgba(21, 25, 34, 0.7);
+  color: #f8fafc;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  cursor: pointer;
+}
+
+.graph-search-result:hover,
+.xana-search-results button:hover {
+  border-color: #55d6be;
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.graph-search-result-title,
+.xana-search-result-title {
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.graph-search-result-meta,
+.xana-search-result-meta {
+  color: #55d6be;
+  font-size: 0.72rem;
+  font-weight: 850;
+  margin-top: 0.18rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.graph-search-result-snippet,
+.xana-search-result-snippet {
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  margin-top: 0.28rem;
+}
+
+.xana-depth-row,
+.graph-depth-tools {
+  position: absolute;
+  top: 5rem;
+  left: 50%;
+  z-index: 30;
+  display: flex;
+  gap: 0.32rem;
+  min-width: min(25rem, calc(100% - 14rem));
+  justify-content: center;
+  padding: 0.34rem;
+  border: 1px solid rgba(85, 214, 190, 0.24);
+  border-radius: 999px;
+  background: rgba(5, 7, 10, 0.82);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(14px);
+  transform: translateX(-50%);
+}
+
+.xana-depth-row button,
+.graph-depth-tools button {
+  flex: 1 1 0;
+  min-width: 4.5rem;
+  max-width: 6rem;
+  min-height: 2rem;
+  padding: 0 0.58rem;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+  background: rgba(15, 19, 27, 0.92);
+  color: #9fb1c7;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+.xana-depth-row button:hover,
+.graph-depth-tools button:hover,
+.xana-depth-row button.active,
+.graph-depth-tools button.active {
+  border-color: #55d6be;
+  color: #55d6be;
+}
+
+.xana-depth-row button.active,
+.graph-depth-tools button.active {
+  background: rgba(85, 214, 190, 0.18);
+}
+
+.xana-controls-strip,
+.graph-tools {
+  position: absolute;
+  left: 1.65rem;
+  bottom: 1.65rem;
+  z-index: 30;
+  display: flex;
+  gap: 0.32rem;
+  align-items: center;
+  padding: 0.34rem;
+  border: 1px solid rgba(85, 214, 190, 0.24);
+  border-radius: 999px;
+  background: rgba(5, 7, 10, 0.82);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(14px);
+}
+
+.xana-ctrl-btn,
+.graph-tools button {
+  min-height: 2rem;
+  min-width: 2rem;
+  padding: 0 0.58rem;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+  background: rgba(15, 19, 27, 0.92);
+  color: #f8fafc;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.xana-ctrl-btn:hover,
+.graph-tools button:hover,
+.xana-ctrl-btn.active,
+.graph-tools button.active {
+  border-color: #55d6be;
+  color: #55d6be;
+  background: rgba(85, 214, 190, 0.16);
+}
+
+.xana-trail-player,
+.graph-trail-player {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 5.2rem;
+  z-index: 40;
+  display: grid;
+  gap: 0.75rem;
+  width: min(560px, calc(100% - 2rem));
+  padding: 0.95rem;
+  border: 1px solid rgba(85, 214, 190, 0.22);
+  border-radius: 0.95rem;
+  background: rgba(8, 12, 18, 0.98);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(14px);
+}
+
+.xana-trail-player[hidden] {
+  display: none !important;
+}
+
+.xana-trail-player-head,
+.graph-trail-player-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.xana-trail-player-title,
+.graph-trail-player-title {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.xana-trail-player-title span,
+.graph-trail-player-title span {
+  color: #55d6be;
+  font-size: 0.68rem;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.xana-trail-player-title strong,
+.graph-trail-player-title strong {
+  color: #f8fafc;
+  font-size: 1rem;
+}
+
+.xana-trail-player-title em,
+.graph-trail-player-title em {
+  color: #94a3b8;
+  font-style: normal;
+  font-size: 0.82rem;
+}
+
+.xana-trail-player-actions,
+.graph-trail-player-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.xana-trail-player-actions button,
+.graph-trail-player-actions button {
+  min-height: 2rem;
+  min-width: 2rem;
+  padding: 0 0.7rem;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+  background: rgba(15, 19, 27, 0.92);
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+.xana-trail-player-actions button:hover:not(:disabled),
+.graph-trail-player-actions button:hover:not(:disabled) {
+  border-color: #55d6be;
+  color: #55d6be;
+}
+
+.xana-trail-player-actions button:disabled,
+.graph-trail-player-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.xana-trail-player-items,
+.graph-trail-player-items {
+  display: grid;
+  gap: 0.45rem;
+  max-height: 12rem;
+  overflow: auto;
+}
+
+.xana-trail-player-item,
+.graph-trail-player-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+.xana-trail-player-item span,
+.graph-trail-player-item span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: rgba(85, 214, 190, 0.16);
+  color: #55d6be;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.xana-trail-player-item strong,
+.xana-trail-player-item em,
+.graph-trail-player-item strong,
+.graph-trail-player-item em {
+  min-width: 0;
+}
+
+.xana-trail-player-item strong,
+.graph-trail-player-item strong {
+  color: #f8fafc;
+  font-size: 0.9rem;
+}
+
+.xana-trail-player-item em,
+.graph-trail-player-item em {
+  color: #94a3b8;
+  font-style: normal;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.xana-trail-player-item.is-current,
+.graph-trail-player-item.is-current {
+  border-color: #55d6be;
+  background: rgba(85, 214, 190, 0.08);
+}
+
+.xana-trail-player-item:hover,
+.graph-trail-player-item:hover {
+  border-color: rgba(85, 214, 190, 0.42);
+}
+
+.xana-tree { list-style: none; padding: 0; margin: 0; }
+.xana-tree ul { list-style: none; padding-left: 22px; border-left: 1px solid #52636b; }
+.xana-tree li { margin: 10px 0; }
+.xana-tree summary { cursor: pointer; padding: 10px; line-height: 1.5; }
+.xana-tree summary span, .xana-tree small, .xana-tree-help { color: #a9c9c5; }
+.xana-tree button { display: inline-flex; align-items: center; gap: 10px; text-align: left; background: #142321; color: #eefaf8; border: 1px solid #426b65; border-radius: 8px; padding: 9px 12px; font: inherit; cursor: pointer; max-width: 100%; }
+.xana-tree button img { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
+.xana-tree button:hover, .xana-tree button:focus-visible { outline: 2px solid #55d6be; }
+.xana-tree button span { overflow-wrap: anywhere; }
+.xana-tree-crosslinks { margin: 8px 12px; }
+
+/* Type rings must not inherit the generic thin node-circle stroke. */
+.graph-node .graph-node-type-ring { stroke-width: 5; filter: none; }
+.graph-node .graph-node-type-outline { stroke-width: 1.5; filter: none; }
+.graph-node .graph-node-icon { stroke: none; }

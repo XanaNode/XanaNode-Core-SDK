@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/node-types/item.svg",
   "asset_role": "node_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/item.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/item.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the item node type.",
   "relationships": [],
   "content_id": "sha256:5d2a7ada33b46025a3b52e7209312b46959d10b298694d81da0cc9fbb45285f2",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/item.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/item.svg",
     "method": "archive",
     "content_id": "sha256:5d2a7ada33b46025a3b52e7209312b46959d10b298694d81da0cc9fbb45285f2",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Item Projection Icon"
 }

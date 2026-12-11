@@ -1,0 +1,31 @@
+{
+  "id": "xananode.canonical:schema/property-biological_sex",
+  "title": "Biological sex",
+  "type": "schema",
+  "subtype": "property_registry_entry",
+  "importance": 4,
+  "summary": "The biological sex for an organism when it matters to lineage, reproduction, or description.",
+  "registry_type": "biological_sex",
+  "category": "identity",
+  "aliases": [
+    "sex"
+  ],
+  "applies_to": [
+    "organism"
+  ],
+  "unit_system": "none",
+  "value_schema": {
+    "type": "string",
+    "enum": [
+      "female",
+      "male",
+      "hermaphroditic",
+      "asexual",
+      "unknown"
+    ]
+  },
+  "examples": [
+    "female"
+  ],
+  "relationships": []
+}

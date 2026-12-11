@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/implements.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/implements.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/implements.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the implements relationship type.",
   "relationships": [],
   "content_id": "sha256:937ef657b04fc0a3935530511d22575cab23b14289843f3d1cd52bfca5110b2e",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/implements.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/implements.svg",
     "method": "archive",
     "content_id": "sha256:937ef657b04fc0a3935530511d22575cab23b14289843f3d1cd52bfca5110b2e",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Implements Relationship Projection Icon"
 }

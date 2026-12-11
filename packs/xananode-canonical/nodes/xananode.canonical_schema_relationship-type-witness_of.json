@@ -1,0 +1,22 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-witness_of",
+  "title": "Witness Of Relationship Term",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 4,
+  "summary": "The witness_of inverse relationship term derived from observed_by.",
+  "version": "0.5.1",
+  "registry_type": "witness_of",
+  "registry_namespace": "xananode",
+  "category": "provenance",
+  "directionality": "asymmetric",
+  "inverse": "observed_by",
+  "color": "#67e8f9",
+  "inverse_color": "#06b6d4",
+  "line_style": "dashed",
+  "inverse_line_style": "solid",
+  "derived_inverse": true,
+  "default_weight": 4,
+  "default_visibility": "primary",
+  "relationships": []
+}

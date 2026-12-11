@@ -15,6 +15,7 @@ Use proposals for changes that affect:
 - standards alignment profiles
 - federation discovery and trust
 - Studio local-first authoring
+- query and traversal
 - governance
 
 Proposal statuses:

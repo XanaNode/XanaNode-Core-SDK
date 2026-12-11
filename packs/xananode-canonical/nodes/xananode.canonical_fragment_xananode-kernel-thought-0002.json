@@ -15,8 +15,10 @@
     "value": "distributions-vs-projections"
   },
   "content_id": "sha256:xananode-kernel-thought-fragment-0002",
-  "version_id": "sha256:xananode-kernel-thought-fragment-0002-v1",
+  "version_id": "sha256:xananode-kernel-thought-fragment-0002",
   "rights_status": "canonical-public",
-  "content": "The substrate and the projection are intentionally separated. In Linux, people interact through distributions such as Ubuntu, Fedora, or Red Hat while the kernel remains the underlying contract. In XanaNode, the same substrate can be viewed through Studio, Mobile, Hugo, or a future projection that does not exist yet. The tool is a lens over the data, not the data itself.",
-  "relationships": []
+  "relationships": [],
+  "body": "The substrate and the projection are intentionally separated. In Linux, people interact through distributions such as Ubuntu, Fedora, or Red Hat while the kernel remains the underlying contract. In XanaNode, the same substrate can be viewed through Studio, Mobile, Hugo, or a future projection that does not exist yet. The tool is a lens over the data, not the data itself.",
+  "legacy_version_id": "sha256:xananode-kernel-thought-fragment-0002-v1",
+  "metadata_correction": "Align metadata with the existing published versioned address; preserve the previous metadata value. No fragment body or address changed."
 }

@@ -9,7 +9,7 @@
   "status": "official",
   "recommended_mode": "mounted",
   "source_url": "https://xananode.com/",
-  "repository": "https://github.com/kingc95/XanaNode-Core-SDK.git",
+  "repository": "https://github.com/XanaNode/XanaNode-Core-SDK.git",
   "repository_branch": "main",
   "substrate_path": "substrate-source",
   "licenses": [

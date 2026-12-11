@@ -6,21 +6,21 @@
   "importance": 4,
   "summary": "A canonical schema or registry artifact published as README.",
   "artifact_path": "schemas/README.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/README.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/README.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "# Schemas\r\n\r\nThis directory contains the machine-readable registry and validation artifacts for XanaNode.\r\n\r\nThe current layout is versioned and split between canonical type registries and JSON Schemas that validate substrate metadata and reports.\r\n\r\nCore files:\r\n\r\n- [xananode-node-types.v0.3.0.json](xananode-node-types.v0.3.0.json)\r\n- [xananode-node-types.schema.v0.3.0.json](xananode-node-types.schema.v0.3.0.json)\r\n- [xananode-relationship-types.v0.5.0.json](xananode-relationship-types.v0.5.0.json)\n- [xananode-relationship-types.schema.v0.5.0.json](xananode-relationship-types.schema.v0.5.0.json)\n- [substrate-manifest.schema.json](substrate-manifest.schema.json)\n- [substrate-node.schema.json](substrate-node.schema.json)\n- [substrate-relationships.schema.json](substrate-relationships.schema.json)\n- [property-registry.schema.json](property-registry.schema.json)\n- [xananode-property-registry.v0.1.0.json](xananode-property-registry.v0.1.0.json)\n- [substrate-layout.schema.json](substrate-layout.schema.json)\n- [xananode-substrate-layout.v0.1.0.json](xananode-substrate-layout.v0.1.0.json)\n- [namespace.schema.json](namespace.schema.json)\n- [merge-report.schema.json](merge-report.schema.json)\n- [compatibility-report.schema.json](compatibility-report.schema.json)\n- [substrate-diff.schema.json](substrate-diff.schema.json)\n- [author-profile.schema.json](author-profile.schema.json)\n- [nanopublication.schema.json](nanopublication.schema.json)\n- [ro-crate-metadata.schema.json](ro-crate-metadata.schema.json)\n\r\nThe versioned registry files define the canonical core node, relationship, property, and substrate layout conventions. The schema files describe the required structure of each registry plus related substrate and compatibility documents.\n\nSchemas and schema registries are licensed under `Apache-2.0` so implementations can adopt them freely while preserving attribution and provenance.\n",
   "asset_path": "assets/raw/protocol/schemas/README.md",
   "content_id": "sha256:dd085f93c87166a671d409a35823ebe52037ba0055fa6e63bc81e5ed2ba81481",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/README.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/README.md",
     "method": "archive",
     "content_id": "sha256:dd085f93c87166a671d409a35823ebe52037ba0055fa6e63bc81e5ed2ba81481",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# Schemas\r\n\r\nThis directory contains the machine-readable registry and validation artifacts for XanaNode.\r\n\r\nThe current layout is versioned and split between canonical type registries and JSON Schemas that validate substrate metadata and reports.\r\n\r\nCore files:\r\n\r\n- [xananode-node-types.v0.3.0.json](xananode-node-types.v0.3.0.json)\r\n- [xananode-node-types.schema.v0.3.0.json](xananode-node-types.schema.v0.3.0.json)\r\n- [xananode-relationship-types.v0.5.0.json](xananode-relationship-types.v0.5.0.json)\n- [xananode-relationship-types.schema.v0.5.0.json](xananode-relationship-types.schema.v0.5.0.json)\n- [substrate-manifest.schema.json](substrate-manifest.schema.json)\n- [substrate-node.schema.json](substrate-node.schema.json)\n- [substrate-relationships.schema.json](substrate-relationships.schema.json)\n- [property-registry.schema.json](property-registry.schema.json)\n- [xananode-property-registry.v0.1.0.json](xananode-property-registry.v0.1.0.json)\n- [substrate-layout.schema.json](substrate-layout.schema.json)\n- [xananode-substrate-layout.v0.1.0.json](xananode-substrate-layout.v0.1.0.json)\n- [namespace.schema.json](namespace.schema.json)\n- [merge-report.schema.json](merge-report.schema.json)\n- [compatibility-report.schema.json](compatibility-report.schema.json)\n- [substrate-diff.schema.json](substrate-diff.schema.json)\n- [author-profile.schema.json](author-profile.schema.json)\n- [nanopublication.schema.json](nanopublication.schema.json)\n- [ro-crate-metadata.schema.json](ro-crate-metadata.schema.json)\n\r\nThe versioned registry files define the canonical core node, relationship, property, and substrate layout conventions. The schema files describe the required structure of each registry plus related substrate and compatibility documents.\n\nSchemas and schema registries are licensed under `Apache-2.0` so implementations can adopt them freely while preserving attribution and provenance.\n"
 }

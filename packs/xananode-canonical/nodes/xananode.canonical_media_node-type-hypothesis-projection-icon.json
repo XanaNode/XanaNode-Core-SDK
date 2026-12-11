@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/node-types/hypothesis.svg",
   "asset_role": "node_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/hypothesis.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/hypothesis.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the hypothesis node type.",
   "relationships": [],
   "content_id": "sha256:37546443b3c8835912c2e77cdf41f72358ad3a1319480359e5ef7f74c37dcf73",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/hypothesis.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/hypothesis.svg",
     "method": "archive",
     "content_id": "sha256:37546443b3c8835912c2e77cdf41f72358ad3a1319480359e5ef7f74c37dcf73",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Hypothesis Projection Icon"
 }

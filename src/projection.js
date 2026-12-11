@@ -148,6 +148,7 @@ export function buildGraphProjection(nodes = [], relationships = [], options = {
     .slice(0, maxEdges);
 
   assignParallelEdgeLanes(edges);
+  assignFanEdgeCurvature(edges);
 
   return { nodes: arranged, edges, hasVisibleEdges: edges.length > 0 };
 }
@@ -213,6 +214,235 @@ export function projectionNodeHasMedia(node = {}) {
   );
 }
 
+export function escapeProjectionHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+export function graphNodeGradientId(node) {
+  return `xana-node-gradient-${String(node?.id || node?.key || "node").replace(/[^a-z0-9_-]/gi, "-")}`;
+}
+
+export function graphEdgeMarkerId(edge) {
+  return `xana-edge-marker-${String(edge?.key || edge?.type || "edge").replace(/[^a-z0-9_-]/gi, "-")}`;
+}
+
+export function humanizeProjectionLabel(value = "") {
+  return String(value || "node")
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b\w/g, (match) => match.toUpperCase());
+}
+
+function normalizeProjectionMediaSrc(value = "") {
+  const raw = String(value || "").trim();
+  if (!raw) return "";
+  if (/^(https?:|data:|blob:|file:)/i.test(raw)) return raw;
+  return `/${raw.replace(/^\/+/, "")}`;
+}
+
+export function buildProjectionEdgeMarkup(edge, options = {}) {
+  const targetInset = Math.max(22, Number(edge.target?.r || 24) + 8);
+  const sourceInset = Math.max(12, Number(edge.source?.r || 24) + 3);
+  const path = projectionEdgePath(edge, { sourceInset, targetInset });
+  const arrow = projectionEdgeArrowPoints(edge, 11, targetInset).map(([x, y]) => `${x},${y}`).join(" ");
+  const weight = Number(edge.style?.strokeWidth || 2.4);
+  const opacity = Number(edge.opacity || 1);
+  const arrowOpacity = Number(edge.arrowOpacity || opacity);
+  return `
+    <g class="graph-edge distance-${edge.distance || 1} ${edge.source.id === edge.target.id ? "self-edge" : ""}" data-edge-key="${escapeProjectionHtml(edge.key)}" data-edge-source="${escapeProjectionHtml(edge.source.id)}" data-edge-target="${escapeProjectionHtml(edge.target.id)}" style="--reveal-delay: ${Math.min(420, Number(edge.distance || 1) * 90)}ms; --graph-depth-opacity: ${opacity}">
+      <path d="${path}" fill="none" stroke="${escapeProjectionHtml(edge.style.color)}" stroke-width="${weight}" stroke-dasharray="${escapeProjectionHtml(edge.style.dash || "")}" opacity="${opacity}"></path>
+      <polygon points="${arrow}" fill="${escapeProjectionHtml(edge.style.color)}" opacity="${arrowOpacity}"></polygon>
+    </g>
+  `;
+}
+
+export function buildProjectionEdgeLabelMarkup(edge, options = {}) {
+  if (options.edgeLabels === "none") return "";
+  if (options.edgeLabels === "nearby" && Number(edge.distance || 1) > 1) return "";
+  if (edge.showLabel === false && options.edgeLabels !== "all") return "";
+  const targetInset = Math.max(22, Number(edge.target?.r || 24) + 8);
+  const sourceInset = Math.max(12, Number(edge.source?.r || 24) + 3);
+  const path = projectionEdgePath(edge, { sourceInset, targetInset });
+  const opacity = Number(edge.opacity || 1);
+  const labelForEdge = typeof options.labelForEdge === "function"
+    ? options.labelForEdge
+    : (candidate) => candidate.label || humanizeProjectionLabel(candidate.type || "related_to");
+  const labelText = escapeProjectionHtml(labelForEdge(edge));
+  const pm = path.match(/M\s*([\d.-]+)\s+([\d.-]+)\s+Q\s*([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)/);
+  if (!pm) return "";
+  const [psx, psy, pcx, pcy, ptx, pty] = pm.slice(1).map(Number);
+  const mx = (psx + 2 * pcx + ptx) / 4;
+  const my = (psy + 2 * pcy + pty) / 4;
+  return `<text class="graph-edge-label" data-edge-label data-label-for="${escapeProjectionHtml(edge.key)}" x="${mx}" y="${my}" text-anchor="middle" dominant-baseline="central" opacity="${Math.min(1, opacity + 0.15)}">${labelText}</text>`;
+}
+
+export function buildProjectionNodeMarkup(node, options = {}) {
+  const fill = node.style?.fills?.length > 1 ? `url(#${graphNodeGradientId(node)})` : escapeProjectionHtml(node.style?.fills?.[0] || "#55d6be");
+  const radius = node.r || (node.selected ? 46 : 32);
+  const mediaSrcValue = typeof options.mediaSrcForNode === "function"
+    ? options.mediaSrcForNode(node)
+    : (node.image || "");
+  const mediaSrc = normalizeProjectionMediaSrc(mediaSrcValue);
+  const hasMedia = Boolean(mediaSrc);
+  const labelLines = wrapProjectionText(node.title || node.id || "Untitled", { maxCharsPerLine: node.selected ? 18 : 16 });
+  const labelOpacity = Number(node.labelOpacity || 1);
+  const nodeOpacity = Number(node.opacity || 1);
+  const strokeOpacity = Number(node.strokeOpacity || nodeOpacity);
+  const rawTypeLabel = node.type || "node";
+  const rawSubtype = node.subtype || "";
+  const chipText = rawSubtype ? `${rawTypeLabel} / ${rawSubtype}` : rawTypeLabel;
+  const typeLabel = node.showType === false ? "" : escapeProjectionHtml(chipText);
+  const longestLabelLine = Math.max(8, ...labelLines.map((line) => line.length));
+  const labelWidth = Math.min(240, Math.max(72, longestLabelLine * 8 + 22));
+  const labelHeight = Math.max(22, labelLines.length * 14 + 8);
+  const typeWidth = Math.min(132, Math.max(44, String(chipText).length * 6.2 + 18));
+  const labelY = -radius - labelHeight - 8;
+  const typeY = radius + 4;
+  const iconLabel = node.style?.projection?.iconLabel || rawTypeLabel.slice(0, 2).toUpperCase();
+  const iconAssetValue = typeof options.iconSrcForNode === "function"
+    ? options.iconSrcForNode(node)
+    : (node.style?.projection?.assetPath || node.style?.projection?.subtypeAssetPath || "");
+  const iconAssetSrc = normalizeProjectionMediaSrc(iconAssetValue);
+  const imageRadius = Math.max(8, radius - 7);
+  const clipId = `xana-node-clip-${String(node.id || node.key || "node").replace(/[^a-z0-9_-]/gi, "-")}`;
+  const labelTextMarkup = labelLines.map((line, index) => `
+    <tspan x="0" dy="${index === 0 ? 0 : 14}">${escapeProjectionHtml(line)}</tspan>
+  `).join("");
+  const labelMarkup = node.showLabel === false ? "" : `
+    <g class="graph-node-title-chip graph-node-title-chip--top" opacity="${labelOpacity}">
+      <rect x="${-labelWidth / 2}" y="${labelY}" width="${labelWidth}" height="${labelHeight}" rx="6"></rect>
+      <text class="graph-node-title" text-anchor="middle" y="${labelY + 15}" fill="#f8fafc">${labelTextMarkup}</text>
+    </g>
+  `;
+  const centerMarkup = hasMedia ? `
+    <clipPath id="${clipId}">
+      <circle r="${imageRadius}"></circle>
+    </clipPath>
+    <image class="graph-node-media" href="${escapeProjectionHtml(mediaSrc)}" x="${-imageRadius}" y="${-imageRadius}" width="${imageRadius * 2}" height="${imageRadius * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})"></image>
+  ` : iconAssetSrc ? `
+    <image class="graph-node-type-media" href="${escapeProjectionHtml(iconAssetSrc)}" x="${-imageRadius}" y="${-imageRadius}" width="${imageRadius * 2}" height="${imageRadius * 2}" preserveAspectRatio="xMidYMid meet"></image>
+  ` : `
+    <text class="graph-node-icon" text-anchor="middle" dominant-baseline="central" y="0" style="font-size:${Math.max(12, Math.min(radius * 0.85, radius * 1.3 / Math.max(1, String(iconLabel).length)))}px" fill="${escapeProjectionHtml(node.style?.text || "#06131a")}">${escapeProjectionHtml(iconLabel)}</text>
+  `;
+  const typeMarkup = typeLabel ? `
+    <g class="graph-type-badge" opacity="${Math.min(0.76, labelOpacity)}">
+      <rect x="${-typeWidth / 2}" y="${typeY}" width="${typeWidth}" height="18" rx="9"></rect>
+      <text class="graph-type" text-anchor="middle" y="${typeY + 13}" fill="#9ff7e8">${typeLabel}</text>
+    </g>
+  ` : "";
+  const degreeCount = Number(node.degree || 0);
+  const highDegreeMarkup = node.highDegree ? `
+    <g class="graph-node-hub-badge" transform="translate(${radius - 6} ${-radius + 6})">
+      <title>High-connectivity node${degreeCount ? ` (${degreeCount} links)` : ""} — some connections are hidden to protect performance.</title>
+      <circle r="10" fill="#ffb347" stroke="#05070a" stroke-width="1.5"></circle>
+      <text text-anchor="middle" y="4" fill="#05070a" font-size="12" font-weight="900">!</text>
+    </g>
+  ` : "";
+  const selectedHaloMarkup = node.selected ? `
+    <circle class="graph-node-focus-halo" r="${radius + 13}" fill="rgba(251, 133, 0, 0.2)" stroke="#fb8500" stroke-width="3" stroke-opacity="0.95"></circle>
+    <circle class="graph-node-focus-halo graph-node-focus-halo--outer" r="${radius + 23}" fill="none" stroke="#8be9fd" stroke-width="2" stroke-opacity="0.72"></circle>
+  ` : "";
+  return `
+    <g class="graph-node ${node.selected ? "selected" : ""}${node.highDegree ? " is-hub" : ""} distance-${node.distance || 0}" transform="translate(${node.x} ${node.y})" data-node-id="${escapeProjectionHtml(node.id)}" title="${escapeProjectionHtml(node.title || node.id || "Untitled")}" opacity="${nodeOpacity}" style="--reveal-delay: ${Math.min(560, Number(node.distance || 0) * 110)}ms; --graph-depth-opacity: ${nodeOpacity}">
+      ${selectedHaloMarkup}
+      <circle r="${radius}" fill="${fill}" stroke="${escapeProjectionHtml(node.style?.outline || "#ffffff")}" stroke-width="${node.selected ? 5 : 2.4}" stroke-opacity="${strokeOpacity}"></circle>
+      <circle class="graph-node-type-ring" r="${radius - 2}" fill="none" stroke="${fill}" stroke-width="5" pointer-events="none"></circle>
+      <circle class="graph-node-type-outline" r="${radius - 5}" fill="none" stroke="${escapeProjectionHtml(node.style?.outline || "#ffffff")}" stroke-width="1.5" pointer-events="none"></circle>
+      ${centerMarkup}
+      ${labelMarkup}
+      ${typeMarkup}
+      ${highDegreeMarkup}
+    </g>
+  `;
+}
+
+export function buildProjectionSceneMarkup(graphModel = {}, options = {}) {
+  const nodes = Array.isArray(graphModel.nodes) ? graphModel.nodes : [];
+  const edges = Array.isArray(graphModel.edges) ? graphModel.edges : [];
+  const scopedEdges = options.edgeScope === "focus" && graphModel.focusId
+    ? edges.filter(edge => edge.source?.id === graphModel.focusId || edge.target?.id === graphModel.focusId)
+    : options.edgeScope === "paths"
+      ? edges.filter(edge => Number(edge.source?.distance || 0) !== Number(edge.target?.distance || 0))
+      : edges;
+  const renderEdges = limitProjectionHubEdgesForRender(scopedEdges, options);
+  const width = Math.max(420, Number(options.width || 900));
+  const height = Math.max(420, Number(options.height || 620));
+  const viewport = options.viewport || { x: 0, y: 0, scale: 1 };
+  const stagedClass = options.stagedReveal ? " is-staged" : "";
+  const caption = typeof options.caption === "string"
+    ? options.caption
+    : "";
+  return {
+    caption,
+    markup: `
+      <svg class="xana-graph-svg${stagedClass}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${escapeProjectionHtml(options.ariaLabel || "XanaNode graph projection")}">
+        <defs>
+          ${nodes.filter((node) => node.style?.fills?.length > 1).map((node) => {
+            const colors = node.style.fills;
+            return `
+              <linearGradient id="${graphNodeGradientId(node)}" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="100%">
+                ${colors.map((color, index) => `<stop offset="${Math.round((index / Math.max(1, colors.length - 1)) * 100)}%" stop-color="${escapeProjectionHtml(color)}"></stop>`).join("")}
+              </linearGradient>
+            `;
+          }).join("")}
+          ${renderEdges.map((edge) => `
+            <marker id="${graphEdgeMarkerId(edge)}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="${escapeProjectionHtml(edge.style.color)}"></path>
+            </marker>
+          `).join("")}
+        </defs>
+        <rect class="${escapeProjectionHtml(options.surfaceClass || "graph-surface")}" x="0" y="0" width="${width}" height="${height}"></rect>
+        <g class="graph-layer" transform="translate(${viewport.x} ${viewport.y}) scale(${viewport.scale})">
+          ${renderEdges.map((edge) => buildProjectionEdgeMarkup(edge, options)).join("")}
+          ${nodes.map((node) => buildProjectionNodeMarkup(node, options)).join("")}
+          <g class="graph-edge-labels-layer">${options.edgeLabels === "none" ? "" : renderEdges.map((edge) => buildProjectionEdgeLabelMarkup(edge, options)).join("")}</g>
+        </g>
+        <g class="graph-travel-layer">${options.travelMarkup || ""}</g>
+      </svg>
+    `
+  };
+}
+
+function limitProjectionHubEdgesForRender(edges = [], options = {}) {
+  const maxPerHub = Number(options.maxRenderedEdgesPerHub || Infinity);
+  if (!Number.isFinite(maxPerHub) || maxPerHub <= 0 || edges.length <= maxPerHub) return edges;
+  const incidentCounts = new Map();
+  for (const edge of edges) {
+    const sourceId = edge.source?.id ?? edge.source;
+    const targetId = edge.target?.id ?? edge.target;
+    incidentCounts.set(sourceId, (incidentCounts.get(sourceId) || 0) + 1);
+    incidentCounts.set(targetId, (incidentCounts.get(targetId) || 0) + 1);
+  }
+  const visibleCounts = new Map();
+  const sorted = edges.slice().sort((a, b) => {
+    const selectedCompare = Number(Boolean(b.source?.selected || b.target?.selected)) - Number(Boolean(a.source?.selected || a.target?.selected));
+    if (selectedCompare !== 0) return selectedCompare;
+    const distanceCompare = Number(a.distance || 0) - Number(b.distance || 0);
+    if (distanceCompare !== 0) return distanceCompare;
+    return compareProjectionEdgesByIdentity(a, b);
+  });
+  const visible = new Set();
+  for (const edge of sorted) {
+    const sourceId = edge.source?.id ?? edge.source;
+    const targetId = edge.target?.id ?? edge.target;
+    const sourceLimit = incidentCounts.get(sourceId) > maxPerHub;
+    const targetLimit = incidentCounts.get(targetId) > maxPerHub;
+    const sourceVisible = visibleCounts.get(sourceId) || 0;
+    const targetVisible = visibleCounts.get(targetId) || 0;
+    if ((sourceLimit && sourceVisible >= maxPerHub) || (targetLimit && targetVisible >= maxPerHub)) continue;
+    visible.add(edge.key);
+    visibleCounts.set(sourceId, sourceVisible + 1);
+    visibleCounts.set(targetId, targetVisible + 1);
+  }
+  return edges.filter((edge) => visible.has(edge.key));
+}
+
 export function wrapProjectionText(value, options = {}) {
   const text = String(value || "Untitled").trim() || "Untitled";
   const maxChars = Math.max(8, Number(options.maxCharsPerLine || 16));
@@ -259,13 +489,31 @@ export function buildHopNeighborhood(nodes = [], edges = [], options = {}) {
     4: { minWeight: 2, maxSecond: 24, maxThird: 20, maxFourth: 16 }
   };
   const settings = depthSettings[Math.min(4, maxDepth)] || depthSettings[2];
+  const maxNeighborsPerNode = Math.max(1, Number(options.maxNeighborsPerNode || 40));
+  const highDegreeThreshold = Math.max(1, Number(options.highDegreeThreshold || 60));
   const byId = new Map(nodes.map((node) => [node.id, node]));
   const eligibleEdges = enrichProjectionEdges(nodes, edges)
     .filter((edge) => edgeFilter(edge))
     .map((edge) => ({ ...edge, score: edgeScore(edge) }))
-    .sort((a, b) => Number(b.score || 0) - Number(a.score || 0));
+    .sort(compareProjectionEdgesByScoreThenIdentity);
+
+  // Total degree of every node across the filtered edge set. Used both for the
+  // adaptive-depth safeguard and for surfacing high-degree ("hub") warnings.
+  const degrees = new Map();
+  for (const edge of eligibleEdges) {
+    degrees.set(edge.source, (degrees.get(edge.source) || 0) + 1);
+    degrees.set(edge.target, (degrees.get(edge.target) || 0) + 1);
+  }
+  const focusDegree = degrees.get(focusId) || 0;
+
+  // Adaptive depth: expanding many hops out from a very high-degree focus node
+  // can blow up node/edge counts (and browser memory). Contain such focuses to
+  // a single hop so the viewer stays responsive.
+  const effectiveMaxDepth = focusDegree > highDegreeThreshold ? 1 : maxDepth;
+
   const visibleIds = new Set();
   const distances = {};
+  const truncated = new Set();
 
   if (focusId && byId.has(focusId)) {
     visibleIds.add(focusId);
@@ -273,18 +521,29 @@ export function buildHopNeighborhood(nodes = [], edges = [], options = {}) {
   }
 
   let frontier = new Set([focusId].filter(Boolean));
-  for (let depth = 1; depth <= maxDepth; depth++) {
+  for (let depth = 1; depth <= effectiveMaxDepth; depth++) {
     const nextFrontier = new Set();
     const candidateEdges = depth === 1
       ? eligibleEdges.filter((edge) => edge.source === focusId || edge.target === focusId)
       : eligibleEdges;
+    // Cap how many new neighbors any single node contributes. Because
+    // eligibleEdges is sorted by score (desc), the retained neighbors are the
+    // top-N by score, and the rest are dropped to protect memory.
+    const addedFromNode = new Map();
     for (const edge of candidateEdges) {
       const sourceInFrontier = frontier.has(edge.source);
       const targetInFrontier = frontier.has(edge.target);
       if (!sourceInFrontier && !targetInFrontier) continue;
+      const fromId = sourceInFrontier ? edge.source : edge.target;
       const nextId = sourceInFrontier ? edge.target : edge.source;
       const nextNode = byId.get(nextId);
       if (!nextNode || visibleIds.has(nextId) || !nodeFilter(nextNode)) continue;
+      const addedCount = addedFromNode.get(fromId) || 0;
+      if (addedCount >= maxNeighborsPerNode) {
+        truncated.add(fromId);
+        continue;
+      }
+      addedFromNode.set(fromId, addedCount + 1);
       visibleIds.add(nextId);
       distances[nextId] = depth;
       nextFrontier.add(nextId);
@@ -293,14 +552,28 @@ export function buildHopNeighborhood(nodes = [], edges = [], options = {}) {
     if (!frontier.size) break;
   }
 
-  const visibleNodes = nodes.filter((node) => visibleIds.has(node.id) && (node.id === focusId || nodeFilter(node)));
+  const visibleNodes = nodes
+    .filter((node) => visibleIds.has(node.id) && (node.id === focusId || nodeFilter(node)))
+    .sort((a, b) => compareProjectionNodesByVisibility(a, b, focusId, distances));
   const visibleNodeIds = new Set(visibleNodes.map((node) => node.id));
-  const visibleEdges = eligibleEdges.filter((edge) => visibleNodeIds.has(edge.source) && visibleNodeIds.has(edge.target));
+  const visibleEdges = eligibleEdges
+    .filter((edge) => visibleNodeIds.has(edge.source) && visibleNodeIds.has(edge.target))
+    .sort(compareProjectionEdgesByScoreThenIdentity);
+
+  const degreesById = {};
+  for (const node of visibleNodes) {
+    degreesById[node.id] = degrees.get(node.id) || 0;
+  }
 
   return {
     nodes: visibleNodes,
     edges: visibleEdges,
-    distances
+    distances,
+    degrees: degreesById,
+    truncated: [...truncated],
+    focusDegree,
+    highDegreeThreshold,
+    depthLimited: effectiveMaxDepth < maxDepth
   };
 }
 
@@ -341,16 +614,23 @@ export function layoutReadableProjection(visible = {}, options = {}) {
   const focusId = options.focusId || visible.focusId || "";
   const registry = options.registry || {};
   const maxDepth = Number(options.maxDepth || 4);
+  const safeArea = projectionViewportSafeArea(width, height, options);
+  const degreesById = visible.degrees || {};
+  const highDegreeThreshold = Math.max(1, Number(visible.highDegreeThreshold || options.highDegreeThreshold || 60));
+  const truncatedIds = new Set(visible.truncated || []);
   const nodes = (visible.nodes || []).map((node) => {
     const distance = visible.distances?.[node.id] || (node.id === focusId ? 0 : maxDepth);
+    const degree = Number(degreesById[node.id] || 0);
     return {
       ...node,
       style: nodeProjectionStyle(node, registry),
       selected: node.id === focusId,
       distance,
+      degree,
+      highDegree: degree >= highDegreeThreshold || truncatedIds.has(node.id),
       depth: projectionDepthStyle(distance, node.id === focusId)
     };
-  });
+  }).sort((a, b) => compareProjectionNodesByVisibility(a, b, focusId, visible.distances || {}));
   const byId = new Map(nodes.map((node) => [node.id, node]));
 
   for (const node of nodes) {
@@ -364,9 +644,8 @@ export function layoutReadableProjection(visible = {}, options = {}) {
     node.depthScale = node.depth.scale;
     node.hasProjectionMedia = projectionNodeHasMedia(node);
   }
-
-  const centerX = width / 2;
-  const centerY = height / 2;
+  const centerX = safeArea.left + (safeArea.width / 2);
+  const centerY = safeArea.top + (safeArea.height / 2);
   const focus = byId.get(focusId) || nodes[0] || null;
   if (focus) {
     focus.x = centerX;
@@ -375,6 +654,8 @@ export function layoutReadableProjection(visible = {}, options = {}) {
   }
 
   const edges = (visible.edges || [])
+    .slice()
+    .sort(compareProjectionEdgesByScoreThenIdentity)
     .map((edge, index) => {
       const source = byId.get(edge.source);
       const target = byId.get(edge.target);
@@ -398,37 +679,457 @@ export function layoutReadableProjection(visible = {}, options = {}) {
       };
     })
     .filter(Boolean)
-    .sort((a, b) => Number(b.distance || 0) - Number(a.distance || 0));
+    .sort((a, b) => {
+      const distanceCompare = Number(b.distance || 0) - Number(a.distance || 0);
+      if (distanceCompare !== 0) return distanceCompare;
+      return compareProjectionEdgesByIdentity(a, b);
+    });
 
   assignParallelEdgeLanes(edges);
 
-  seedProjectionNodes(nodes, edges, width, height, focusId, options);
-  relaxProjectionForces(nodes, edges, width, height, options);
+  assignRadialClusterPositions(nodes, edges, width, height, focusId, options);
+  distributeDenseDistanceRings(nodes, width, height, options);
+  suppressDenseProjectionLabels(nodes, width, height, options);
   resolveProjectionNodeCollisions(nodes, width, height, {
     ...options,
-    padding: Number(options.padding || 118),
-    passes: Number(options.passes || 36)
+    padding: Number(options.clusterPadding || options.padding || 40),
+    passes: Number(options.clusterPasses || 22)
+  });
+  restoreClusterAngles(nodes, width, height, {
+    ...options,
+    clusterAngleRestore: Number(options.clusterAngleRestore ?? 0.6),
+    clusterRadiusRestore: Number(options.clusterRadiusRestore ?? 0.72)
+  });
+  resolveProjectionNodeCollisions(nodes, width, height, {
+    ...options,
+    padding: Number(options.clusterFinalPadding || 14),
+    passes: Number(options.clusterFinalPasses || 6)
+  });
+  const shouldClamp = options.clampToViewport !== false && nodes.length <= Number(options.clampNodeLimit || 80);
+  if (shouldClamp) clampProjectionNodesToViewport(nodes, width, height, options);
+  assignFanEdgeCurvature(edges);
+
+  nodes.sort((a, b) => {
+    const distanceCompare = Number(b.distance || 0) - Number(a.distance || 0);
+    if (distanceCompare !== 0) return distanceCompare;
+    return projectionNodeSortKey(a).localeCompare(projectionNodeSortKey(b));
   });
 
-  nodes.sort((a, b) => Number(b.distance || 0) - Number(a.distance || 0));
-
   return { nodes, edges, distances: visible.distances || {}, focusId };
+}
+
+function compareProjectionNodesByVisibility(a, b, focusId = "", distances = {}) {
+  const leftFocus = a?.id === focusId ? 0 : 1;
+  const rightFocus = b?.id === focusId ? 0 : 1;
+  if (leftFocus !== rightFocus) return leftFocus - rightFocus;
+  const leftDistance = Number(distances?.[a?.id] ?? 999);
+  const rightDistance = Number(distances?.[b?.id] ?? 999);
+  if (leftDistance !== rightDistance) return leftDistance - rightDistance;
+  return projectionNodeSortKey(a).localeCompare(projectionNodeSortKey(b));
+}
+
+function compareProjectionEdgesByScoreThenIdentity(a, b) {
+  const scoreCompare = Number(b?.score || 0) - Number(a?.score || 0);
+  if (scoreCompare !== 0) return scoreCompare;
+  return compareProjectionEdgesByIdentity(a, b);
+}
+
+function compareProjectionEdgesByIdentity(a, b) {
+  return projectionEdgeSortKey(a).localeCompare(projectionEdgeSortKey(b));
+}
+
+function suppressDenseProjectionLabels(nodes = [], width = 900, height = 620, options = {}) {
+  if (options.preserveDenseLabels === true) return;
+  const totalLimit = Number(options.denseLabelNodeLimit || 260);
+  const distanceLimit = Number(options.denseLabelDistanceLimit || 90);
+  const labelBudget = Number(options.denseLabelMaxVisible || 220);
+  const byDistance = new Map();
+  for (const node of nodes) {
+    const distance = Math.max(0, Number(node.distance || 0));
+    byDistance.set(distance, (byDistance.get(distance) || 0) + 1);
+  }
+  const denseTotal = nodes.length > totalLimit;
+  if (!denseTotal && ![...byDistance.values()].some((count) => count > distanceLimit)) return;
+
+  const safeArea = projectionViewportSafeArea(width, height, options);
+  const nodeCount = nodes.length;
+  const virtualScale = Math.max(1, Math.sqrt(Math.max(1, nodeCount) / Number(options.clusterVirtualNodeCount || 80)));
+  const layoutSafeArea = virtualScale > 1.01
+    ? expandProjectionSafeArea(safeArea, virtualScale)
+    : safeArea;
+  const centerX = layoutSafeArea.left + layoutSafeArea.width / 2;
+  const centerY = layoutSafeArea.top + layoutSafeArea.height / 2;
+  const keep = new Set(nodes.filter((node) => node.selected).map((node) => node.id));
+
+  const candidatesByDistance = [...byDistance.keys()]
+    .filter((distance) => distance > 0)
+    .sort((left, right) => left - right)
+    .map((distance) => nodes
+      .filter((node) => Math.max(1, Number(node.distance || 1)) === distance)
+      .sort((a, b) => {
+        const angleA = Math.atan2(Number(a.y || 0) - centerY, Number(a.x || 0) - centerX);
+        const angleB = Math.atan2(Number(b.y || 0) - centerY, Number(b.x || 0) - centerX);
+        return angleA - angleB || projectionNodeSortKey(a).localeCompare(projectionNodeSortKey(b));
+      }));
+
+  let remainingBudget = Math.max(0, labelBudget - keep.size);
+  for (const group of candidatesByDistance) {
+    if (remainingBudget <= 0) break;
+    const ringLimit = remainingBudget;
+    const take = Math.min(group.length, ringLimit);
+    if (take <= 0) continue;
+    if (take >= group.length) {
+      for (const node of group) keep.add(node.id);
+      remainingBudget -= group.length;
+      continue;
+    }
+    const step = group.length / take;
+    for (let index = 0; index < take; index++) {
+      keep.add(group[Math.floor(index * step)]?.id);
+    }
+    remainingBudget -= take;
+  }
+
+  for (const node of nodes) {
+    if (!node.selected && keep.has(node.id)) {
+      node.showLabel = true;
+      node.showType = Number(node.distance || 0) <= 1;
+      node.labelMax = Math.max(14, Number(node.labelMax || 0));
+      node.labelOpacity = Math.max(0.72, Number(node.labelOpacity || 0));
+      continue;
+    }
+    if (node.selected) continue;
+    const distance = Math.max(1, Number(node.distance || 1));
+    const denseRing = (byDistance.get(distance) || 0) > distanceLimit;
+    if ((!denseTotal && !denseRing) || keep.has(node.id)) continue;
+    node.showLabel = false;
+    node.showType = false;
+    node.labelMax = 0;
+    node.labelOpacity = 0;
+  }
+}
+
+function projectionNodeSortKey(node = {}) {
+  return [
+    node.id,
+    node.protocol_id,
+    node.protocolId,
+    node.key,
+    node.type,
+    node.title
+  ].filter(Boolean).map(String).join("|").toLowerCase();
+}
+
+function projectionEdgeSortKey(edge = {}) {
+  return [
+    edge.source?.id || edge.source || edge.sourceId || edge.from,
+    edge.target?.id || edge.target || edge.targetId || edge.to,
+    edge.type,
+    edge.id,
+    edge.key
+  ].filter(Boolean).map(String).join("|").toLowerCase();
+}
+
+function assignRadialClusterPositions(nodes, edges, width, height, focusId, options = {}) {
+  const safeArea = projectionViewportSafeArea(width, height, options);
+  const nodeCount = nodes.length;
+  const virtualScale = Math.max(1, Math.sqrt(Math.max(1, nodeCount) / Number(options.clusterVirtualNodeCount || 80)));
+  const layoutSafeArea = virtualScale > 1.01
+    ? expandProjectionSafeArea(safeArea, virtualScale)
+    : safeArea;
+  const centerX = layoutSafeArea.left + (layoutSafeArea.width / 2);
+  const centerY = layoutSafeArea.top + (layoutSafeArea.height / 2);
+  // Ring radii must fit inside the viewport box, otherwise the final clamp
+  // squashes the outer hops onto the borders and destroys the clustering.
+  const distancesPresent = nodes
+    .map((node) => Number(node.distance || 0))
+    .filter((value) => Number.isFinite(value) && value > 0);
+  const maxDistancePresent = Math.max(1, ...distancesPresent);
+  // The first ring MUST clear the focus node, otherwise hop-1 collides with the
+  // focus and gets flung across the centre — which makes every child angle
+  // meaningless and scatters the whole tree.
+  const focusRadius = Number(options.focusRadius || 62);
+  const focusClearance = Number(options.clusterFocusClearance ?? (focusRadius + 120));
+  const ringMargin = Number(options.clusterRingMargin ?? 74);
+  const availableRadius = Math.max(
+    focusClearance + 90,
+    (Math.min(layoutSafeArea.width, layoutSafeArea.height) / 2) - ringMargin
+  );
+  const preferredGap = Number(options.clusterRingGap ?? 188);
+  let ringRadii;
+  if (options.ringRadii) {
+    ringRadii = options.ringRadii;
+  } else if (maxDistancePresent <= 1) {
+    ringRadii = [0, focusClearance];
+  } else {
+    const gap = Math.min(preferredGap, (availableRadius - focusClearance) / (maxDistancePresent - 1));
+    ringRadii = [0, focusClearance];
+    for (let depth = 2; depth <= maxDistancePresent; depth++) {
+      ringRadii[depth] = focusClearance + (gap * (depth - 1));
+    }
+  }
+  const maxIndex = ringRadii.length - 1;
+  // Cap how wide a parent's children may fan so descendants hug the parent's
+  // outward direction instead of spreading across the whole inherited wedge.
+  const maxFan = clampNumber(Number(options.clusterMaxFan ?? 1.55), 0.25, Math.PI * 2, 1.55);
+  const byId = new Map(nodes.map((node) => [node.id, node]));
+  const focus = byId.get(focusId) || nodes.find((node) => node.selected) || null;
+
+  const adjacency = new Map(nodes.map((node) => [node.id, []]));
+  for (const edge of edges) {
+    const sourceId = edge.source?.id ?? edge.source;
+    const targetId = edge.target?.id ?? edge.target;
+    if (sourceId === targetId) continue;
+    if (adjacency.has(sourceId) && byId.has(targetId)) adjacency.get(sourceId).push(targetId);
+    if (adjacency.has(targetId) && byId.has(sourceId)) adjacency.get(targetId).push(sourceId);
+  }
+
+  // Attach each node to the neighbor one hop closer to the focus so descendants
+  // nest inside the angular wedge of the hop-1 node they branch from.
+  const childrenOf = new Map(nodes.map((node) => [node.id, []]));
+  const rootIds = [];
+  for (const node of nodes) {
+    if (!focus || node.id === focus.id) continue;
+    const distance = Number(node.distance || 0);
+    if (distance <= 1) {
+      rootIds.push(node.id);
+      continue;
+    }
+    let parentId = null;
+    let parentKey = null;
+    for (const neighborId of adjacency.get(node.id) || []) {
+      const neighbor = byId.get(neighborId);
+      if (!neighbor || Number(neighbor.distance || 0) !== distance - 1) continue;
+      const key = projectionNodeSortKey(neighbor);
+      if (parentId === null || key < parentKey) {
+        parentId = neighborId;
+        parentKey = key;
+      }
+    }
+    if (parentId !== null) childrenOf.get(parentId).push(node.id);
+    else rootIds.push(node.id);
+  }
+
+  const sortIds = (ids) => ids
+    .slice()
+    .sort((a, b) => projectionNodeSortKey(byId.get(a)).localeCompare(projectionNodeSortKey(byId.get(b))));
+  for (const [key, list] of childrenOf) childrenOf.set(key, sortIds(list));
+  const roots = sortIds(rootIds);
+
+  const weightCache = new Map();
+  const weightOf = (id) => {
+    if (weightCache.has(id)) return weightCache.get(id);
+    weightCache.set(id, 1);
+    const kids = childrenOf.get(id) || [];
+    if (!kids.length) return 1;
+    let total = 0;
+    for (const kid of kids) total += weightOf(kid);
+    const weight = Math.max(1, total);
+    weightCache.set(id, weight);
+    return weight;
+  };
+
+  const tightness = clampNumber(Number(options.clusterTightness ?? 0.78), 0.3, 1, 0.78);
+
+  const placeSubtree = (id, angleStart, angleEnd) => {
+    const node = byId.get(id);
+    if (!node) return;
+    const depth = Math.min(maxIndex, Math.max(1, Number(node.distance || 1)));
+    const radius = ringRadii[depth] || (300 + depth * 260);
+    const mid = (angleStart + angleEnd) / 2;
+    node.x = centerX + Math.cos(mid) * radius;
+    node.y = centerY + Math.sin(mid) * radius;
+    node.clusterAngle = mid;
+    node.clusterRadius = radius;
+    const kids = childrenOf.get(id) || [];
+    if (!kids.length) return;
+    const totalWeight = kids.reduce((sum, kid) => sum + weightOf(kid), 0) || kids.length;
+    // Keep each child fan narrower than the inherited wedge AND capped so siblings
+    // hug the parent's outward direction rather than spraying across the canvas.
+    const inheritedSpan = (angleEnd - angleStart) * tightness;
+    const span = Math.min(inheritedSpan, maxFan);
+    let cursor = mid - (span / 2);
+    for (const kid of kids) {
+      const kidSpan = span * (weightOf(kid) / totalWeight);
+      placeSubtree(kid, cursor, cursor + kidSpan);
+      cursor += kidSpan;
+    }
+  };
+
+  if (focus) {
+    focus.x = centerX;
+    focus.y = centerY;
+    focus.clusterAngle = 0;
+  }
+
+  const totalRootWeight = roots.reduce((sum, id) => sum + weightOf(id), 0) || roots.length || 1;
+  const clusterGap = roots.length > 1 ? clampNumber(Number(options.clusterGap ?? 0.05), 0, 0.4, 0.05) : 0;
+  const usableSpan = (Math.PI * 2) - (clusterGap * roots.length);
+  let cursor = -Math.PI / 2;
+  for (const id of roots) {
+    const rootSpan = usableSpan * (weightOf(id) / totalRootWeight);
+    placeSubtree(id, cursor, cursor + rootSpan);
+    cursor += rootSpan + clusterGap;
+  }
+}
+
+function distributeDenseDistanceRings(nodes, width, height, options = {}) {
+  const groups = new Map();
+  for (const node of nodes) {
+    if (node.selected) continue;
+    const distance = Math.max(1, Number(node.distance || 1));
+    if (!groups.has(distance)) groups.set(distance, []);
+    groups.get(distance).push(node);
+  }
+  if (!groups.size) return;
+
+  const safeArea = projectionViewportSafeArea(width, height, options);
+  const nodeCount = nodes.length;
+  const virtualScale = Math.max(1, Math.sqrt(Math.max(1, nodeCount) / Number(options.clusterVirtualNodeCount || 80)));
+  const layoutSafeArea = virtualScale > 1.01
+    ? expandProjectionSafeArea(safeArea, virtualScale)
+    : safeArea;
+  const centerX = layoutSafeArea.left + layoutSafeArea.width / 2;
+  const centerY = layoutSafeArea.top + layoutSafeArea.height / 2;
+  const baseSpacing = Number(options.clusterDenseSpacing || 172);
+  const ringStep = Number(options.clusterDenseRingStep || baseSpacing * 0.86);
+  const threshold = Number(options.clusterDenseThreshold || 28);
+
+  for (const [distance, group] of groups) {
+    if (group.length < threshold) continue;
+    const sorted = group.slice().sort((a, b) => {
+      const angleA = Math.atan2(Number(a.y || 0) - centerY, Number(a.x || 0) - centerX);
+      const angleB = Math.atan2(Number(b.y || 0) - centerY, Number(b.x || 0) - centerX);
+      const angleCompare = angleA - angleB;
+      if (Math.abs(angleCompare) > 0.0001) return angleCompare;
+      return projectionNodeSortKey(a).localeCompare(projectionNodeSortKey(b));
+    });
+    const currentRadii = sorted.map((node) => Math.hypot(Number(node.x || 0) - centerX, Number(node.y || 0) - centerY)).filter(Number.isFinite);
+    const baseRadius = Math.max(
+      Number(options.focusRadius || 62) + baseSpacing,
+      currentRadii.length ? Math.min(...currentRadii) : (Number(options.focusRadius || 62) + baseSpacing),
+      (distance * baseSpacing) + Number(options.focusRadius || 62)
+    );
+    const firstCapacity = Math.max(6, Math.floor((Math.PI * 2 * baseRadius) / baseSpacing));
+    if (sorted.length <= firstCapacity) continue;
+
+    let remaining = sorted.length;
+    let cursor = 0;
+    let ring = 0;
+    while (remaining > 0) {
+      const radius = baseRadius + ring * ringStep;
+      const capacity = Math.max(6, Math.floor((Math.PI * 2 * radius) / baseSpacing));
+      const take = Math.min(remaining, capacity);
+      const angleOffset = -Math.PI / 2 + (ring % 2 ? Math.PI / Math.max(1, take) : 0);
+      for (let index = 0; index < take; index++) {
+        const node = sorted[cursor + index];
+        const angle = angleOffset + (Math.PI * 2 * index) / take;
+        node.x = centerX + Math.cos(angle) * radius;
+        node.y = centerY + Math.sin(angle) * radius;
+        node.clusterAngle = angle;
+        node.clusterRadius = radius;
+      }
+      cursor += take;
+      remaining -= take;
+      ring += 1;
+    }
+  }
+}
+
+function restoreClusterAngles(nodes, width, height, options = {}) {
+  const safeArea = projectionViewportSafeArea(width, height, options);
+  const centerX = safeArea.left + (safeArea.width / 2);
+  const centerY = safeArea.top + (safeArea.height / 2);
+  const blend = clampNumber(Number(options.clusterAngleRestore ?? 0.4), 0, 1, 0.4);
+  const radiusBlend = clampNumber(Number(options.clusterRadiusRestore ?? 0.5), 0, 1, 0.5);
+  if (blend <= 0 && radiusBlend <= 0) return;
+  for (const node of nodes) {
+    if (node.selected || typeof node.clusterAngle !== "number") continue;
+    const dx = node.x - centerX;
+    const dy = node.y - centerY;
+    const currentRadius = Math.hypot(dx, dy) || 1;
+    const currentAngle = Math.atan2(dy, dx);
+    let delta = node.clusterAngle - currentAngle;
+    delta = Math.atan2(Math.sin(delta), Math.cos(delta));
+    const angle = currentAngle + (delta * blend);
+    // Pull the node back toward its assigned ring so collisions cannot collapse a
+    // hop into the focus or bleed nodes across neighbouring rings.
+    const targetRadius = typeof node.clusterRadius === "number" ? node.clusterRadius : currentRadius;
+    const radius = currentRadius + ((targetRadius - currentRadius) * radiusBlend);
+    node.x = centerX + Math.cos(angle) * radius;
+    node.y = centerY + Math.sin(angle) * radius;
+  }
+}
+
+function clampProjectionNodesToViewport(nodes, width, height, options = {}) {
+  const safeArea = projectionViewportSafeArea(width, height, options);
+  for (const node of nodes) {
+    if (node?.selected) continue;
+    const bounds = projectionNodeBounds(node);
+    if (bounds.minX < safeArea.left) {
+      node.x += safeArea.left - bounds.minX;
+    }
+    if (bounds.maxX > safeArea.right) {
+      node.x -= bounds.maxX - safeArea.right;
+    }
+    const nextBoundsX = projectionNodeBounds(node);
+    if (nextBoundsX.minY < safeArea.top) {
+      node.y += safeArea.top - nextBoundsX.minY;
+    }
+    if (nextBoundsX.maxY > safeArea.bottom) {
+      node.y -= nextBoundsX.maxY - safeArea.bottom;
+    }
+  }
+}
+
+function expandProjectionSafeArea(safeArea, scale = 1) {
+  const resolvedScale = Math.max(1, Number(scale) || 1);
+  const centerX = safeArea.left + safeArea.width / 2;
+  const centerY = safeArea.top + safeArea.height / 2;
+  const width = safeArea.width * resolvedScale;
+  const height = safeArea.height * resolvedScale;
+  return {
+    left: centerX - width / 2,
+    right: centerX + width / 2,
+    top: centerY - height / 2,
+    bottom: centerY + height / 2,
+    width,
+    height
+  };
 }
 
 export function fitReadableProjectionViewport(nodes = [], options = {}) {
   if (!nodes.length) return { x: 0, y: 0, scale: 1 };
   const width = Number(options.width || 900);
   const height = Number(options.height || 620);
-  const padding = Number(options.padding || 48);
+  const safeArea = projectionViewportSafeArea(width, height, options, Number(options.padding || 48));
   const maxScale = Number(options.maxScale || 1.9);
   const minScale = Number(options.minScale || 0.26);
   const bounds = nodes.reduce((acc, node) => mergeBounds(acc, projectionNodeBounds(node)), { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity });
   const graphWidth = Math.max(1, bounds.maxX - bounds.minX);
   const graphHeight = Math.max(1, bounds.maxY - bounds.minY);
-  const scale = clampNumber(Math.min((width - padding * 2) / graphWidth, (height - padding * 2) / graphHeight, maxScale), minScale, maxScale, 1);
-  const x = width / 2 - ((bounds.minX + bounds.maxX) / 2) * scale;
-  const y = height / 2 - ((bounds.minY + bounds.maxY) / 2) * scale;
+  const scale = clampNumber(Math.min(safeArea.width / graphWidth, safeArea.height / graphHeight, maxScale), minScale, maxScale, 1);
+  const x = safeArea.left + (safeArea.width / 2) - ((bounds.minX + bounds.maxX) / 2) * scale;
+  const y = safeArea.top + (safeArea.height / 2) - ((bounds.minY + bounds.maxY) / 2) * scale;
   return { x, y, scale };
+}
+
+function projectionViewportSafeArea(width, height, options = {}, fallbackInset = 18) {
+  const uniform = Number(options.viewportPadding ?? fallbackInset);
+  const left = Number(options.viewportPaddingLeft ?? uniform);
+  const rightInset = Number(options.viewportPaddingRight ?? uniform);
+  const top = Number(options.viewportPaddingTop ?? uniform);
+  const bottomInset = Number(options.viewportPaddingBottom ?? uniform);
+  const right = Math.max(left + 1, width - rightInset);
+  const bottom = Math.max(top + 1, height - bottomInset);
+  return {
+    left,
+    right,
+    top,
+    bottom,
+    width: Math.max(1, right - left),
+    height: Math.max(1, bottom - top)
+  };
 }
 
 export function resolveProjectionNodeCollisions(nodes = [], width = 900, height = 620, options = {}) {
@@ -553,6 +1254,50 @@ function enrichProjectionEdges(nodes = [], edges = []) {
   const seen = new Set(deduped.map((edge) => `${normalizeNodeRef(edge.source)}::${edge.type || "related_to"}::${normalizeNodeRef(edge.target)}`));
   const synthetic = synthesizeTrailProjectionEdges(nodes, seen);
   return [...deduped, ...synthetic];
+}
+
+function assignFanEdgeCurvature(edges = []) {
+  // For each node that appears as source OR target of multiple edges, sort those
+  // edges by angle to the other endpoint and assign staggered curvature offsets
+  // so edges fanning out from the same hub arc apart, separating their label midpoints.
+  const fanSpacing = 52; // px of curvature per rank step
+
+  function applyHub(group, getHub, getOther, signFactor) {
+    if (group.length < 2) return;
+    const hub = getHub(group[0]);
+    const hx = Number(hub?.x || 0);
+    const hy = Number(hub?.y || 0);
+    const sorted = group.slice().sort((a, b) => {
+      const ao = getOther(a);
+      const bo = getOther(b);
+      const aA = Math.atan2((ao?.y || 0) - hy, (ao?.x || 0) - hx);
+      const bA = Math.atan2((bo?.y || 0) - hy, (bo?.x || 0) - hx);
+      return aA - bA;
+    });
+    const n = sorted.length;
+    sorted.forEach((edge, i) => {
+      const rank = i - (n - 1) / 2;
+      edge.fanCurvatureOffset = (edge.fanCurvatureOffset || 0) + rank * fanSpacing * signFactor;
+    });
+  }
+
+  for (const edge of edges) edge.fanCurvatureOffset = 0;
+
+  const bySource = new Map();
+  for (const edge of edges) {
+    const sid = String(edge?.source?.id || "");
+    if (!bySource.has(sid)) bySource.set(sid, []);
+    bySource.get(sid).push(edge);
+  }
+  for (const group of bySource.values()) applyHub(group, e => e.source, e => e.target, 1);
+
+  const byTarget = new Map();
+  for (const edge of edges) {
+    const tid = String(edge?.target?.id || "");
+    if (!byTarget.has(tid)) byTarget.set(tid, []);
+    byTarget.get(tid).push(edge);
+  }
+  for (const group of byTarget.values()) applyHub(group, e => e.target, e => e.source, -1);
 }
 
 function assignParallelEdgeLanes(edges = []) {
@@ -706,131 +1451,6 @@ function nodeRefs(node) {
   ].filter(Boolean).map(normalizeNodeRef);
 }
 
-function seedProjectionNodes(nodes, edges, width, height, focusId, options = {}) {
-  const centerX = width / 2;
-  const centerY = height / 2;
-  const countsByDepth = new Map();
-  nodes.forEach((node) => {
-    const depth = Math.min(4, Math.max(0, Number(node.distance || 0)));
-    countsByDepth.set(depth, (countsByDepth.get(depth) || 0) + 1);
-  });
-
-  nodes.forEach((node, index) => {
-    if (node.id === focusId || node.selected) {
-      node.x = centerX;
-      node.y = centerY;
-      return;
-    }
-    const depth = Math.min(4, Math.max(1, Number(node.distance || 1)));
-    const count = countsByDepth.get(depth) || 1;
-    const depthOffset = depth * 0.41;
-    const angle = stableAngle(node.id || `${depth}-${index}`) + depthOffset;
-    const spread = Math.max(0, count - 8) * (depth === 1 ? 16 : 12);
-    const radiusByDepth = options.ringRadii || [0, 340, 600, 880, 1160];
-    const radius = (radiusByDepth[depth] || (280 + depth * 240)) + spread;
-    node.x = centerX + Math.cos(angle) * radius;
-    node.y = centerY + Math.sin(angle) * radius;
-  });
-
-  const directEdges = edges.filter((edge) => edge.source.id === focusId || edge.target.id === focusId);
-  directEdges.forEach((edge, index) => {
-    const node = edge.source.id === focusId ? edge.target : edge.source;
-    if (!node || node.selected) return;
-    const angle = -Math.PI / 2 + (Math.PI * 2 * index) / Math.max(1, directEdges.length);
-    const radius = 340 + Math.max(0, (countsByDepth.get(1) || 1) - 10) * 14;
-    node.x = centerX + Math.cos(angle) * radius;
-    node.y = centerY + Math.sin(angle) * radius;
-  });
-}
-
-function relaxProjectionForces(nodes, edges, width, height, options = {}) {
-  const centerX = width / 2;
-  const centerY = height / 2;
-  const iterations = Number(options.forceIterations || 240);
-  const radiusByDepth = options.ringRadii || [0, 360, 640, 940, 1240];
-  const velocities = new Map(nodes.map((node) => [node.id, { x: 0, y: 0 }]));
-
-  for (let tick = 0; tick < iterations; tick++) {
-    const alpha = 1 - tick / iterations;
-    for (let i = 0; i < nodes.length; i++) {
-      for (let j = i + 1; j < nodes.length; j++) {
-        const a = nodes[i];
-        const b = nodes[j];
-        const av = velocities.get(a.id);
-        const bv = velocities.get(b.id);
-        if (!av || !bv) continue;
-        let dx = b.x - a.x;
-        let dy = b.y - a.y;
-        let distance = Math.hypot(dx, dy);
-        if (!distance) {
-          dx = Math.cos(stableAngle(`${a.id}-${b.id}`));
-          dy = Math.sin(stableAngle(`${a.id}-${b.id}`));
-          distance = 1;
-        }
-        const minDistance = projectionCollisionRadius(a) + projectionCollisionRadius(b) + 132;
-        const repulsion = Math.min(42, Math.max(0, (minDistance - distance) / minDistance) * 48 * alpha);
-        if (repulsion <= 0) continue;
-        const nx = dx / distance;
-        const ny = dy / distance;
-        if (!a.selected) {
-          av.x -= nx * repulsion;
-          av.y -= ny * repulsion;
-        }
-        if (!b.selected) {
-          bv.x += nx * repulsion;
-          bv.y += ny * repulsion;
-        }
-      }
-    }
-
-    edges.forEach((edge) => {
-      const source = edge.source;
-      const target = edge.target;
-      const sv = velocities.get(source.id);
-      const tv = velocities.get(target.id);
-      if (!sv || !tv) return;
-      const dx = target.x - source.x;
-      const dy = target.y - source.y;
-      const distance = Math.hypot(dx, dy) || 1;
-      const edgeDepth = Math.max(Number(source.distance || 0), Number(target.distance || 0));
-      const desired = edgeDepth <= 1 ? 360 : edgeDepth === 2 ? 470 : 620;
-      const pull = (distance - desired) * 0.009 * alpha;
-      const nx = dx / distance;
-      const ny = dy / distance;
-      if (!source.selected) {
-        sv.x += nx * pull;
-        sv.y += ny * pull;
-      }
-      if (!target.selected) {
-        tv.x -= nx * pull;
-        tv.y -= ny * pull;
-      }
-    });
-
-    nodes.forEach((node) => {
-      if (node.selected) {
-        node.x = centerX;
-        node.y = centerY;
-        return;
-      }
-      const depth = Math.min(4, Math.max(1, Number(node.distance || 1)));
-      const targetRadius = radiusByDepth[depth] || (300 + depth * 250);
-      const velocity = velocities.get(node.id);
-      if (!velocity) return;
-      const dx = node.x - centerX;
-      const dy = node.y - centerY;
-      const distance = Math.hypot(dx, dy) || 1;
-      const shellPull = (targetRadius - distance) * 0.011 * alpha;
-      velocity.x += (dx / distance) * shellPull;
-      velocity.y += (dy / distance) * shellPull;
-      node.x += velocity.x;
-      node.y += velocity.y;
-      velocity.x *= 0.72;
-      velocity.y *= 0.72;
-    });
-  }
-}
-
 function projectionCollisionRadius(node) {
   const base = Number(node.r || 24);
   if (node.showLabel === false) return base + 8;
@@ -886,16 +1506,6 @@ function mergeBounds(acc, bounds) {
   return acc;
 }
 
-function stableAngle(value) {
-  const text = String(value || "");
-  let hash = 2166136261;
-  for (let i = 0; i < text.length; i++) {
-    hash ^= text.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
-  }
-  return ((hash >>> 0) / 4294967295) * Math.PI * 2;
-}
-
 function dedupeProjectionEdges(edges = []) {
   const seen = new Set();
   return edges.filter((edge) => {
@@ -934,9 +1544,9 @@ function projectionEdgeDepthStyle(distance) {
   const depth = Math.min(4, Math.max(1, Number(distance || 1)));
   const styles = {
     1: { opacity: 0.82, arrowOpacity: 0.95, strokeWidth: 2.8, showLabel: true },
-    2: { opacity: 0.42, arrowOpacity: 0.52, strokeWidth: 1.8, showLabel: false },
-    3: { opacity: 0.2, arrowOpacity: 0.26, strokeWidth: 1.2, showLabel: false },
-    4: { opacity: 0.11, arrowOpacity: 0.16, strokeWidth: 0.9, showLabel: false }
+    2: { opacity: 0.60, arrowOpacity: 0.70, strokeWidth: 2, showLabel: false },
+    3: { opacity: 0.40, arrowOpacity: 0.50, strokeWidth: 1.5, showLabel: false },
+    4: { opacity: 0.28, arrowOpacity: 0.38, strokeWidth: 1.2, showLabel: false }
   };
   return styles[depth] || styles[4];
 }
@@ -957,7 +1567,9 @@ function projectionEdgeGeometry(edge, options = {}) {
   const bundleSpacing = Number(options.bundleSpacing || 26);
   const baseOffset = Math.min(42, Math.max(18, distance * 0.08));
   const offset = baseOffset + Math.abs(lane) * bundleSpacing;
-  const signedOffset = lane === 0 ? baseOffset : offset * Math.sign(lane);
+  const laneOffset = lane === 0 ? baseOffset : offset * Math.sign(lane);
+  const fanOffset = Number(edge?.fanCurvatureOffset || 0);
+  const signedOffset = laneOffset + fanOffset;
   const normalX = (-dy / distance) * signedOffset;
   const normalY = (dx / distance) * signedOffset;
   return {

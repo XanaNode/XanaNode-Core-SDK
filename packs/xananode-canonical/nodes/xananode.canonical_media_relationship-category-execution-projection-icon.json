@@ -1,0 +1,25 @@
+{
+  "id": "xananode.canonical:media/relationship-category-execution-projection-icon",
+  "title": "execution Relationship Category Projection Icon",
+  "type": "media",
+  "subtype": "projection_icon",
+  "media_type": "image",
+  "mime_type": "image/svg+xml",
+  "asset_path": "assets/projection/relationship-categories/execution.svg",
+  "asset_role": "relationship_category_projection_icon",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/execution.svg",
+  "rights_status": "open-source",
+  "importance": 3,
+  "summary": "The canonical projection icon for the execution relationship category.",
+  "relationships": [],
+  "content_id": "sha256:a2c04cc451291e97fc5d57cb36a31aee46f57a266048d73eb7ce735c24965ef8",
+  "source_snapshot": {
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/execution.svg",
+    "method": "archive",
+    "content_id": "sha256:a2c04cc451291e97fc5d57cb36a31aee46f57a266048d73eb7ce735c24965ef8",
+    "rights_status": "open-source",
+    "tool": "@xananode/core"
+  },
+  "alt": "execution Relationship Category Projection Icon"
+}

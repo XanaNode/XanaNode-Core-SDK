@@ -1,0 +1,13 @@
+{
+  "id": "xananode.canonical:schema/node-subtype-organism-cultivar",
+  "title": "Organism subtype: cultivar",
+  "type": "schema",
+  "subtype": "node_subtype_schema",
+  "importance": 4,
+  "summary": "cultivar is an allowed subtype of the organism node type.",
+  "version": "0.3.0",
+  "registry_type": "cultivar",
+  "registry_namespace": "xananode",
+  "parent_node_type": "organism",
+  "relationships": []
+}

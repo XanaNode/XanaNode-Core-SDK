@@ -6,15 +6,15 @@
   "importance": 5,
   "summary": "The canonical registry of standardized open-ended node properties for dates, coordinates, money, measurements, and external identifiers.",
   "relationships": [],
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-property-registry.v0.1.0.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-property-registry.v0.1.0.json",
   "asset_path": "assets/raw/protocol/schemas/xananode-property-registry.v0.1.0.json",
   "asset_role": "canonical_raw_source",
   "content_id": "sha256:a60b4ba549d97566097ddf2c8be5aef179120dff261e3485d0640c56a21bcd4f",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-property-registry.v0.1.0.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-property-registry.v0.1.0.json",
     "method": "archive",
-    "content_id": "sha256:e2e04473fc51138e1ccbd51463541b66c7b3dd47c1237f46accd43bdda005232",
+    "content_id": "sha256:8770b6488f978de466e0802d93d774008d6ef8cb00419b7910c34c928597d720",
     "rights_status": "canonical-public",
     "tool": "@xananode/core"
   }

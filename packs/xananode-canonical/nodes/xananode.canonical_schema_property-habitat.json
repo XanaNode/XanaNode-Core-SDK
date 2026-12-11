@@ -1,0 +1,25 @@
+{
+  "id": "xananode.canonical:schema/property-habitat",
+  "title": "Habitat",
+  "type": "schema",
+  "subtype": "property_registry_entry",
+  "importance": 4,
+  "summary": "The environment, ecological niche, range, or habitat associated with an organism or taxon.",
+  "registry_type": "habitat",
+  "category": "reference",
+  "aliases": [
+    "ecology",
+    "range"
+  ],
+  "applies_to": [
+    "organism"
+  ],
+  "unit_system": "none",
+  "value_schema": {
+    "type": "string"
+  },
+  "examples": [
+    "temperate urban woodland"
+  ],
+  "relationships": []
+}

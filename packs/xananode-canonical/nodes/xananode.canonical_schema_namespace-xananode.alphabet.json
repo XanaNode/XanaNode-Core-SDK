@@ -1,0 +1,12 @@
+{
+  "id": "xananode.canonical:schema/namespace-xananode.alphabet",
+  "title": "XanaNode Alphabet Example Namespace",
+  "type": "schema",
+  "subtype": "namespace_record",
+  "importance": 3,
+  "summary": "Namespace used by the tiny alphabet substrate for federation, media, and trail testing.",
+  "registry_type": "xananode.alphabet",
+  "schema_path": "",
+  "example_path": "",
+  "relationships": []
+}

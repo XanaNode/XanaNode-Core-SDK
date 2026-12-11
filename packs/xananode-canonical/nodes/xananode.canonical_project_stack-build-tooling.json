@@ -1,0 +1,19 @@
+{
+  "id": "xananode.canonical:project/stack-build-tooling",
+  "type": "project",
+  "title": "XanaNode stack build tooling",
+  "importance": 4,
+  "subtype": "ecosystem_component",
+  "summary": "Local orchestration, executable packaging and specialized substrate import/migration scripts. Workspace and Website sources are restored; release binaries require explicit builds and validation.",
+  "body": "Local orchestration, executable packaging and specialized substrate import/migration scripts. Workspace and Website sources are restored; release binaries require explicit builds and validation.\n\nImplementation status: implemented. Local availability: present. Reviewed: 2026-12-10.",
+  "implementation_status": "implemented",
+  "local_availability": "present",
+  "ecosystem_category": "tooling",
+  "workspace_path": "scripts",
+  "evidence_paths": [
+    "scripts/run-stack.mjs",
+    "scripts/package-executables.mjs"
+  ],
+  "reviewed_at": "2026-12-10",
+  "relationships": []
+}

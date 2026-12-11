@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A node record from examples/federation-example/review-workspace.",
   "artifact_path": "examples/federation-example/review-workspace/nodes/memory-substrate.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/review-workspace/nodes/memory-substrate.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/review-workspace/nodes/memory-substrate.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\n  \"id\": \"example.researcher_b:concept/memory-substrate\",\n  \"title\": \"Memory Substrate\",\n  \"type\": \"concept\",\n  \"importance\": 4,\n  \"summary\": \"A system for preserving context, lineage, and navigable memory over time.\",\n  \"aliases\": [\n    \"Knowledge Substrate\",\n    \"Relationship-Preserving Memory Structure\"\n  ],\n  \"relationships\": []\n}\n",
   "asset_path": "assets/raw/protocol/examples/federation-example/review-workspace/nodes/memory-substrate.json",
   "content_id": "sha256:deeee5b2de2a247eb195e8737cf6bca85783dde01c669164f4dd0ed4d45d2dba",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/review-workspace/nodes/memory-substrate.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/review-workspace/nodes/memory-substrate.json",
     "method": "archive",
     "content_id": "sha256:deeee5b2de2a247eb195e8737cf6bca85783dde01c669164f4dd0ed4d45d2dba",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\n  \"id\": \"example.researcher_b:concept/memory-substrate\",\n  \"title\": \"Memory Substrate\",\n  \"type\": \"concept\",\n  \"importance\": 4,\n  \"summary\": \"A system for preserving context, lineage, and navigable memory over time.\",\n  \"aliases\": [\n    \"Knowledge Substrate\",\n    \"Relationship-Preserving Memory Structure\"\n  ],\n  \"relationships\": []\n}\n"
 }

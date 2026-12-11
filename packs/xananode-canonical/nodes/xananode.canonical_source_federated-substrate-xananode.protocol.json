@@ -9,7 +9,7 @@
   "status": "canonical",
   "recommended_mode": "mounted",
   "source_url": "https://xananode.com/",
-  "repository": "https://github.com/kingc95/XanaNode-Protocol.git",
+  "repository": "https://github.com/XanaNode/XanaNode.git",
   "repository_branch": "main",
   "substrate_path": "substrate-source",
   "licenses": [

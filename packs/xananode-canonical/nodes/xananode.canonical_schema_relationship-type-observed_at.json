@@ -1,0 +1,21 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-observed_at",
+  "title": "Observed at",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 5,
+  "summary": "The source observation took place at, or is situated in, the target place.",
+  "version": "0.5.1",
+  "registry_type": "observed_at",
+  "registry_namespace": "xananode",
+  "category": "location",
+  "directionality": "asymmetric",
+  "inverse": "observation_site_of",
+  "color": "#84cc16",
+  "inverse_color": "#bef264",
+  "line_style": "dotted",
+  "inverse_line_style": "dashed",
+  "default_weight": 4,
+  "default_visibility": "primary",
+  "relationships": []
+}

@@ -44,3 +44,18 @@ test("core cli bundle alias emits bundle envelope", () => {
   assert.equal(bundled.data.output_dir, outDir);
   assert.ok(fs.existsSync(path.join(outDir, "substrate.json")));
 });
+
+test("core cli can import a TiddlyWiki export into an authored substrate", () => {
+  const sourceDir = fs.mkdtempSync(path.join(os.tmpdir(), "xananode-core-tiddly-source-"));
+  const tiddlyOut = path.join(sourceDir, "tiddly");
+  const importOut = path.join(sourceDir, "imported");
+
+  runCli(["init", sourceDir, "--name", "Tiddly Source", "--namespace", "tiddly.source", "--json"]);
+  runCli(["export-tiddlywiki", sourceDir, "--out", tiddlyOut, "--json"]);
+  const imported = runCli(["import-tiddlywiki", path.join(tiddlyOut, "xananode-tiddlers.json"), "--out", importOut, "--namespace", "tiddly.imported", "--json"]);
+
+  assert.equal(imported.ok, true);
+  assert.equal(imported.command, "import-tiddlywiki");
+  assert.equal(imported.data.manifest.namespace, "tiddly.imported");
+  assert.ok(fs.existsSync(path.join(importOut, "substrate.json")));
+});

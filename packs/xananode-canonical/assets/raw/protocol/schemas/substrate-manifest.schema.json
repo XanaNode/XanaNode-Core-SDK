@@ -61,6 +61,18 @@
     },
     "schema_version": { "type": "string" },
     "license": { "type": "string" },
+    "base_iri": {
+      "type": "string",
+      "format": "uri",
+      "description": "The canonical IRI prefix for this substrate. XanaNode IDs expand to <base_iri><type>/<local-id>. Enables JSON-LD and RDF interoperability. Example: https://xananode.org/substrate/example/"
+    },
+    "context": {
+      "oneOf": [
+        { "type": "string", "format": "uri" },
+        { "type": "array",  "items": { "type": "string", "format": "uri" } }
+      ],
+      "description": "URL(s) of the JSON-LD context(s) for this substrate. Defaults to https://xananode.org/contexts/xananode.context.jsonld"
+    },
     "sharing": {
       "type": "object",
       "description": "Substrate-level sharing policy. The default is shareable unless a node, trail, or explicit rule excludes records.",

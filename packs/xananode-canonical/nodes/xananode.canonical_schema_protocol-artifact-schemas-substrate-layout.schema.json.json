@@ -6,21 +6,21 @@
   "importance": 4,
   "summary": "The JSON Schema for the substrate layout.",
   "artifact_path": "schemas/substrate-layout.schema.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/substrate-layout.schema.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/substrate-layout.schema.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"$id\": \"https://xananode.org/schemas/substrate-layout.schema.json\",\n  \"title\": \"XanaNode Substrate Layout Registry\",\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"required\": [\"id\", \"version\", \"description\", \"required_paths\", \"recognized_paths\"],\n  \"properties\": {\n    \"$schema\": { \"type\": \"string\" },\n    \"id\": { \"type\": \"string\" },\n    \"version\": { \"type\": \"string\" },\n    \"description\": { \"type\": \"string\" },\n    \"root_contract\": { \"type\": \"string\" },\n    \"required_paths\": {\n      \"type\": \"array\",\n      \"items\": { \"$ref\": \"#/$defs/path_record\" }\n    },\n    \"recognized_paths\": {\n      \"type\": \"array\",\n      \"items\": { \"$ref\": \"#/$defs/path_record\" }\n    },\n    \"authoring_paths\": {\n      \"type\": \"array\",\n      \"items\": { \"$ref\": \"#/$defs/path_record\" }\n    },\n    \"archive_rules\": {\n      \"type\": \"array\",\n      \"items\": { \"type\": \"string\" }\n    }\n  },\n  \"$defs\": {\n    \"path_record\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\"path\", \"role\"],\n      \"properties\": {\n        \"path\": { \"type\": \"string\" },\n        \"role\": { \"type\": \"string\" },\n        \"required\": { \"type\": \"boolean\" },\n        \"kind\": {\n          \"type\": \"string\",\n          \"enum\": [\"file\", \"directory\", \"glob\"]\n        },\n        \"format\": { \"type\": \"string\" },\n        \"description\": { \"type\": \"string\" },\n        \"tools_must_preserve\": { \"type\": \"boolean\" }\n      }\n    }\n  }\n}\n",
   "asset_path": "assets/raw/protocol/schemas/substrate-layout.schema.json",
   "content_id": "sha256:ab0a1a5afbc0a6b211d7bff74e5f5dd247e024e939356a484d988674eb452ab6",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/substrate-layout.schema.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/substrate-layout.schema.json",
     "method": "archive",
     "content_id": "sha256:eca5e7dff19bc8232847cfe23ce5909e62b3358a0bc8538203476eb6fd59a078",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"$id\": \"https://xananode.org/schemas/substrate-layout.schema.json\",\n  \"title\": \"XanaNode Substrate Layout Registry\",\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"required\": [\"id\", \"version\", \"description\", \"required_paths\", \"recognized_paths\"],\n  \"properties\": {\n    \"$schema\": { \"type\": \"string\" },\n    \"id\": { \"type\": \"string\" },\n    \"version\": { \"type\": \"string\" },\n    \"description\": { \"type\": \"string\" },\n    \"root_contract\": { \"type\": \"string\" },\n    \"required_paths\": {\n      \"type\": \"array\",\n      \"items\": { \"$ref\": \"#/$defs/path_record\" }\n    },\n    \"recognized_paths\": {\n      \"type\": \"array\",\n      \"items\": { \"$ref\": \"#/$defs/path_record\" }\n    },\n    \"authoring_paths\": {\n      \"type\": \"array\",\n      \"items\": { \"$ref\": \"#/$defs/path_record\" }\n    },\n    \"archive_rules\": {\n      \"type\": \"array\",\n      \"items\": { \"type\": \"string\" }\n    }\n  },\n  \"$defs\": {\n    \"path_record\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\"path\", \"role\"],\n      \"properties\": {\n        \"path\": { \"type\": \"string\" },\n        \"role\": { \"type\": \"string\" },\n        \"required\": { \"type\": \"boolean\" },\n        \"kind\": {\n          \"type\": \"string\",\n          \"enum\": [\"file\", \"directory\", \"glob\"]\n        },\n        \"format\": { \"type\": \"string\" },\n        \"description\": { \"type\": \"string\" },\n        \"tools_must_preserve\": { \"type\": \"boolean\" }\n      }\n    }\n  }\n}\n"
 }

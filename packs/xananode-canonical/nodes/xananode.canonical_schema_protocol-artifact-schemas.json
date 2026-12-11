@@ -6,6 +6,6 @@
   "importance": 3,
   "summary": "The canonical schemas and machine-readable validation artifacts published by the XanaNode protocol.",
   "artifact_path": "schemas/",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/",
   "relationships": []
 }

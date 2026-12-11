@@ -6,21 +6,21 @@
   "importance": 4,
   "summary": "A protocol specification covering Federation.",
   "artifact_path": "specs/federation.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/federation.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/specs/federation.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# Federation\n\nFederation is the process of connecting independently authored XanaNode substrates.\n\nFederation does not require one canonical truth source.\n\nInstead, it preserves local substrates and creates mappings among them.\n\n## Federation Inputs\n\n- substrate manifests\n- node registries\n- relationship registries\n- custom extension schemas\n- provenance metadata\n- merge reports\n\n## Federation Outputs\n\n- compatibility reports\n- identity mappings\n- schema mappings\n- conflict reports\n- combined analysis views\n\n## Core Rule\n\nNever merge by destroying context.\n\nMerge by adding structure.\n\n## Pack Composition\n\nFederation, local pack ingress, and substrate merging share one protocol model. A pack is a bounded substrate or substrate fragment that can be composed with another substrate in one of three modes:\n\n- `mounted`: keep the external governance boundary. The receiving substrate may render, traverse, cite, and analyze the pack without copying it into canonical local authorship.\n- `imported`: copy pack records into generated local artifacts while preserving provenance and pack metadata. Import does not imply duplicate collapse or identity reconciliation.\n- `merged`: reconcile the incoming pack with local records through explicit identity mappings, merge candidates, conflict reports, and review policy.\n\nMounting is reversible and is the default for optional packs. Importing is an auditable intake step. Merging is a stronger federation operation and must preserve disagreement, provenance, and local context instead of overwriting them.\n",
   "asset_path": "assets/raw/protocol/specs/federation.md",
   "content_id": "sha256:a197a48cf7aba6a0a0cc1a75587edfedeca59676283ee3039710eaddc23bbd6f",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/federation.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/specs/federation.md",
     "method": "archive",
     "content_id": "sha256:a197a48cf7aba6a0a0cc1a75587edfedeca59676283ee3039710eaddc23bbd6f",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# Federation\n\nFederation is the process of connecting independently authored XanaNode substrates.\n\nFederation does not require one canonical truth source.\n\nInstead, it preserves local substrates and creates mappings among them.\n\n## Federation Inputs\n\n- substrate manifests\n- node registries\n- relationship registries\n- custom extension schemas\n- provenance metadata\n- merge reports\n\n## Federation Outputs\n\n- compatibility reports\n- identity mappings\n- schema mappings\n- conflict reports\n- combined analysis views\n\n## Core Rule\n\nNever merge by destroying context.\n\nMerge by adding structure.\n\n## Pack Composition\n\nFederation, local pack ingress, and substrate merging share one protocol model. A pack is a bounded substrate or substrate fragment that can be composed with another substrate in one of three modes:\n\n- `mounted`: keep the external governance boundary. The receiving substrate may render, traverse, cite, and analyze the pack without copying it into canonical local authorship.\n- `imported`: copy pack records into generated local artifacts while preserving provenance and pack metadata. Import does not imply duplicate collapse or identity reconciliation.\n- `merged`: reconcile the incoming pack with local records through explicit identity mappings, merge candidates, conflict reports, and review policy.\n\nMounting is reversible and is the default for optional packs. Importing is an auditable intake step. Merging is a stronger federation operation and must preserve disagreement, provenance, and local context instead of overwriting them.\n"
 }

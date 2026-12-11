@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/extension_of.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/extension_of.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/extension_of.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the extension_of relationship type.",
   "relationships": [],
   "content_id": "sha256:e5508a59aee179e4d401e9ad9582300d36b055793e9cd2ac9fec552e933a0ab0",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/extension_of.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/extension_of.svg",
     "method": "archive",
     "content_id": "sha256:e5508a59aee179e4d401e9ad9582300d36b055793e9cd2ac9fec552e933a0ab0",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Extension of Relationship Projection Icon"
 }

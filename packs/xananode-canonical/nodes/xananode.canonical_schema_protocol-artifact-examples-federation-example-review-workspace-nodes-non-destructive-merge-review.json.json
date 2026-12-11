@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A node record from examples/federation-example/review-workspace.",
   "artifact_path": "examples/federation-example/review-workspace/nodes/non-destructive-merge-review.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/review-workspace/nodes/non-destructive-merge-review.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/review-workspace/nodes/non-destructive-merge-review.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\n  \"id\": \"example.merge:concept/non-destructive-merge-review\",\n  \"title\": \"Non-Destructive Merge Review\",\n  \"type\": \"concept\",\n  \"importance\": 4,\n  \"summary\": \"A review state where overlapping nodes are mounted together, compared, and kept distinct until a human approves stronger identity claims.\",\n  \"relationships\": []\n}\n",
   "asset_path": "assets/raw/protocol/examples/federation-example/review-workspace/nodes/non-destructive-merge-review.json",
   "content_id": "sha256:8ba0ca1f2020b131895ff030638a5ed07e4ef111433cdce14c2e0a6687a4373a",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/review-workspace/nodes/non-destructive-merge-review.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/review-workspace/nodes/non-destructive-merge-review.json",
     "method": "archive",
     "content_id": "sha256:8ba0ca1f2020b131895ff030638a5ed07e4ef111433cdce14c2e0a6687a4373a",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\n  \"id\": \"example.merge:concept/non-destructive-merge-review\",\n  \"title\": \"Non-Destructive Merge Review\",\n  \"type\": \"concept\",\n  \"importance\": 4,\n  \"summary\": \"A review state where overlapping nodes are mounted together, compared, and kept distinct until a human approves stronger identity claims.\",\n  \"relationships\": []\n}\n"
 }

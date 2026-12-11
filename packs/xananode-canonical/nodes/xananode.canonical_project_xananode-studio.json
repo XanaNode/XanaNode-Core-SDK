@@ -2,18 +2,18 @@
   "id": "xananode.canonical:project/xananode-studio",
   "title": "XanaNode Studio",
   "type": "project",
-  "subtype": "desktop-authoring-application",
+  "subtype": "ecosystem_component",
   "importance": 4,
-  "summary": "Electron authoring workbench for creating nodes, editing protocol metadata, navigating graph context, and previewing projection layers.",
+  "summary": "General desktop authoring workbench using Electron and React: catalog, graph, node and relationship editing, media, health and publishing preview. Runtime verification is blocked by the missing Workspace dependency.",
   "status": "active",
-  "source_url": "https://github.com/kingc95/XanaNode-Studio",
-  "repository": "kingc95/XanaNode-Studio",
+  "source_url": "https://github.com/XanaNode/XanaNode-Studio",
+  "repository": "XanaNode/XanaNode-Studio",
   "protocol_role": "desktop-authoring-interface",
   "software_version": "",
   "build_metadata": {
     "version": "",
-    "repository": "kingc95/XanaNode-Studio",
-    "generated_at": "2026-06-30T05:09:31.035Z",
+    "repository": "XanaNode/XanaNode-Studio",
+    "generated_at": "2026-12-11T05:01:05.065Z",
     "built_by": "@xananode/core",
     "dependencies": [
       {
@@ -45,5 +45,15 @@
     "../schemas/xananode-relationship-types.v0.5.0.json",
     "../media/images/xananode-icon.svg"
   ],
-  "relationships": []
+  "relationships": [],
+  "body": "General desktop authoring workbench using Electron and React: catalog, graph, node and relationship editing, media, health and publishing preview. Runtime verification is blocked by the missing Workspace dependency.\n\nImplementation status: implemented_source. Local availability: present. Reviewed: 2026-12-10.",
+  "implementation_status": "implemented_source",
+  "local_availability": "present",
+  "ecosystem_category": "application",
+  "workspace_path": "XanaNode-Studio",
+  "evidence_paths": [
+    "XanaNode-Studio/README.md",
+    "XanaNode-Studio/package.json"
+  ],
+  "reviewed_at": "2026-12-10"
 }

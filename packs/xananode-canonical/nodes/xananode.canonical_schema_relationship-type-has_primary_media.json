@@ -4,7 +4,7 @@
   "type": "schema",
   "subtype": "relationship_type_schema",
   "importance": 5,
-  "summary": "The source node uses the target media node as its primary representative image or icon.",
+  "summary": "The source node uses the target media item as its primary visual or representative media.",
   "version": "0.5.1",
   "registry_type": "has_primary_media",
   "registry_namespace": "xananode",
@@ -16,5 +16,6 @@
   "color": "#f59e0b",
   "inverse_color": "#fcd34d",
   "line_style": "solid",
-  "inverse_line_style": "dashed"
+  "inverse_line_style": "dashed",
+  "directionality": "asymmetric"
 }

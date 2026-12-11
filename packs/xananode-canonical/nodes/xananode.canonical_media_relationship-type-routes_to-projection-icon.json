@@ -1,0 +1,25 @@
+{
+  "id": "xananode.canonical:media/relationship-type-routes_to-projection-icon",
+  "title": "Routes to Relationship Projection Icon",
+  "type": "media",
+  "subtype": "projection_icon",
+  "media_type": "image",
+  "mime_type": "image/svg+xml",
+  "asset_path": "assets/projection/relationship-types/routes_to.svg",
+  "asset_role": "relationship_type_projection_icon",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/routes_to.svg",
+  "rights_status": "open-source",
+  "importance": 3,
+  "summary": "The canonical projection icon for the routes_to relationship type.",
+  "relationships": [],
+  "content_id": "sha256:9d7b98e5690680cfbdfae5f94747c7afaddc142ead937b20b7f894fa9e8509a0",
+  "source_snapshot": {
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/routes_to.svg",
+    "method": "archive",
+    "content_id": "sha256:9d7b98e5690680cfbdfae5f94747c7afaddc142ead937b20b7f894fa9e8509a0",
+    "rights_status": "open-source",
+    "tool": "@xananode/core"
+  },
+  "alt": "Routes to Relationship Projection Icon"
+}

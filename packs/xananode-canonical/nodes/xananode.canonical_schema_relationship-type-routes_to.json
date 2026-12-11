@@ -1,0 +1,21 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-routes_to",
+  "title": "Routes to",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 5,
+  "summary": "The source component, workflow, or rule directs the target work item, message, request, or data flow to a destination.",
+  "version": "0.5.1",
+  "registry_type": "routes_to",
+  "registry_namespace": "xananode",
+  "category": "execution",
+  "directionality": "asymmetric",
+  "inverse": "routed_from",
+  "color": "#0891b2",
+  "inverse_color": "#67e8f9",
+  "line_style": "solid",
+  "inverse_line_style": "dashed",
+  "default_weight": 4,
+  "default_visibility": "primary",
+  "relationships": []
+}

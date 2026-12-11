@@ -1,0 +1,18 @@
+{
+  "id": "xananode.canonical:project/xananode-reader",
+  "type": "project",
+  "title": "XanaNode Reader",
+  "importance": 4,
+  "subtype": "ecosystem_component",
+  "summary": "Contains a server file without a complete documented standalone package. Do not count it as an independently verified application; its maintenance relationship to Scribe needs clarification.",
+  "body": "Contains a server file without a complete documented standalone package. Do not count it as an independently verified application; its maintenance relationship to Scribe needs clarification.\n\nImplementation status: experimental. Local availability: partial. Reviewed: 2026-12-10.",
+  "implementation_status": "experimental",
+  "local_availability": "partial",
+  "ecosystem_category": "prototype",
+  "workspace_path": "XanaNode-Reader",
+  "evidence_paths": [
+    "XanaNode-Reader/server.mjs"
+  ],
+  "reviewed_at": "2026-12-10",
+  "relationships": []
+}

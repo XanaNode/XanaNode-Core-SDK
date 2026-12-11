@@ -9,16 +9,16 @@
   "version": "0.1.0",
   "schema_path": "../schemas/substrate-relationships.schema.json",
   "artifact_path": "",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/substrate-relationships.schema.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/substrate-relationships.schema.json",
   "relationships": [],
   "asset_path": "assets/raw/protocol/schemas/substrate-relationships.schema.json",
   "asset_role": "canonical_raw_source",
   "content_id": "sha256:178c2c72ee97ee25ed46fc5d506224fc6e0cb8e39c90b7aa9874cdde390b0ca3",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/substrate-relationships.schema.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/substrate-relationships.schema.json",
     "method": "archive",
-    "content_id": "sha256:f54850b79d92255a2ed8753086ec114a2bb425b0219e30f614072fbf117a53a2",
+    "content_id": "sha256:e7809123fd44768ce53f9a54850a9fe6cf224d0d428696969e23eebbe58cefeb",
     "rights_status": "canonical-public",
     "tool": "@xananode/core"
   }

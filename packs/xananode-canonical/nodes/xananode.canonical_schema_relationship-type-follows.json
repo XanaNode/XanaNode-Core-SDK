@@ -1,0 +1,21 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-follows",
+  "title": "Follows",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 5,
+  "summary": "The source subscribes to, tracks, or follows the target without implying reciprocity.",
+  "version": "0.5.1",
+  "registry_type": "follows",
+  "registry_namespace": "xananode",
+  "category": "social",
+  "directionality": "asymmetric",
+  "inverse": "followed_by",
+  "color": "#60a5fa",
+  "inverse_color": "#bfdbfe",
+  "line_style": "solid",
+  "inverse_line_style": "dashed",
+  "default_weight": 2,
+  "default_visibility": "secondary",
+  "relationships": []
+}

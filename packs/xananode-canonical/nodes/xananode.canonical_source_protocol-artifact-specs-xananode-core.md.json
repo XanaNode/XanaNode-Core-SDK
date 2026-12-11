@@ -6,21 +6,21 @@
   "importance": 4,
   "summary": "A protocol specification covering XanaNode Core.",
   "artifact_path": "specs/xananode-core.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/xananode-core.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/specs/xananode-core.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# XanaNode Core\r\n\r\nXanaNode is an open protocol for interoperable knowledge substrates.\r\n\r\nThe core specification defines the shared vocabulary, object model, and protocol-level assumptions used across the rest of the repository.\r\n\r\n## Scope\r\n\r\n- the canonical node registry in [schemas/xananode-node-types.v0.3.0.json](../schemas/xananode-node-types.v0.3.0.json)\r\n- the canonical relationship registry in [schemas/xananode-relationship-types.v0.5.0.json](../schemas/xananode-relationship-types.v0.5.0.json)\n- the versioned JSON Schemas that validate those registries\r\n\r\n## Core Model\r\n\r\nThe current node registry centers on person, concept, claim, source, essay, and observation.\r\n\r\nThe current relationship registry centers on definitions, evidence, claim structure, lineage, identity, creation, participation, location, revision, and related semantic links.\r\n\r\nThe core model is designed to preserve provenance and disagreement rather than flattening distinct knowledge states into one asserted fact.\r\n",
   "asset_path": "assets/raw/protocol/specs/xananode-core.md",
   "content_id": "sha256:dde21bd72733f48e0092eaccad02e9debdf7cb0ebdcbed436cb2367f5e53e23b",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/xananode-core.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/specs/xananode-core.md",
     "method": "archive",
     "content_id": "sha256:dde21bd72733f48e0092eaccad02e9debdf7cb0ebdcbed436cb2367f5e53e23b",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# XanaNode Core\r\n\r\nXanaNode is an open protocol for interoperable knowledge substrates.\r\n\r\nThe core specification defines the shared vocabulary, object model, and protocol-level assumptions used across the rest of the repository.\r\n\r\n## Scope\r\n\r\n- the canonical node registry in [schemas/xananode-node-types.v0.3.0.json](../schemas/xananode-node-types.v0.3.0.json)\r\n- the canonical relationship registry in [schemas/xananode-relationship-types.v0.5.0.json](../schemas/xananode-relationship-types.v0.5.0.json)\n- the versioned JSON Schemas that validate those registries\r\n\r\n## Core Model\r\n\r\nThe current node registry centers on person, concept, claim, source, essay, and observation.\r\n\r\nThe current relationship registry centers on definitions, evidence, claim structure, lineage, identity, creation, participation, location, revision, and related semantic links.\r\n\r\nThe core model is designed to preserve provenance and disagreement rather than flattening distinct knowledge states into one asserted fact.\r\n"
 }

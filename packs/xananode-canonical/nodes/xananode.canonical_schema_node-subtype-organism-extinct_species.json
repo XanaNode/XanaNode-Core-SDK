@@ -1,0 +1,13 @@
+{
+  "id": "xananode.canonical:schema/node-subtype-organism-extinct_species",
+  "title": "Organism subtype: extinct species",
+  "type": "schema",
+  "subtype": "node_subtype_schema",
+  "importance": 4,
+  "summary": "extinct_species is an allowed subtype of the organism node type.",
+  "version": "0.3.0",
+  "registry_type": "extinct_species",
+  "registry_namespace": "xananode",
+  "parent_node_type": "organism",
+  "relationships": []
+}

@@ -6,8 +6,13 @@
   "main": "src/index.js",
   "exports": {
     ".": "./src/index.js",
+    "./browser": "./src/browser.js",
     "./cli": "./src/cli.js",
-    "./projection": "./src/projection.js"
+    "./projection": "./src/projection.js",
+    "./viewer-graph": "./src/viewer-graph.js",
+    "./tiddlywiki": "./src/tiddlywiki.js",
+    "./query": "./src/query.js",
+    "./retrieval": "./src/retrieval.js"
   },
   "bin": {
     "xananode": "./bin/xananode.js",

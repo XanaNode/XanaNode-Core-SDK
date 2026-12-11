@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A XanaNode proposal covering XNP 0008 Derived Inverse Relationships.",
   "artifact_path": "proposals/XNP-0008-derived-inverse-relationships.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0008-derived-inverse-relationships.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0008-derived-inverse-relationships.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# XNP-0008: Derived Inverse Relationships\n\nStatus: Accepted\n\n## Summary\n\nDefines inverse relationship labels as derived views rather than separate canonical relationship types.\n\n## Decision\n\nCanonical relationship types are authored in one direction only. A relationship type may declare an `inverse` label for display, querying, or generated indexes, but the inverse should not be registered as a second canonical type.\n\nExample:\n\n```json\n{\n  \"type\": \"created\",\n  \"inverse\": \"created_by\"\n}\n```\n\nA relationship record should store:\n\n```json\n{\n  \"source\": \"example:person/alice\",\n  \"target\": \"example:essay/intro\",\n  \"type\": \"created\"\n}\n```\n\nAn implementation may display `created_by` when viewing the target node, but should not store a second `created_by` relationship type or edge.\n\n## Rationale\n\nRegistering both directions bloats the canonical vocabulary and creates avoidable consistency risks:\n\n- duplicate relationship type definitions\n- mismatched inverse pairs\n- dangling inverse types\n- unnecessary authoring choices\n- harder validation\n\nDerived inverse views keep the graph navigable in both directions without doubling the protocol vocabulary.\n",
   "asset_path": "assets/raw/protocol/proposals/XNP-0008-derived-inverse-relationships.md",
   "content_id": "sha256:acc4170400d597124486a22325d0f5e31c16d5f39f536a9265dbefc4783d262f",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0008-derived-inverse-relationships.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0008-derived-inverse-relationships.md",
     "method": "archive",
     "content_id": "sha256:acc4170400d597124486a22325d0f5e31c16d5f39f536a9265dbefc4783d262f",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# XNP-0008: Derived Inverse Relationships\n\nStatus: Accepted\n\n## Summary\n\nDefines inverse relationship labels as derived views rather than separate canonical relationship types.\n\n## Decision\n\nCanonical relationship types are authored in one direction only. A relationship type may declare an `inverse` label for display, querying, or generated indexes, but the inverse should not be registered as a second canonical type.\n\nExample:\n\n```json\n{\n  \"type\": \"created\",\n  \"inverse\": \"created_by\"\n}\n```\n\nA relationship record should store:\n\n```json\n{\n  \"source\": \"example:person/alice\",\n  \"target\": \"example:essay/intro\",\n  \"type\": \"created\"\n}\n```\n\nAn implementation may display `created_by` when viewing the target node, but should not store a second `created_by` relationship type or edge.\n\n## Rationale\n\nRegistering both directions bloats the canonical vocabulary and creates avoidable consistency risks:\n\n- duplicate relationship type definitions\n- mismatched inverse pairs\n- dangling inverse types\n- unnecessary authoring choices\n- harder validation\n\nDerived inverse views keep the graph navigable in both directions without doubling the protocol vocabulary.\n"
 }

@@ -15,8 +15,10 @@
     "value": "shared-plumbing-model"
   },
   "content_id": "sha256:xananode-kernel-thought-fragment-0001",
-  "version_id": "sha256:xananode-kernel-thought-fragment-0001-v1",
+  "version_id": "sha256:xananode-kernel-thought-fragment-0001",
   "rights_status": "canonical-public",
-  "content": "The Core SDK plays the role of shared plumbing. It is renderer-independent and handles the baseline rules of structure, relationship typing, fragment tracking, validation, and export so every projection does not have to reinvent them.",
-  "relationships": []
+  "relationships": [],
+  "body": "The Core SDK plays the role of shared plumbing. It is renderer-independent and handles the baseline rules of structure, relationship typing, fragment tracking, validation, and export so every projection does not have to reinvent them.",
+  "legacy_version_id": "sha256:xananode-kernel-thought-fragment-0001-v1",
+  "metadata_correction": "Align metadata with the existing published versioned address; preserve the previous metadata value. No fragment body or address changed."
 }

@@ -1,0 +1,50 @@
+{
+  "id": "xananode.canonical:schema/node-type-organism",
+  "title": "Organism",
+  "type": "schema",
+  "subtype": "node_type_schema",
+  "importance": 5,
+  "summary": "A non-human living thing, biological specimen, species, breed, cultivar, or taxonomic record whose identity matters beyond a generic physical item.",
+  "version": "0.3.0",
+  "registry_type": "organism",
+  "registry_namespace": "xananode",
+  "allowed_subtypes": [
+    "animal",
+    "plant",
+    "fungus",
+    "microbe",
+    "specimen",
+    "species",
+    "genus",
+    "family",
+    "breed",
+    "cultivar",
+    "extinct_species",
+    "fictional_species"
+  ],
+  "required_frontmatter": [
+    "title",
+    "type",
+    "importance",
+    "summary",
+    "relationships"
+  ],
+  "recommended_frontmatter": [
+    "scientific_name",
+    "common_name",
+    "taxon_rank",
+    "biological_sex",
+    "life_stage",
+    "habitat",
+    "conservation_status",
+    "parent_taxon",
+    "primary_media",
+    "source"
+  ],
+  "color": {
+    "bg": "#8fd19e",
+    "fg": "#0a1a0f",
+    "outline": "#e6ffea"
+  },
+  "relationships": []
+}

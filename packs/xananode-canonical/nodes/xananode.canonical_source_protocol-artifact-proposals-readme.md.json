@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A XanaNode proposal covering README.",
   "artifact_path": "proposals/README.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/README.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/proposals/README.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# XanaNode Proposals\n\nXanaNode Proposals, or XNPs, are design records for protocol changes.\n\nUse proposals for changes that affect:\n\n- canonical schemas\n- federation behavior\n- namespace rules\n- compatibility levels\n- transclusion\n- tumbler addressing\n- Git-backed substrates\n- derived inverse relationships\n- standards alignment profiles\n- federation discovery and trust\n- Studio local-first authoring\n- governance\n\nProposal statuses:\n\n- Draft\n- Review\n- Accepted\n- Rejected\n- Superseded\n- Experimental\n",
   "asset_path": "assets/raw/protocol/proposals/README.md",
   "content_id": "sha256:2247432bc955a1cb08c44001def4fe58ec5889aabe10da14f80902cd3a9a8e5a",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/README.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/proposals/README.md",
     "method": "archive",
-    "content_id": "sha256:2247432bc955a1cb08c44001def4fe58ec5889aabe10da14f80902cd3a9a8e5a",
+    "content_id": "sha256:bd7ae9d82b6bd2ae05bb877e35f2c3f9fa5eeda04f522cee03b5529ac25587d4",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# XanaNode Proposals\n\nXanaNode Proposals, or XNPs, are design records for protocol changes.\n\nUse proposals for changes that affect:\n\n- canonical schemas\n- federation behavior\n- namespace rules\n- compatibility levels\n- transclusion\n- tumbler addressing\n- Git-backed substrates\n- derived inverse relationships\n- standards alignment profiles\n- federation discovery and trust\n- Studio local-first authoring\n- query and traversal\n- governance\n\nProposal statuses:\n\n- Draft\n- Review\n- Accepted\n- Rejected\n- Superseded\n- Experimental\n"
 }

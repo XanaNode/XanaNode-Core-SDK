@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "The license document describing how XanaNode protocol materials may be used and shared.",
   "artifact_path": "LICENSE.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/LICENSE.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/LICENSE.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# XanaNode Protocol Licensing\n\nXanaNode uses a split license model.\n\n## Documentation\n\nProtocol documentation, explanatory text, specifications, governance text, proposals, examples, and README files are licensed under:\n\n`CC-BY-4.0`\n\nYou may share and adapt the documentation with attribution.\n\n## Schemas, Validators, And Reference Code\n\nJSON Schemas, schema registries, validators, tooling, examples intended as machine-readable fixtures, and reference implementation code are licensed under:\n\n`Apache-2.0`\n\nYou may use, modify, distribute, and implement these artifacts under the Apache License 2.0.\n\n## Trademarks\n\nThe XanaNode name, XanaNode logo, and related brand assets are trademarks or trade dress of the XanaNode project. License grants for documentation, schemas, validators, and code do not grant trademark rights.\n\nSee [TRADEMARK.md](TRADEMARK.md).\n\n",
   "asset_path": "assets/raw/protocol/LICENSE.md",
   "content_id": "sha256:598ffb99d5fa073d173bb68528457d2be19f719872f9e4d36874dfa45d97bbba",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/LICENSE.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/LICENSE.md",
     "method": "archive",
     "content_id": "sha256:598ffb99d5fa073d173bb68528457d2be19f719872f9e4d36874dfa45d97bbba",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# XanaNode Protocol Licensing\n\nXanaNode uses a split license model.\n\n## Documentation\n\nProtocol documentation, explanatory text, specifications, governance text, proposals, examples, and README files are licensed under:\n\n`CC-BY-4.0`\n\nYou may share and adapt the documentation with attribution.\n\n## Schemas, Validators, And Reference Code\n\nJSON Schemas, schema registries, validators, tooling, examples intended as machine-readable fixtures, and reference implementation code are licensed under:\n\n`Apache-2.0`\n\nYou may use, modify, distribute, and implement these artifacts under the Apache License 2.0.\n\n## Trademarks\n\nThe XanaNode name, XanaNode logo, and related brand assets are trademarks or trade dress of the XanaNode project. License grants for documentation, schemas, validators, and code do not grant trademark rights.\n\nSee [TRADEMARK.md](TRADEMARK.md).\n\n"
 }

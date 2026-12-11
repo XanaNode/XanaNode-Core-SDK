@@ -1,0 +1,21 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-loads",
+  "title": "Loads",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 5,
+  "summary": "The source runtime, service, process, or device loads the target artifact, model, configuration, plugin, or resource for use.",
+  "version": "0.5.1",
+  "registry_type": "loads",
+  "registry_namespace": "xananode",
+  "category": "execution",
+  "directionality": "asymmetric",
+  "inverse": "loaded_by",
+  "color": "#0891b2",
+  "inverse_color": "#67e8f9",
+  "line_style": "solid",
+  "inverse_line_style": "dashed",
+  "default_weight": 4,
+  "default_visibility": "primary",
+  "relationships": []
+}

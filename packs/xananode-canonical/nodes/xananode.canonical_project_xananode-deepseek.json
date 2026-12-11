@@ -1,0 +1,19 @@
+{
+  "id": "xananode.canonical:project/xananode-deepseek",
+  "type": "project",
+  "title": "XanaNode DeepSeek",
+  "importance": 4,
+  "subtype": "ecosystem_component",
+  "summary": "Python inspection/unpacking and substrate RAG experiment with Ollama, configured DeepSeek and embedding models, Chroma, and bounded graph traversal. Not required by the protocol and not verified as a production assistant.",
+  "body": "Python inspection/unpacking and substrate RAG experiment with Ollama, configured DeepSeek and embedding models, Chroma, and bounded graph traversal. Not required by the protocol and not verified as a production assistant.\n\nImplementation status: experimental. Local availability: present. Reviewed: 2026-12-10.",
+  "implementation_status": "experimental",
+  "local_availability": "present",
+  "ecosystem_category": "experiment",
+  "workspace_path": "XanaNode-DeepSeek",
+  "evidence_paths": [
+    "XanaNode-DeepSeek/substrate_rag.py",
+    "XanaNode-DeepSeek/inspect_substrate.py"
+  ],
+  "reviewed_at": "2026-12-10",
+  "relationships": []
+}

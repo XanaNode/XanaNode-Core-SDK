@@ -1,0 +1,293 @@
+{
+  "format": "xananode.ecosystem-inventory@0.1.0",
+  "reviewed_at": "2026-12-10",
+  "scope": "Local XanaNode-Master implementation inventory; non-normative and not a release certification.",
+  "entries": [
+    {
+      "key": "xananode-master",
+      "title": "XanaNode Master",
+      "category": "workspace",
+      "location": ".",
+      "status": "implemented",
+      "availability": "present",
+      "body": "Development orchestration for sibling repositories: linking, installation, validation, substrate generation and packaging. Not a separate protocol or end-user application.",
+      "evidence": [
+        "README.md",
+        "package.json",
+        "scripts/run-stack.mjs"
+      ],
+      "uses": []
+    },
+    {
+      "key": "xananode-protocol",
+      "title": "XanaNode Protocol",
+      "category": "protocol",
+      "location": "XanaNode-Protocol",
+      "status": "implemented",
+      "availability": "present",
+      "body": "Authoritative specifications, schemas, registries, addressing, provenance, federation, compatibility and governance. Implementations may use other runtimes; the SDK is not mandatory.",
+      "evidence": [
+        "XanaNode-Protocol/specs/xananode-core.md",
+        "XanaNode-Protocol/governance/schema-extension-rules.md"
+      ],
+      "uses": []
+    },
+    {
+      "key": "xananode-core-sdk",
+      "title": "XanaNode Core SDK",
+      "category": "sdk",
+      "location": "XanaNode-Core-SDK",
+      "status": "implemented",
+      "availability": "present",
+      "body": "Renderer-independent Node reference implementation: parsing, validation, fragments, typed graphs, intake analysis, bundles, queries, CLI and TiddlyWiki interchange. Query contract remains draft; unfamiliar relationship metadata preservation is incomplete.",
+      "evidence": [
+        "XanaNode-Core-SDK/src/index.js",
+        "XanaNode-Core-SDK/src/query.js",
+        "XanaNode-Core-SDK/src/graph.js"
+      ],
+      "uses": [
+        "xananode-protocol"
+      ]
+    },
+    {
+      "key": "xananode-workspace",
+      "title": "XanaNode Workspace",
+      "category": "management_layer",
+      "location": "XanaNode-Workspace",
+      "status": "unverified",
+      "availability": "present",
+      "body": "Restored local shared workspace engine. Uses the live Core SDK through the development bridge. Workspace tests pass against the current Core.",
+      "evidence": [
+        "README.md",
+        "scripts/assemble-substrate-repos.mjs",
+        "XanaNode-Studio/package.json"
+      ],
+      "uses": [
+        "xananode-core-sdk"
+      ]
+    },
+    {
+      "key": "xananode-studio",
+      "title": "XanaNode Studio",
+      "category": "application",
+      "location": "XanaNode-Studio",
+      "status": "implemented_source",
+      "availability": "present",
+      "body": "General desktop authoring workbench using Electron and React: catalog, graph, node and relationship editing, media, health and publishing preview. Runtime verification is blocked by the missing Workspace dependency.",
+      "evidence": [
+        "XanaNode-Studio/README.md",
+        "XanaNode-Studio/package.json"
+      ],
+      "uses": [
+        "xananode-workspace",
+        "xananode-core-sdk",
+        "xananode-hugo-theme"
+      ]
+    },
+    {
+      "key": "xananode-scribe",
+      "title": "XanaNode Scribe",
+      "category": "application",
+      "location": "XanaNode-Scribe",
+      "status": "implemented",
+      "availability": "present",
+      "body": "Local browser/server authoring application with continuous chapter writing, revision-preserving saves, planning and ordering, chapter inclusion/exclusion, story-world records, reference panels and connection maps. Manuscript text is an assembly over records, not an unrelated duplicate.",
+      "evidence": [
+        "XanaNode-Scribe/README.md",
+        "XanaNode-Scribe/writing.mjs",
+        "XanaNode-Scribe/public/writer.mjs"
+      ],
+      "uses": [
+        "xananode-core-sdk"
+      ]
+    },
+    {
+      "key": "xananode-augment",
+      "title": "XanaNode Augment",
+      "category": "application",
+      "location": "XanaNode-Augment",
+      "status": "implemented_source",
+      "availability": "present",
+      "body": "Source intake and assisted structuring with headless service, CLI, web and desktop clients. Candidate entities, fragments and relationships remain reviewable. Documented local deterministic extraction supports text, URL, PDF, EPUB, DOCX and public GitHub inputs; this is not a claim every ingestion path was tested in this review.",
+      "evidence": [
+        "XanaNode-Augment/README.md",
+        "XanaNode-Augment/package.json"
+      ],
+      "uses": [
+        "xananode-core-sdk",
+        "xananode-workspace"
+      ]
+    },
+    {
+      "key": "xananode-mobile",
+      "title": "XanaNode Mobile",
+      "category": "application",
+      "location": "XanaNode-Mobile",
+      "status": "implemented_source",
+      "availability": "present",
+      "body": "Android local substrate authoring, JSON/Markdown-aware saving, and archive/JSON/JSONL interchange. Native runtime behavior is implemented separately from the filesystem-heavy Node SDK. Device execution was not verified in this review.",
+      "evidence": [
+        "XanaNode-Mobile/README.md",
+        "XanaNode-Mobile/app/src/main/java/com/xananode/mobile/SubstrateRepository.kt"
+      ],
+      "uses": [
+        "xananode-protocol"
+      ]
+    },
+    {
+      "key": "xananode-hugo-theme",
+      "title": "XanaNode Hugo Theme",
+      "category": "projection",
+      "location": "XanaNode-Hugo",
+      "status": "implemented_source",
+      "availability": "present",
+      "body": "Publishing theme and preparation/viewer tooling that project a substrate as a website. Depends on Core; Hugo is one presentation of the substrate, not the substrate definition. Full site build was not run in this review.",
+      "evidence": [
+        "XanaNode-Hugo/package.json",
+        "XanaNode-Hugo/README.md"
+      ],
+      "uses": [
+        "xananode-core-sdk"
+      ]
+    },
+    {
+      "key": "xananode-website",
+      "title": "XanaNode Website",
+      "category": "application",
+      "location": "XanaNode-Website",
+      "status": "unverified",
+      "availability": "present",
+      "body": "Unified editable website source and Firebase publishing repository. Uses the shared Hugo renderer and canonical substrate. Replaces the separate Canonical Website source checkout.",
+      "evidence": [
+        "XanaNode-Website/package.json",
+        "XanaNode-Website/hugo.yaml",
+        "XanaNode-Website/.github/workflows/firebase-hosting-merge.yml"
+      ],
+      "uses": [
+        "xananode-hugo-theme"
+      ]
+    },
+    {
+      "key": "xananode-reader",
+      "title": "XanaNode Reader",
+      "category": "prototype",
+      "location": "XanaNode-Reader",
+      "status": "experimental",
+      "availability": "partial",
+      "body": "Contains a server file without a complete documented standalone package. Do not count it as an independently verified application; its maintenance relationship to Scribe needs clarification.",
+      "evidence": [
+        "XanaNode-Reader/server.mjs"
+      ],
+      "uses": [
+        "xananode-core-sdk"
+      ]
+    },
+    {
+      "key": "xananode-deepseek",
+      "title": "XanaNode DeepSeek",
+      "category": "experiment",
+      "location": "XanaNode-DeepSeek",
+      "status": "experimental",
+      "availability": "present",
+      "body": "Python inspection/unpacking and substrate RAG experiment with Ollama, configured DeepSeek and embedding models, Chroma, and bounded graph traversal. Not required by the protocol and not verified as a production assistant.",
+      "evidence": [
+        "XanaNode-DeepSeek/substrate_rag.py",
+        "XanaNode-DeepSeek/inspect_substrate.py"
+      ],
+      "uses": []
+    },
+    {
+      "key": "xananode-canonical-substrate",
+      "title": "XanaNode Canonical Substrate",
+      "category": "substrate",
+      "location": "XanaNode-Canonical-Substrate",
+      "status": "implemented",
+      "availability": "present",
+      "body": "Generated knowledge about XanaNode: vocabulary, governance, software components, evidence snapshots and build provenance. Not the authoritative source repository itself. Generation is invoked; it is not continuous synchronization. This refresh includes an ecosystem inventory and explicit local implementation limits.",
+      "evidence": [
+        "XanaNode-Canonical-Substrate/README.md",
+        "XanaNode-Core-SDK/src/canonical-pack.js"
+      ],
+      "uses": [
+        "xananode-protocol",
+        "xananode-core-sdk"
+      ]
+    },
+    {
+      "key": "xananode-alphabet-substrate",
+      "title": "XanaNode Alphabet Substrate",
+      "category": "substrate",
+      "location": "XanaNode-Alphabet-Substrate",
+      "status": "implemented",
+      "availability": "present",
+      "body": "Small interoperability fixture with a start trail, 26 letter nodes, a source, relationships and SVG assets. Useful for testing media and identity transport without a complex application dataset.",
+      "evidence": [
+        "XanaNode-Alphabet-Substrate/README.md"
+      ],
+      "uses": [
+        "xananode-protocol"
+      ]
+    },
+    {
+      "key": "table-8",
+      "title": "Table 8 authoring substrate",
+      "category": "private_project",
+      "location": "projects/table-8",
+      "status": "implemented",
+      "availability": "present",
+      "body": "A real creative-authoring workload exercised through Scribe. Chapters, prior revisions, planning and story relationships share a substrate. This catalog includes only the project role and relative location; no manuscript text or private notes are bundled.",
+      "evidence": [
+        "XanaNode-Scribe/writing.mjs"
+      ],
+      "uses": [
+        "xananode-scribe"
+      ]
+    },
+    {
+      "key": "stack-build-tooling",
+      "title": "XanaNode stack build tooling",
+      "category": "tooling",
+      "location": "scripts",
+      "status": "implemented",
+      "availability": "present",
+      "body": "Local orchestration, executable packaging and specialized substrate import/migration scripts. Workspace and Website sources are restored; release binaries require explicit builds and validation.",
+      "evidence": [
+        "scripts/run-stack.mjs",
+        "scripts/package-executables.mjs"
+      ],
+      "uses": [
+        "xananode-protocol",
+        "xananode-core-sdk"
+      ]
+    },
+    {
+      "key": "repository-substrate-sources",
+      "title": "Repository substrate sources",
+      "category": "generated_data",
+      "location": "substrate-source",
+      "status": "implemented",
+      "availability": "distributed",
+      "body": "Generated substrate-source directories represent component repositories as knowledge with preserved artifacts. Existing layer snapshots may be older than live source. Snapshot timestamps must not be confused with a fresh canonical build time.",
+      "evidence": [
+        "XanaNode-Protocol/tools/build-substrate-source.mjs",
+        "XanaNode-Core-SDK/tools/build-substrate-source.mjs"
+      ],
+      "uses": [
+        "xananode-protocol"
+      ]
+    },
+    {
+      "key": "local-build-artifacts",
+      "title": "Local dependencies and build artifacts",
+      "category": "tooling",
+      "location": ".",
+      "status": "not_a_product",
+      "availability": "present",
+      "body": "node_modules, .pnpm-store, temporary directories, ZIP/distribution outputs and hidden tooling metadata support development. They are not additional applications or authoritative semantic sources. They are excluded from this inventory export except for this explanatory record.",
+      "evidence": [
+        "README.md"
+      ],
+      "uses": []
+    }
+  ]
+}

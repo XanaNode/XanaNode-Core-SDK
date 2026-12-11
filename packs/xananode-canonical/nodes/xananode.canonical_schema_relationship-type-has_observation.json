@@ -1,0 +1,22 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-has_observation",
+  "title": "Has Observation Relationship Term",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 4,
+  "summary": "The has_observation inverse relationship term derived from part_of_event.",
+  "version": "0.5.1",
+  "registry_type": "has_observation",
+  "registry_namespace": "xananode",
+  "category": "location",
+  "directionality": "asymmetric",
+  "inverse": "part_of_event",
+  "color": "#bef264",
+  "inverse_color": "#84cc16",
+  "line_style": "dashed",
+  "inverse_line_style": "solid",
+  "derived_inverse": true,
+  "default_weight": 4,
+  "default_visibility": "primary",
+  "relationships": []
+}

@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/cognition.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/cognition.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/cognition.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the cognition relationship category.",
   "relationships": [],
   "content_id": "sha256:ec7f476ff2ce5c1871869a2d08d7bb00f553982a0d6d1379f054c4fe9dc18d7d",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/cognition.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/cognition.svg",
     "method": "archive",
     "content_id": "sha256:ec7f476ff2ce5c1871869a2d08d7bb00f553982a0d6d1379f054c4fe9dc18d7d",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "cognition Relationship Category Projection Icon"
 }

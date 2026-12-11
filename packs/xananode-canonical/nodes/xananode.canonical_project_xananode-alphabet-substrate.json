@@ -1,0 +1,18 @@
+{
+  "id": "xananode.canonical:project/xananode-alphabet-substrate",
+  "type": "project",
+  "title": "XanaNode Alphabet Substrate",
+  "importance": 4,
+  "subtype": "ecosystem_component",
+  "summary": "Small interoperability fixture with a start trail, 26 letter nodes, a source, relationships and SVG assets. Useful for testing media and identity transport without a complex application dataset.",
+  "body": "Small interoperability fixture with a start trail, 26 letter nodes, a source, relationships and SVG assets. Useful for testing media and identity transport without a complex application dataset.\n\nImplementation status: implemented. Local availability: present. Reviewed: 2026-12-10.",
+  "implementation_status": "implemented",
+  "local_availability": "present",
+  "ecosystem_category": "substrate",
+  "workspace_path": "XanaNode-Alphabet-Substrate",
+  "evidence_paths": [
+    "XanaNode-Alphabet-Substrate/README.md"
+  ],
+  "reviewed_at": "2026-12-10",
+  "relationships": []
+}

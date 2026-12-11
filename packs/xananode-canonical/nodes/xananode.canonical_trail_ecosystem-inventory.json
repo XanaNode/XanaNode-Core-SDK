@@ -1,0 +1,30 @@
+{
+  "id": "xananode.canonical:trail/ecosystem-inventory",
+  "type": "trail",
+  "title": "XanaNode ecosystem inventory",
+  "importance": 5,
+  "summary": "Local XanaNode-Master implementation inventory; non-normative and not a release certification.",
+  "body": "Read the component inventory in architectural order. Missing locally is not the same as unimplemented. Implementation source is not runtime certification. Private project content is excluded.",
+  "nodes": [
+    "xananode.canonical:project/xananode-master",
+    "xananode.canonical:project/xananode-protocol",
+    "xananode.canonical:project/xananode-core-sdk",
+    "xananode.canonical:project/xananode-workspace",
+    "xananode.canonical:project/xananode-studio",
+    "xananode.canonical:project/xananode-scribe",
+    "xananode.canonical:project/xananode-augment",
+    "xananode.canonical:project/xananode-mobile",
+    "xananode.canonical:project/xananode-hugo-theme",
+    "xananode.canonical:project/xananode-website",
+    "xananode.canonical:project/xananode-reader",
+    "xananode.canonical:project/xananode-deepseek",
+    "xananode.canonical:project/xananode-canonical-substrate",
+    "xananode.canonical:project/xananode-alphabet-substrate",
+    "xananode.canonical:project/table-8",
+    "xananode.canonical:project/stack-build-tooling",
+    "xananode.canonical:project/repository-substrate-sources",
+    "xananode.canonical:project/local-build-artifacts"
+  ],
+  "relationships": [],
+  "reviewed_at": "2026-12-10"
+}

@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/speculative.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/speculative.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/speculative.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the speculative relationship type.",
   "relationships": [],
   "content_id": "sha256:e4b56cb32105f22f6f46a86e938d1ec1bb50962e0ef147c5e36b61e7a19841f0",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/speculative.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/speculative.svg",
     "method": "archive",
     "content_id": "sha256:e4b56cb32105f22f6f46a86e938d1ec1bb50962e0ef147c5e36b61e7a19841f0",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Speculative Relationship Projection Icon"
 }

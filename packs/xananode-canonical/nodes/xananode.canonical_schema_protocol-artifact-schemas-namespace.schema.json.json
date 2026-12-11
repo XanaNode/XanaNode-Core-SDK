@@ -6,21 +6,21 @@
   "importance": 4,
   "summary": "The JSON Schema for the namespace.",
   "artifact_path": "schemas/namespace.schema.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/namespace.schema.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/namespace.schema.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\r\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\r\n  \"$id\": \"https://xananode.org/schemas/namespace.schema.json\",\r\n  \"title\": \"Namespace Descriptor\",\r\n  \"type\": \"object\",\r\n  \"additionalProperties\": false,\r\n  \"required\": [\"prefix\", \"uri\"],\r\n  \"properties\": {\r\n    \"prefix\": { \"type\": \"string\" },\r\n    \"uri\": { \"type\": \"string\", \"format\": \"uri\" },\r\n    \"owner\": { \"type\": \"string\" },\r\n    \"description\": { \"type\": \"string\" }\r\n  }\r\n}\r\n",
   "asset_path": "assets/raw/protocol/schemas/namespace.schema.json",
   "content_id": "sha256:a0e1c68ae07d72ee631ab37aee421fd21a5003f968adab7ea7296199ddd24ea6",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/namespace.schema.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/namespace.schema.json",
     "method": "archive",
     "content_id": "sha256:a0e1c68ae07d72ee631ab37aee421fd21a5003f968adab7ea7296199ddd24ea6",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\r\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\r\n  \"$id\": \"https://xananode.org/schemas/namespace.schema.json\",\r\n  \"title\": \"Namespace Descriptor\",\r\n  \"type\": \"object\",\r\n  \"additionalProperties\": false,\r\n  \"required\": [\"prefix\", \"uri\"],\r\n  \"properties\": {\r\n    \"prefix\": { \"type\": \"string\" },\r\n    \"uri\": { \"type\": \"string\", \"format\": \"uri\" },\r\n    \"owner\": { \"type\": \"string\" },\r\n    \"description\": { \"type\": \"string\" }\r\n  }\r\n}\r\n"
 }

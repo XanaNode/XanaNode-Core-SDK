@@ -8,7 +8,7 @@ const coreRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."
 const defaultOutDir = path.join(coreRoot, "substrate-source");
 const generatedAt = new Date().toISOString();
 
-const includeRoots = new Set(["bin", "media", "packs", "registry", "schemas", "src", "templates", "test"]);
+const includeRoots = new Set(["bin", "media", "registry", "schemas", "src", "templates", "test"]);
 const includeRootFiles = new Set(["README.md", "LICENSE", "package.json", "package-lock.json", ".gitmodules", ".gitignore"]);
 const includeExtensions = new Set([".js", ".json", ".md", ".txt", ".svg", ".png", ".ico", ".cjs", ".mjs", ".schema", ""]);
 

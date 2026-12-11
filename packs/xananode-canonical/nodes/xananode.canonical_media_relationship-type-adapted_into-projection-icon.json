@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/adapted_into.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/adapted_into.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/adapted_into.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the adapted_into relationship type.",
   "relationships": [],
   "content_id": "sha256:fcd1e933f7b6877ba8af370be088d5b5bc8090a77def0e9c328489478470686a",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/adapted_into.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/adapted_into.svg",
     "method": "archive",
     "content_id": "sha256:fcd1e933f7b6877ba8af370be088d5b5bc8090a77def0e9c328489478470686a",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Adapted into Relationship Projection Icon"
 }

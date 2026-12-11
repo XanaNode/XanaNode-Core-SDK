@@ -6,21 +6,21 @@
   "importance": 4,
   "summary": "The JSON Schema for the compatibility report.",
   "artifact_path": "schemas/compatibility-report.schema.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/compatibility-report.schema.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/compatibility-report.schema.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\r\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\r\n  \"$id\": \"https://xananode.org/schemas/compatibility-report.schema.json\",\r\n  \"title\": \"Compatibility Report\",\r\n  \"type\": \"object\",\r\n  \"additionalProperties\": false,\r\n  \"required\": [\"status\", \"compatibility_level\"],\n  \"properties\": {\n    \"status\": { \"type\": \"string\" },\n    \"compatibility_level\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    },\n    \"details\": { \"type\": \"string\" }\n  }\n}\n",
   "asset_path": "assets/raw/protocol/schemas/compatibility-report.schema.json",
   "content_id": "sha256:be8ea01644e2468dd965bc7704f0ae3a7ece61943eb4f8b96de4167115297762",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/compatibility-report.schema.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/compatibility-report.schema.json",
     "method": "archive",
     "content_id": "sha256:be8ea01644e2468dd965bc7704f0ae3a7ece61943eb4f8b96de4167115297762",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\r\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\r\n  \"$id\": \"https://xananode.org/schemas/compatibility-report.schema.json\",\r\n  \"title\": \"Compatibility Report\",\r\n  \"type\": \"object\",\r\n  \"additionalProperties\": false,\r\n  \"required\": [\"status\", \"compatibility_level\"],\n  \"properties\": {\n    \"status\": { \"type\": \"string\" },\n    \"compatibility_level\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    },\n    \"details\": { \"type\": \"string\" }\n  }\n}\n"
 }

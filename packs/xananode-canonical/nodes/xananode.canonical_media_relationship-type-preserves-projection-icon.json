@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/preserves.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/preserves.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/preserves.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the preserves relationship type.",
   "relationships": [],
   "content_id": "sha256:0c0735421d7b9af0ea654ac76b4d83260c573dd7aae20bb947131616d3d72255",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/preserves.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/preserves.svg",
     "method": "archive",
     "content_id": "sha256:0c0735421d7b9af0ea654ac76b4d83260c573dd7aae20bb947131616d3d72255",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Preserves Relationship Projection Icon"
 }

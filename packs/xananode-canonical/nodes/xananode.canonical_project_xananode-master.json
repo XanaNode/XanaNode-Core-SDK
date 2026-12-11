@@ -1,0 +1,20 @@
+{
+  "id": "xananode.canonical:project/xananode-master",
+  "type": "project",
+  "title": "XanaNode Master",
+  "importance": 4,
+  "subtype": "ecosystem_component",
+  "summary": "Development orchestration for sibling repositories: linking, installation, validation, substrate generation and packaging. Not a separate protocol or end-user application.",
+  "body": "Development orchestration for sibling repositories: linking, installation, validation, substrate generation and packaging. Not a separate protocol or end-user application.\n\nImplementation status: implemented. Local availability: present. Reviewed: 2026-12-10.",
+  "implementation_status": "implemented",
+  "local_availability": "present",
+  "ecosystem_category": "workspace",
+  "workspace_path": ".",
+  "evidence_paths": [
+    "README.md",
+    "package.json",
+    "scripts/run-stack.mjs"
+  ],
+  "reviewed_at": "2026-12-10",
+  "relationships": []
+}

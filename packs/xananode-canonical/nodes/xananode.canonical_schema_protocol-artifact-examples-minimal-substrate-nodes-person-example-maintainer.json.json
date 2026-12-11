@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A node record from examples/minimal-substrate.",
   "artifact_path": "examples/minimal-substrate/nodes/person-example-maintainer.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/person-example-maintainer.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/person-example-maintainer.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\r\n  \"id\": \"example.minimal:person/example-maintainer\",\r\n  \"title\": \"Example Maintainer\",\r\n  \"type\": \"person\",\r\n  \"importance\": 3,\r\n  \"summary\": \"The local actor responsible for asserting and curating the minimal example substrate.\",\r\n  \"created_at\": \"2026-01-01T00:00:00Z\",\r\n  \"relationships\": [\r\n    {\r\n      \"id\": \"example.minimal:rel/maintainer-created-intro-essay\",\r\n      \"type\": \"created\",\r\n      \"target\": \"example.minimal:essay/relationship-navigation-intro\",\r\n      \"direction\": \"outgoing\"\r\n    }\r\n  ]\r\n}\r\n",
   "asset_path": "assets/raw/protocol/examples/minimal-substrate/nodes/person-example-maintainer.json",
   "content_id": "sha256:a2ee929f0385650182710c527877012c60020bd5d5ec200bce9596c58b9ae974",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/person-example-maintainer.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/person-example-maintainer.json",
     "method": "archive",
     "content_id": "sha256:a2ee929f0385650182710c527877012c60020bd5d5ec200bce9596c58b9ae974",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\r\n  \"id\": \"example.minimal:person/example-maintainer\",\r\n  \"title\": \"Example Maintainer\",\r\n  \"type\": \"person\",\r\n  \"importance\": 3,\r\n  \"summary\": \"The local actor responsible for asserting and curating the minimal example substrate.\",\r\n  \"created_at\": \"2026-01-01T00:00:00Z\",\r\n  \"relationships\": [\r\n    {\r\n      \"id\": \"example.minimal:rel/maintainer-created-intro-essay\",\r\n      \"type\": \"created\",\r\n      \"target\": \"example.minimal:essay/relationship-navigation-intro\",\r\n      \"direction\": \"outgoing\"\r\n    }\r\n  ]\r\n}\r\n"
 }

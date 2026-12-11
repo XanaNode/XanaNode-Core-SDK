@@ -5,8 +5,8 @@
   "subtype": "git_repository",
   "importance": 4,
   "summary": "Public Git repository for XanaNode Studio.",
-  "source_url": "https://github.com/kingc95/XanaNode-Studio",
-  "repository": "kingc95/XanaNode-Studio",
+  "source_url": "https://github.com/XanaNode/XanaNode-Studio",
+  "repository": "XanaNode/XanaNode-Studio",
   "rights_status": "external",
   "relationships": []
 }

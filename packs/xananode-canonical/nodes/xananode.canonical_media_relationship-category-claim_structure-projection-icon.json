@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/claim_structure.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/claim_structure.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/claim_structure.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the claim_structure relationship category.",
   "relationships": [],
   "content_id": "sha256:b87755995f16a1d47d4fbe7d85a05c70d439b4dadcdbac4244c747e47d493c60",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/claim_structure.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/claim_structure.svg",
     "method": "archive",
     "content_id": "sha256:b87755995f16a1d47d4fbe7d85a05c70d439b4dadcdbac4244c747e47d493c60",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "claim structure Relationship Category Projection Icon"
 }

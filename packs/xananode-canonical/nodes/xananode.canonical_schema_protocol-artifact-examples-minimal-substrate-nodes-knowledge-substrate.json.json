@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A node record from examples/minimal-substrate.",
   "artifact_path": "examples/minimal-substrate/nodes/knowledge-substrate.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/knowledge-substrate.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/knowledge-substrate.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\n  \"id\": \"example.minimal:concept/knowledge-substrate\",\n  \"title\": \"Knowledge Substrate\",\n  \"type\": \"concept\",\n  \"importance\": 5,\n  \"summary\": \"A structure that determines how information relates, persists, and can be navigated.\",\n  \"relationships\": [\n    {\n      \"id\": \"example.minimal:rel/associative-trails-context-for-substrate\",\n      \"type\": \"related_to\",\n      \"source\": \"example.minimal:concept/associative-trails\",\n      \"direction\": \"incoming\"\n    },\n    {\n      \"id\": \"example.minimal:rel/claim-defines-concept\",\n      \"type\": \"defines\",\n      \"source\": \"example.minimal:claim/substrate-is-structure\",\n      \"direction\": \"incoming\"\n    },\n    {\n      \"id\": \"example.minimal:rel/concept-has-claim\",\n      \"type\": \"has_claim\",\n      \"target\": \"example.minimal:claim/substrate-is-structure\",\n      \"direction\": \"outgoing\"\n    },\n    {\n      \"id\": \"example.minimal:rel/trail-continues-to-concept\",\n      \"type\": \"continues_to\",\n      \"source\": \"example.minimal:claim/substrate-is-structure\",\n      \"direction\": \"incoming\"\n    },\n    {\n      \"id\": \"example.minimal:rel/substrate-has-primary-media\",\n      \"type\": \"has_primary_media\",\n      \"target\": \"example.minimal:media/xananode-icon\",\n      \"direction\": \"outgoing\"\n    }\n  ]\n}\n",
   "asset_path": "assets/raw/protocol/examples/minimal-substrate/nodes/knowledge-substrate.json",
   "content_id": "sha256:79c21565b10614242fa81e17293dcbb4276151aa11b19ba9965e42e3ffbb7594",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/knowledge-substrate.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/knowledge-substrate.json",
     "method": "archive",
     "content_id": "sha256:79c21565b10614242fa81e17293dcbb4276151aa11b19ba9965e42e3ffbb7594",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\n  \"id\": \"example.minimal:concept/knowledge-substrate\",\n  \"title\": \"Knowledge Substrate\",\n  \"type\": \"concept\",\n  \"importance\": 5,\n  \"summary\": \"A structure that determines how information relates, persists, and can be navigated.\",\n  \"relationships\": [\n    {\n      \"id\": \"example.minimal:rel/associative-trails-context-for-substrate\",\n      \"type\": \"related_to\",\n      \"source\": \"example.minimal:concept/associative-trails\",\n      \"direction\": \"incoming\"\n    },\n    {\n      \"id\": \"example.minimal:rel/claim-defines-concept\",\n      \"type\": \"defines\",\n      \"source\": \"example.minimal:claim/substrate-is-structure\",\n      \"direction\": \"incoming\"\n    },\n    {\n      \"id\": \"example.minimal:rel/concept-has-claim\",\n      \"type\": \"has_claim\",\n      \"target\": \"example.minimal:claim/substrate-is-structure\",\n      \"direction\": \"outgoing\"\n    },\n    {\n      \"id\": \"example.minimal:rel/trail-continues-to-concept\",\n      \"type\": \"continues_to\",\n      \"source\": \"example.minimal:claim/substrate-is-structure\",\n      \"direction\": \"incoming\"\n    },\n    {\n      \"id\": \"example.minimal:rel/substrate-has-primary-media\",\n      \"type\": \"has_primary_media\",\n      \"target\": \"example.minimal:media/xananode-icon\",\n      \"direction\": \"outgoing\"\n    }\n  ]\n}\n"
 }

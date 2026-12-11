@@ -1,0 +1,22 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-consumed_by",
+  "title": "Consumed By Relationship Term",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 4,
+  "summary": "The consumed_by inverse relationship term derived from consumes.",
+  "version": "0.5.1",
+  "registry_type": "consumed_by",
+  "registry_namespace": "xananode",
+  "category": "execution",
+  "directionality": "asymmetric",
+  "inverse": "consumes",
+  "color": "#67e8f9",
+  "inverse_color": "#0891b2",
+  "line_style": "dashed",
+  "inverse_line_style": "solid",
+  "derived_inverse": true,
+  "default_weight": 4,
+  "default_visibility": "primary",
+  "relationships": []
+}

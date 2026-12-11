@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/node-types/schema.svg",
   "asset_role": "node_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/schema.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/schema.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the schema node type.",
   "relationships": [],
   "content_id": "sha256:877fb779f17225428aabc670ede6e5c7fc9f7a825b0bbd44b2b7a78a6073c39d",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/schema.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/schema.svg",
     "method": "archive",
     "content_id": "sha256:877fb779f17225428aabc670ede6e5c7fc9f7a825b0bbd44b2b7a78a6073c39d",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Schema Projection Icon"
 }

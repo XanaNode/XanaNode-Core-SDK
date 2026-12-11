@@ -15,7 +15,8 @@
   "applies_to": [
     "source",
     "media",
-    "schema"
+    "schema",
+    "observation"
   ],
   "unit_system": "none",
   "value_schema": {

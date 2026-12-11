@@ -1,7 +1,8 @@
 import {
   buildHopNeighborhood,
   findProjectionRoute,
-  layoutReadableProjection
+  layoutReadableProjection,
+  relationshipsFromProjectionNodes
 } from "./projection.js";
 
 export const DEFAULT_VIEWER_SEARCH_STOPWORDS = new Set([
@@ -59,10 +60,26 @@ export const DEFAULT_VIEWER_TOUR_SETTINGS = Object.freeze({
   rate: 1,
   pitch: 1,
   detail: "title-summary-content",
+  narrationParts: Object.freeze({
+    title: true,
+    summary: true,
+    content: true
+  }),
   timedSeconds: 9
+});
+export const DEFAULT_VIEWER_PATH_STATE = Object.freeze({
+  active: false,
+  sourceQuery: "",
+  targetQuery: "",
+  allowReverse: true,
+  maxDepth: 6,
+  maxPaths: 6,
+  results: [],
+  summary: ""
 });
 
 export function normalizeViewerTourSettings(value = {}) {
+  const hasNarrationParts = Boolean(value && typeof value === "object" && Object.hasOwn(value, "narrationParts"));
   const next = {
     ...DEFAULT_VIEWER_TOUR_SETTINGS,
     ...(value && typeof value === "object" ? value : {})
@@ -72,15 +89,132 @@ export function normalizeViewerTourSettings(value = {}) {
   next.rate = Math.max(0.65, Math.min(1.55, Number(next.rate) || DEFAULT_VIEWER_TOUR_SETTINGS.rate));
   next.pitch = Math.max(0.75, Math.min(1.35, Number(next.pitch) || DEFAULT_VIEWER_TOUR_SETTINGS.pitch));
   next.timedSeconds = Math.max(3, Math.min(120, Number(next.timedSeconds) || DEFAULT_VIEWER_TOUR_SETTINGS.timedSeconds));
-  if (!["title-only", "title-summary", "title-summary-content", "full"].includes(next.detail)) {
+  if (!["title-only", "title-summary", "title-summary-content", "content-only", "custom", "full"].includes(next.detail)) {
     next.detail = DEFAULT_VIEWER_TOUR_SETTINGS.detail;
   }
+  next.narrationParts = normalizeViewerNarrationParts(hasNarrationParts ? next.narrationParts : null, next.detail);
+  next.detail = viewerNarrationDetailForParts(next.narrationParts);
   return next;
+}
+
+function normalizeViewerNarrationParts(parts, detail = DEFAULT_VIEWER_TOUR_SETTINGS.detail) {
+  const legacy = viewerNarrationPartsForDetail(detail);
+  const source = parts && typeof parts === "object" ? parts : legacy;
+  const next = {
+    title: Boolean(source.title),
+    summary: Boolean(source.summary),
+    content: Boolean(source.content)
+  };
+  if (!next.title && !next.summary && !next.content) next.content = true;
+  return next;
+}
+
+function viewerNarrationPartsForDetail(detail = DEFAULT_VIEWER_TOUR_SETTINGS.detail) {
+  if (detail === "title-only") return { title: true, summary: false, content: false };
+  if (detail === "title-summary") return { title: true, summary: true, content: false };
+  if (detail === "content-only") return { title: false, summary: false, content: true };
+  return { title: true, summary: true, content: true };
+}
+
+function viewerNarrationDetailForParts(parts = DEFAULT_VIEWER_TOUR_SETTINGS.narrationParts) {
+  if (parts.title && !parts.summary && !parts.content) return "title-only";
+  if (parts.title && parts.summary && !parts.content) return "title-summary";
+  if (parts.title && parts.summary && parts.content) return "title-summary-content";
+  if (!parts.title && !parts.summary && parts.content) return "content-only";
+  return "custom";
 }
 
 export function getViewerTimedDwellMs(settings = {}) {
   const resolved = normalizeViewerTourSettings(settings);
   return Math.max(3000, Math.min(120000, resolved.timedSeconds * 1000));
+}
+
+export function createViewerPathState(overrides = {}) {
+  return {
+    ...DEFAULT_VIEWER_PATH_STATE,
+    ...(overrides && typeof overrides === "object" ? overrides : {})
+  };
+}
+
+export function openViewerPathExplorer(pathState = {}, focusId = "", options = {}) {
+  const next = createViewerPathState(pathState);
+  const preferSource = options.preferSource !== false;
+  return {
+    ...next,
+    active: true,
+    sourceQuery: preferSource ? (next.sourceQuery || focusId || "") : next.sourceQuery,
+    targetQuery: !preferSource ? (next.targetQuery || focusId || "") : next.targetQuery,
+    results: [],
+    summary: ""
+  };
+}
+
+export function closeViewerPathExplorer(pathState = {}) {
+  return {
+    ...createViewerPathState(pathState),
+    active: false,
+    results: [],
+    summary: ""
+  };
+}
+
+export function updateViewerPathField(pathState = {}, field = "", value = "") {
+  const next = createViewerPathState(pathState);
+  if (!["sourceQuery", "targetQuery"].includes(field)) return next;
+  return {
+    ...next,
+    [field]: String(value || "")
+  };
+}
+
+export function setViewerPathEndpointFromFocus(pathState = {}, endpoint = "source", focusId = "") {
+  return updateViewerPathField(
+    pathState,
+    endpoint === "target" ? "targetQuery" : "sourceQuery",
+    focusId || ""
+  );
+}
+
+export function swapViewerPathEndpoints(pathState = {}) {
+  const next = createViewerPathState(pathState);
+  return {
+    ...next,
+    sourceQuery: next.targetQuery || "",
+    targetQuery: next.sourceQuery || ""
+  };
+}
+
+export function setViewerPathAllowReverse(pathState = {}, value = true) {
+  const next = createViewerPathState(pathState);
+  return {
+    ...next,
+    allowReverse: value !== false
+  };
+}
+
+export function setViewerPathMaxDepth(pathState = {}, value, options = {}) {
+  const next = createViewerPathState(pathState);
+  const maxDepth = Math.max(1, Number(options.maxDepth) || 24);
+  const fallback = Math.min(maxDepth, Math.max(1, Number(options.fallbackDepth) || next.maxDepth || DEFAULT_VIEWER_PATH_STATE.maxDepth));
+  const numericValue = Number(value);
+  return {
+    ...next,
+    maxDepth: Number.isFinite(numericValue)
+      ? Math.min(maxDepth, Math.max(1, numericValue))
+      : fallback
+  };
+}
+
+export function inferViewerRelationshipDirectionality(definition = {}) {
+  const explicit = String(definition?.directionality || "").trim();
+  if (explicit === "bidirectional" || explicit === "asymmetric" || explicit === "unidirectional") {
+    return explicit;
+  }
+  const type = String(definition?.type || "").trim();
+  const inverse = String(definition?.inverse || "").trim();
+  if (!inverse) return "unidirectional";
+  if (inverse === type) return "bidirectional";
+  return "asymmetric";
 }
 
 export function normalizeSearchText(value) {
@@ -207,6 +341,68 @@ export function buildViewerSearchState(nodes = [], value = "", options = {}) {
   }
 }
 
+export function executeViewerPathQuery(pathState = {}, allNodes = [], allEdges = [], options = {}) {
+  const nextState = createViewerPathState(pathState);
+  const sourceNode = resolveViewerNodeSelection(nextState.sourceQuery, allNodes);
+  const targetNode = resolveViewerNodeSelection(nextState.targetQuery, allNodes);
+
+  if (!sourceNode || !targetNode) {
+    return {
+      sourceNode,
+      targetNode,
+      results: [],
+      summary: "Choose valid source and target nodes.",
+      pathState: {
+        ...nextState,
+        results: [],
+        summary: "Choose valid source and target nodes."
+      }
+    };
+  }
+
+  if (sourceNode.id === targetNode.id) {
+    return {
+      sourceNode,
+      targetNode,
+      results: [],
+      summary: "Source and target are the same node.",
+      pathState: {
+        ...nextState,
+        results: [],
+        summary: "Source and target are the same node."
+      }
+    };
+  }
+
+  const results = findViewerConnectivePaths(allEdges, sourceNode.id, targetNode.id, {
+    allowReverse: nextState.allowReverse,
+    maxDepth: nextState.maxDepth,
+    maxPaths: nextState.maxPaths,
+    ...options
+  });
+
+  let summary = "";
+  if (!results.length) {
+    summary = `No connective path found within ${nextState.maxDepth} hops.`;
+  } else if (results.length >= nextState.maxPaths) {
+    summary = `Showing the top ${nextState.maxPaths} scored paths within ${nextState.maxDepth} hops.`;
+  } else {
+    summary = `${results.length} connective path${results.length === 1 ? "" : "s"} found within ${nextState.maxDepth} hops.`;
+  }
+
+  return {
+    sourceNode,
+    targetNode,
+    results,
+    summary,
+    pathState: {
+      ...nextState,
+      results,
+      summary
+    }
+  };
+}
+
 export function stripViewerHtml(value) {
   return String(value || "").replace(/<[^>]+>/g, " ");
 }
@@ -223,7 +419,7 @@ export function buildViewerNodeSearchText(node = {}) {
     node.title,
     node.type,
     node.summary,
-    trimViewerSearchSource(node.content),
+    trimViewerSearchSource(node.body || node.content),
     trimViewerSearchSource(stripViewerHtml(node.html || "")),
     node.url,
     node.youtube_url,
@@ -276,12 +472,14 @@ export function scoreViewerSearchResult(node = {}, haystack = "", normalizedQuer
     if (queryTokens.length >= 5 && coverage < 0.2) score -= 30;
   }
 
+  // Importance ranks actual matches; it must never create a match.
+  if (score <= 0) return 0;
   score += Number(node.importance || 0);
   return score;
 }
 
 export function makeViewerSearchSnippet(node = {}, queryTokens = []) {
-  const source = stripViewerHtml(node.summary || node.content || node.html || "");
+  const source = stripViewerHtml(node.summary || node.body || node.content || node.html || "");
   const text = source.replace(/\s+/g, " ").trim();
   if (!text) return "";
 
@@ -352,7 +550,7 @@ export function resolveViewerNodeSelection(query, allNodes = []) {
   }) || null;
 }
 
-function normalizeViewerRef(value, normalizeId) {
+export function normalizeViewerRef(value, normalizeId) {
   if (!value) return "";
   return typeof normalizeId === "function"
     ? String(normalizeId(value) || "").trim()
@@ -370,13 +568,245 @@ function makeViewerIdPredicate(nodeIds, normalizeId) {
   return () => true;
 }
 
-function uniqueViewerIds(values = [], normalizeId) {
+export function uniqueViewerIds(values = [], normalizeId) {
   const ids = [];
   values.forEach((value) => {
     const id = normalizeViewerRef(value, normalizeId);
     if (id && !ids.includes(id)) ids.push(id);
   });
   return ids;
+}
+
+export function materializeViewerHelperRelationships(frontMatter = {}, options = {}) {
+  const normalizeId = options.normalizeId;
+  const facets = Array.isArray(frontMatter.facets) ? frontMatter.facets.map((value) => String(value || "").trim()) : [];
+  const type = String(frontMatter.type || "").trim().toLowerCase();
+  const isEventLike = type === "event" || facets.includes("event");
+  const isCommunicationLike = type === "communication" || facets.includes("communication");
+  const isSourceLike = type === "source" || facets.includes("source");
+  const isPublicationLike = type === "publication" || facets.includes("publication");
+  const selectedSubtypes = uniqueViewerIds([
+    frontMatter.subtype,
+    ...(Array.isArray(frontMatter.subtypes) ? frontMatter.subtypes : [])
+  ]);
+  const audienceRelationshipType = selectedSubtypes.includes("broadcast")
+    ? "broadcast_to"
+    : selectedSubtypes.includes("presentation")
+      ? "presented_to"
+      : "communicated_to";
+
+  const helperKeys = new Set([
+    "field_people_refs",
+    "field_organization_refs",
+    "field_source_refs",
+    "event_place_ref",
+    "communication_participants",
+    "communication_audience",
+    "author_node_ref",
+    "publisher_node_ref"
+  ]);
+
+  const nextRelationships = Array.isArray(frontMatter.relationships)
+    ? frontMatter.relationships
+      .filter((relationship) => !helperKeys.has(String(relationship?.studio_helper || "")))
+      .map((relationship) => ({ ...relationship }))
+    : [];
+
+  const pushHelperRelationship = (helperKey, relationshipType, targetRef, summary = "") => {
+    const normalizedTarget = normalizeViewerRef(targetRef, normalizeId);
+    if (!normalizedTarget) return;
+    const duplicate = nextRelationships.some((relationship) => (
+      String(relationship?.type || "").trim() === relationshipType
+      && normalizeViewerRef(relationship?.target || relationship?.to || relationship?.node || "", normalizeId) === normalizedTarget
+    ));
+    if (duplicate) return;
+    nextRelationships.push({
+      type: relationshipType,
+      target: normalizedTarget,
+      summary,
+      studio_helper: helperKey
+    });
+  };
+
+  const peopleRelationshipType = (isEventLike || isCommunicationLike) ? "had_participant" : "documents";
+  for (const targetRef of uniqueViewerIds(frontMatter.people_node_refs || [], normalizeId)) {
+    pushHelperRelationship(
+      "field_people_refs",
+      peopleRelationshipType,
+      targetRef,
+      isEventLike || isCommunicationLike
+        ? "This node includes the selected person as a participant."
+        : "This node directly concerns or documents the selected person."
+    );
+  }
+
+  const organizationRelationshipType = (isSourceLike || isPublicationLike || isEventLike || isCommunicationLike)
+    ? "documents"
+    : "related_to";
+  for (const targetRef of uniqueViewerIds(frontMatter.organizations_node_refs || [], normalizeId)) {
+    pushHelperRelationship(
+      "field_organization_refs",
+      organizationRelationshipType,
+      targetRef,
+      organizationRelationshipType === "documents"
+        ? "This node directly concerns or documents the selected organization."
+        : "This node is structurally related to the selected organization."
+    );
+  }
+
+  for (const targetRef of uniqueViewerIds(frontMatter.sources_node_refs || [], normalizeId)) {
+    pushHelperRelationship(
+      "field_source_refs",
+      "cites",
+      targetRef,
+      "This node cites the selected source."
+    );
+  }
+
+  for (const targetRef of uniqueViewerIds(frontMatter.participant_node_refs || [], normalizeId)) {
+    pushHelperRelationship(
+      "communication_participants",
+      "had_participant",
+      targetRef,
+      "This communication includes the selected participant."
+    );
+  }
+
+  for (const targetRef of uniqueViewerIds(frontMatter.audience_node_refs || [], normalizeId)) {
+    pushHelperRelationship(
+      "communication_audience",
+      audienceRelationshipType,
+      targetRef,
+      "This communication is directed toward the selected audience."
+    );
+  }
+
+  const occurredAtTarget = normalizeViewerRef(
+    frontMatter.place_node_ref
+    || frontMatter.place_node
+    || frontMatter.occurred_at_node
+    || "",
+    normalizeId
+  );
+  if (occurredAtTarget) {
+    pushHelperRelationship(
+      "event_place_ref",
+      "occurred_at",
+      occurredAtTarget,
+      "This node occurred at the selected place."
+    );
+  }
+
+  const authorNodeRef = normalizeViewerRef(frontMatter.author_node || "", normalizeId);
+  if (authorNodeRef) {
+    pushHelperRelationship(
+      "author_node_ref",
+      "authored_by",
+      authorNodeRef,
+      "This node names the selected author."
+    );
+  }
+
+  const publisherNodeRef = normalizeViewerRef(frontMatter.publisher_node || "", normalizeId);
+  if (publisherNodeRef) {
+    pushHelperRelationship(
+      "publisher_node_ref",
+      "documents",
+      publisherNodeRef,
+      "This node is associated with the selected publisher."
+    );
+  }
+
+  return nextRelationships;
+}
+
+export function materializeViewerRelationships(allNodes = [], allEdges = [], options = {}) {
+  const normalizeId = options.normalizeId;
+  const relationshipNodeSignatures = new Set();
+  const augmentedNodes = allNodes.map((node) => {
+    const frontMatter = node?.frontMatter || node?.data || node || {};
+    const relationships = materializeViewerHelperRelationships(frontMatter, { normalizeId });
+    const augmented = {
+      ...node,
+      relationships
+    };
+
+    const relationshipType = frontMatter.relationship_type || frontMatter.relationshipType || node?.relationship_type || node?.relationshipType;
+    const sourceRef = normalizeViewerRef(
+      frontMatter.source_node || frontMatter.source_node_id || node?.source_node || node?.source_node_id,
+      normalizeId
+    );
+    const targetRef = normalizeViewerRef(
+      frontMatter.target_node || frontMatter.target_node_id || node?.target_node || node?.target_node_id,
+      normalizeId
+    );
+    const typeRef = normalizeViewerRef(
+      relationshipType || frontMatter.subtype || frontMatter.type || node?.subtype || node?.type,
+      normalizeId
+    );
+    if (sourceRef && targetRef && typeRef && (node?.type === "relationship" || frontMatter.type === "relationship" || relationshipType)) {
+      relationshipNodeSignatures.add(`${sourceRef}|${typeRef}|${targetRef}`);
+    }
+    return augmented;
+  });
+
+  // Build an alias resolver so edges referencing a node by its local id, protocol id,
+  // slug, or protocol-id tail all resolve to the same canonical node id used by the
+  // node set. Without this, feeds that mix local slugs (edge endpoints) with protocol
+  // ids (node ids, or relationship targets) drop every edge during matching.
+  const aliasToCanonical = new Map();
+  for (const node of augmentedNodes) {
+    const frontMatter = node?.frontMatter || node?.data || node || {};
+    const canonical = normalizeViewerRef(node?.id, normalizeId);
+    if (!canonical) continue;
+    const aliases = [
+      node?.id,
+      node?.protocol_id,
+      node?.protocolId,
+      frontMatter?.protocol_id,
+      node?.local_id,
+      frontMatter?.local_id,
+      node?.slug,
+      frontMatter?.slug
+    ];
+    const protocolId = String(node?.protocol_id || node?.protocolId || frontMatter?.protocol_id || "");
+    if (protocolId.includes("/")) aliases.push(protocolId.split("/").pop());
+    for (const alias of aliases) {
+      const key = normalizeViewerRef(alias, normalizeId);
+      if (key && !aliasToCanonical.has(key)) aliasToCanonical.set(key, canonical);
+    }
+  }
+  const resolveEdgeRef = (value) => {
+    const key = normalizeViewerRef(value, normalizeId);
+    return aliasToCanonical.get(key) || key;
+  };
+
+  const explicitEdges = Array.isArray(allEdges) ? allEdges.map((edge) => ({ ...edge })) : [];
+  const helperEdges = relationshipsFromProjectionNodes(augmentedNodes);
+  const merged = [];
+  const seen = new Set();
+
+  const pushEdge = (edge, origin = "") => {
+    const source = resolveEdgeRef(edge?.source);
+    const target = resolveEdgeRef(edge?.target || edge?.to || edge?.node || edge?.id);
+    const type = String(edge?.type || "related_to").trim() || "related_to";
+    if (!source || !target || source === target) return;
+    if (relationshipNodeSignatures.has(`${source}|${type}|${target}`)) return;
+    const key = `${source}::${type}::${target}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    merged.push({
+      ...edge,
+      source,
+      target,
+      type,
+      origin: edge?.origin || origin || edge?.studio_helper || ""
+    });
+  };
+
+  explicitEdges.forEach((edge) => pushEdge(edge, "explicit"));
+  helperEdges.forEach((edge) => pushEdge(edge, edge?.studio_helper ? "helper" : "node"));
+  return merged;
 }
 
 export function getViewerTrailNodeIds(node = {}, options = {}) {
@@ -483,6 +913,12 @@ export function findViewerTrailContext(node = {}, allNodes = [], options = {}) {
   }) || null;
 }
 
+export function resolveViewerTrailPlaybackNode(node = {}, allNodes = [], options = {}) {
+  if (!node) return null;
+  if (node.type === "trail") return node;
+  return findViewerTrailContext(node, allNodes, options);
+}
+
 export function buildViewerTrailPlaybackState(trailNode = {}, options = {}) {
   const nodes = getViewerTrailNodeIds(trailNode, options);
   if (!nodes.length) return null;
@@ -500,6 +936,12 @@ export function buildViewerActiveTrail(node = {}, options = {}) {
   return buildViewerTrailPlaybackState(node, options);
 }
 
+export function createViewerTrailPlaybackSession(node = {}, allNodes = [], options = {}) {
+  const trailNode = resolveViewerTrailPlaybackNode(node, allNodes, options);
+  if (!trailNode) return null;
+  return buildViewerTrailPlaybackState(trailNode, options);
+}
+
 export function createViewerTourSession(options = {}) {
   const focusId = normalizeViewerRef(options.focusId, options.normalizeId);
   return {
@@ -510,6 +952,67 @@ export function createViewerTourSession(options = {}) {
     activeTrail: options.trailNode
       ? buildViewerActiveTrail(options.trailNode, options.trailOptions || {})
       : null
+  };
+}
+
+export function createViewerPlaybackSession(options = {}) {
+  const base = createViewerTourSession(options);
+  return {
+    ...base,
+    trailBranchPrompt: null,
+    tourActive: Boolean(options.tourActive),
+    activeTrail: options.activeTrail || base.activeTrail || null
+  };
+}
+
+export function createViewerPlaybackSessionForNode(node = {}, allNodes = [], options = {}) {
+  const focusId = normalizeViewerRef(
+    options.focusId
+      || node?.id
+      || node?.protocol_id
+      || node?.protocolId,
+    options.normalizeId
+  );
+  const activeTrail = createViewerTrailPlaybackSession(node, allNodes, options.trailOptions || options) || null;
+  return createViewerPlaybackSession({
+    ...options,
+    focusId,
+    activeTrail,
+    trailNode: null
+  });
+}
+
+export function startViewerPlaybackSessionForNode(node = {}, allNodes = [], options = {}) {
+  const session = createViewerPlaybackSessionForNode(node, allNodes, options);
+  const playback = Object.prototype.hasOwnProperty.call(options, "playback")
+    ? Boolean(options.playback)
+    : session?.activeTrail?.playback;
+  const focusId = normalizeViewerRef(
+    options.focusId
+      || node?.id
+      || node?.protocol_id
+      || node?.protocolId,
+    options.normalizeId
+  );
+  const nextSession = {
+    ...session,
+    activeTrail: session?.activeTrail
+      ? {
+          ...session.activeTrail,
+          playback: Boolean(playback)
+        }
+      : null
+  };
+
+  if (!options.tourActive) return nextSession;
+  return {
+    ...nextSession,
+    tourActive: true,
+    tourIndex: 0,
+    previousFocusId: "",
+    trailBranchPrompt: null,
+    tourVisited: focusId ? [focusId] : [],
+    tourRecent: focusId ? [focusId] : []
   };
 }
 
@@ -577,6 +1080,136 @@ export function rememberViewerTourVisit(nodeId = "", options = {}) {
   };
 }
 
+export function jumpViewerTrailPlayback(activeTrail = {}, targetId = "", options = {}) {
+  if (!activeTrail?.nodes?.length) return activeTrail;
+  const normalizedTargetId = normalizeViewerRef(targetId, options.normalizeId);
+  const nextIndex = activeTrail.nodes.indexOf(normalizedTargetId);
+  if (nextIndex < 0) return activeTrail;
+  return {
+    ...activeTrail,
+    playback: options.playback === true,
+    index: nextIndex + 1
+  };
+}
+
+export function jumpViewerPlaybackSession(session = {}, targetId = "", options = {}) {
+  if (!session?.activeTrail) return session;
+  return {
+    ...session,
+    trailBranchPrompt: null,
+    activeTrail: jumpViewerTrailPlayback(session.activeTrail, targetId, options)
+  };
+}
+
+export function setViewerTrailPlayback(session = {}, playback = true) {
+  if (!session?.activeTrail) return session;
+  return {
+    ...session,
+    activeTrail: {
+      ...session.activeTrail,
+      playback: Boolean(playback)
+    }
+  };
+}
+
+export function toggleViewerTrailPlaybackSession(session = {}) {
+  if (!session?.activeTrail) return session;
+  return setViewerTrailPlayback(session, !session.activeTrail.playback);
+}
+
+export function applyViewerPlaybackBranchChoice(session = {}, choice = {}, options = {}) {
+  if (!session?.activeTrail || !session?.trailBranchPrompt) return session;
+  return {
+    ...session,
+    trailBranchPrompt: null,
+    activeTrail: applyViewerTrailBranchChoice(
+      session.activeTrail,
+      session.trailBranchPrompt.after,
+      choice,
+      options
+    )
+  };
+}
+
+export function updateViewerPlaybackVisit(session = {}, nodeId = "", options = {}) {
+  const visit = rememberViewerTourVisit(nodeId, {
+    tourVisited: session.tourVisited || [],
+    tourRecent: session.tourRecent || [],
+    visibleCount: options.visibleCount,
+    normalizeId: options.normalizeId
+  });
+  return {
+    ...session,
+    tourVisited: visit.tourVisited,
+    tourRecent: visit.tourRecent
+  };
+}
+
+export function advanceViewerPlaybackSession(session = {}, options = {}) {
+  const nextSession = {
+    ...session,
+    activeTrail: session.activeTrail || null,
+    trailBranchPrompt: null
+  };
+  const playbackStep = advanceViewerPlaybackState({
+    ...options,
+    tourActive: nextSession.tourActive,
+    activeTrail: nextSession.activeTrail,
+    previousFocusId: nextSession.previousFocusId || "",
+    tourRecent: nextSession.tourRecent || [],
+    tourVisited: nextSession.tourVisited || [],
+    tourIndex: nextSession.tourIndex || 0
+  });
+
+  nextSession.tourIndex = playbackStep.nextIndex;
+  nextSession.activeTrail = playbackStep.activeTrail || null;
+  nextSession.trailBranchPrompt = playbackStep.branch || null;
+  return {
+    kind: playbackStep.kind,
+    nextId: playbackStep.nextId || null,
+    branch: playbackStep.branch || null,
+    stopTour: Boolean(playbackStep.stopTour),
+    stopTrail: Boolean(playbackStep.stopTrail),
+    session: nextSession
+  };
+}
+
+export function applyViewerPlaybackSelection(session = {}, focusId = "", options = {}) {
+  const nextSession = {
+    ...session,
+    previousFocusId: normalizeViewerRef(focusId, options.normalizeId)
+  };
+  if (options.nextId) {
+    return updateViewerPlaybackVisit(nextSession, options.nextId, options);
+  }
+  return nextSession;
+}
+
+export function stopViewerPlaybackSession(session = {}, options = {}) {
+  const nextSession = {
+    ...session,
+    trailBranchPrompt: null
+  };
+  if (options.stopTour) {
+    nextSession.tourActive = false;
+    nextSession.tourIndex = 0;
+    nextSession.tourVisited = [];
+    nextSession.tourRecent = [];
+    nextSession.previousFocusId = "";
+  }
+  if (options.stopTrail) {
+    nextSession.activeTrail = null;
+  }
+  return nextSession;
+}
+
+export function closeViewerTrailPlaybackSession(session = {}, options = {}) {
+  return stopViewerPlaybackSession(session, {
+    stopTrail: true,
+    stopTour: Boolean(options.stopTour)
+  });
+}
+
 export function getViewerTrailLeadId(node = {}, options = {}) {
   const trailNodes = getViewerTrailNodeIds(node, options);
   if (node?.type === "trail" && trailNodes.length) return trailNodes[0];
@@ -640,6 +1273,8 @@ export function buildVisibleSubgraph(allNodes = [], allEdges = [], options = {})
     nodeFilter,
     edgeFilter,
     edgeScore,
+    maxNeighborsPerNode,
+    highDegreeThreshold,
     exhaustive = false
   } = options;
 
@@ -670,6 +1305,8 @@ export function buildVisibleSubgraph(allNodes = [], allEdges = [], options = {})
     exhaustive,
     nodeFilter: (node) => defaultNodeFilter(node) && (nodeFilter ? nodeFilter(node) : true),
     edgeFilter: (edge) => defaultEdgeFilter(edge) && (edgeFilter ? edgeFilter(edge) : true),
+    maxNeighborsPerNode,
+    highDegreeThreshold,
     edgeScore: edgeScore || ((edge) => scoreViewerEdge(edge, allNodes, focusId))
   });
 }
@@ -685,6 +1322,7 @@ export function buildViewerGraphModel(allNodes = [], allEdges = [], options = {}
   } = options;
   const visible = buildVisibleSubgraph(allNodes, allEdges, options);
   const graph = layoutReadableProjection(visible, {
+    ...options,
     focusId,
     registry,
     width,
@@ -692,6 +1330,8 @@ export function buildViewerGraphModel(allNodes = [], allEdges = [], options = {}
     maxDepth,
     labelForEdge
   });
+  graph.width = width;
+  graph.height = height;
   return { visible, graph };
 }
 

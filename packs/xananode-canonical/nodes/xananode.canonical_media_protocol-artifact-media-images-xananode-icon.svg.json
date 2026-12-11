@@ -6,7 +6,7 @@
   "importance": 3,
   "summary": "The canonical XanaNode icon asset used across official projections and tools.",
   "artifact_path": "media/images/xananode-icon.svg",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/images/xananode-icon.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/images/xananode-icon.svg",
   "media_type": "image",
   "mime_type": "image/svg+xml",
   "asset_role": "canonical_raw_source",
@@ -15,11 +15,12 @@
   "asset_path": "assets/raw/protocol/media/images/xananode-icon.svg",
   "content_id": "sha256:d7b60a3f9a05156041dae523790d3465e7909a54425dfbeea3e112eace5f9c9a",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/images/xananode-icon.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/images/xananode-icon.svg",
     "method": "archive",
     "content_id": "sha256:d7b60a3f9a05156041dae523790d3465e7909a54425dfbeea3e112eace5f9c9a",
     "rights_status": "trademarked - see TRADEMARK.md for permissions and reuse restrictions",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "XanaNode logo"
 }

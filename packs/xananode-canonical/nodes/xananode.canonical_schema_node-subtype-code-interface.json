@@ -1,0 +1,13 @@
+{
+  "id": "xananode.canonical:schema/node-subtype-code-interface",
+  "title": "Code subtype: interface",
+  "type": "schema",
+  "subtype": "node_subtype_schema",
+  "importance": 4,
+  "summary": "interface is an allowed subtype of the code node type.",
+  "version": "0.3.0",
+  "registry_type": "interface",
+  "registry_namespace": "xananode",
+  "parent_node_type": "code",
+  "relationships": []
+}

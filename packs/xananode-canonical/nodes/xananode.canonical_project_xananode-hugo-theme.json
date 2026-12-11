@@ -2,20 +2,20 @@
   "id": "xananode.canonical:project/xananode-hugo-theme",
   "title": "XanaNode Hugo Theme",
   "type": "project",
-  "subtype": "static-site-reference-implementation",
+  "subtype": "ecosystem_component",
   "status": "active",
   "importance": 4,
-  "summary": "Static-site renderer and graph viewer for XanaNode-compatible substrates.",
+  "summary": "Publishing theme and preparation/viewer tooling that project a substrate as a website. Depends on Core; Hugo is one presentation of the substrate, not the substrate definition. Full site build was not run in this review.",
   "primary_media": "xananode.canonical:media/xananode-icon",
   "relationships": [],
-  "source_url": "https://github.com/kingc95/xananode-hugo",
-  "repository": "kingc95/xananode-hugo",
+  "source_url": "https://github.com/XanaNode/XanaNode-Hugo",
+  "repository": "XanaNode/XanaNode-Hugo",
   "protocol_role": "reference-renderer",
   "software_version": "",
   "build_metadata": {
     "version": "",
-    "repository": "kingc95/xananode-hugo",
-    "generated_at": "2026-06-30T05:09:31.035Z",
+    "repository": "XanaNode/XanaNode-Hugo",
+    "generated_at": "2026-12-11T05:01:05.064Z",
     "built_by": "@xananode/core",
     "dependencies": [
       {
@@ -47,5 +47,15 @@
     "../schemas/substrate-node.schema.json",
     "../schemas/substrate-relationships.schema.json",
     "../examples/minimal-substrate/"
-  ]
+  ],
+  "body": "Publishing theme and preparation/viewer tooling that project a substrate as a website. Depends on Core; Hugo is one presentation of the substrate, not the substrate definition. Full site build was not run in this review.\n\nImplementation status: implemented_source. Local availability: present. Reviewed: 2026-12-10.",
+  "implementation_status": "implemented_source",
+  "local_availability": "present",
+  "ecosystem_category": "projection",
+  "workspace_path": "XanaNode-Hugo",
+  "evidence_paths": [
+    "XanaNode-Hugo/package.json",
+    "XanaNode-Hugo/README.md"
+  ],
+  "reviewed_at": "2026-12-10"
 }

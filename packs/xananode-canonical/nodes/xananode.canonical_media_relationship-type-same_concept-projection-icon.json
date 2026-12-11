@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/same_concept.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/same_concept.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/same_concept.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the same_concept relationship type.",
   "relationships": [],
   "content_id": "sha256:58f93865e02d57ca4531553d7e7ebff77a1d101105c7130c76f1887b250d78e7",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/same_concept.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/same_concept.svg",
     "method": "archive",
     "content_id": "sha256:58f93865e02d57ca4531553d7e7ebff77a1d101105c7130c76f1887b250d78e7",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Same concept Relationship Projection Icon"
 }

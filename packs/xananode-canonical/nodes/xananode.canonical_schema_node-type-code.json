@@ -1,0 +1,52 @@
+{
+  "id": "xananode.canonical:schema/node-type-code",
+  "title": "Code",
+  "type": "schema",
+  "subtype": "node_type_schema",
+  "importance": 5,
+  "summary": "A software artifact or addressable programming-language symbol, such as an API, module, class, callable, data member, or declared type. Its body is Markdown: use fenced code blocks (for example, ```javascript) for literal source, signatures, declarations, and runnable examples so readers can distinguish and copy code.",
+  "version": "0.3.0",
+  "registry_type": "code",
+  "registry_namespace": "xananode",
+  "allowed_subtypes": [
+    "api",
+    "module",
+    "namespace",
+    "class",
+    "interface",
+    "struct",
+    "function",
+    "method",
+    "constructor",
+    "destructor",
+    "field",
+    "property",
+    "enum",
+    "enum_member",
+    "type_alias",
+    "constant",
+    "parameter"
+  ],
+  "required_frontmatter": [
+    "title",
+    "type",
+    "importance",
+    "summary",
+    "relationships"
+  ],
+  "recommended_frontmatter": [
+    "body",
+    "signature",
+    "declaration",
+    "language",
+    "module",
+    "source_url",
+    "version"
+  ],
+  "color": {
+    "bg": "#818cf8",
+    "fg": "#11122d",
+    "outline": "#e0e7ff"
+  },
+  "relationships": []
+}

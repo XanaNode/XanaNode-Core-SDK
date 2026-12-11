@@ -32,7 +32,7 @@ Implementations should identify themselves as XanaNode-compatible and link to th
 
 ```text
 This project is a XanaNode-compatible implementation.
-Canonical specification: https://github.com/kingc95/XanaNode
+Canonical specification: https://github.com/XanaNode/XanaNode
 ```
 
 It is not a wiki.
@@ -181,6 +181,19 @@ Machines should be able to query, reason over, and analyze it.
 
 ---
 
+## Markdown Body and Fenced Code Convention
+
+The canonical `body` field is Markdown for every node type. This is a protocol-level authoring convention for interoperable projections:
+
+* Authors **must** represent literal source, signatures, declarations, configuration, commands, and copyable code examples with fenced Markdown code blocks, regardless of the node type that contains them.
+* A fenced block **should** name its language, such as `javascript`, `python`, or `detect-it-script`.
+* Prose that explains code remains ordinary Markdown outside the fence; short identifiers may use inline code.
+* Consumers **should** preserve fenced blocks verbatim and expose their text for copying. A consumer may add syntax highlighting, but must not change the block's literal content.
+
+This convention is semantic authoring guidance rather than a schema-validity requirement: generic Markdown bodies remain valid for all node types, while compatible tools can reliably recognise literal code anywhere in a body.
+
+---
+
 # Knowledge Substrates
 
 A knowledge substrate is an independently authored graph of knowledge.
@@ -319,7 +332,7 @@ XanaNode-Hugo consumes the protocol artifacts as the published/static preview re
 For a full local Studio checkout:
 
 ```bash
-git clone --recurse-submodules https://github.com/kingc95/XanaNode-Studio.git
+git clone --recurse-submodules https://github.com/XanaNode/XanaNode-Studio.git
 cd XanaNode-Studio
 npm install
 npm test
@@ -357,6 +370,69 @@ npm run protocol:build-substrate-source
 ```
 
 The protocol itself is not tied to Node.js. The current reference stack happens to be Node-based, but the protocol-facing contract should be callable from any stack. Official tooling should converge on stable `xananode-core` and `xananode-workspace` executable interfaces so Studio, Mobile, Hugo helpers, AI agents, and future third-party tools can operate on substrates without embedding one implementation language directly. See [specs/substrates.md](specs/substrates.md) and [proposals/XNP-0012-executable-tool-contract.md](proposals/XNP-0012-executable-tool-contract.md).
+
+## Where The Protocol Still Needs To Grow
+
+XanaNode is already a working stack, but some protocol responsibilities are still stronger in implementation than they are in the written specification.
+
+The next protocol priorities are:
+
+### 1. Query And Traversal
+
+Relationships are already first-class and queryable in principle, but the protocol still needs a canonical query and traversal contract.
+
+That means defining:
+
+* how a caller asks for a neighborhood, path, or typed subgraph
+* how relationship direction, inverse display, and path scoring are represented
+* how machine-readable results come back in a stable JSON form
+* how projections, CLIs, and AI tools can ask the same question and get compatible answers
+
+See [proposals/XNP-0013-query-and-traversal.md](proposals/XNP-0013-query-and-traversal.md).
+
+### 2. Merge, Fork, And Working-Copy Semantics
+
+The stack already mounts, intertwingles, snapshots, and exports substrates, but the protocol should describe those states more explicitly.
+
+That includes:
+
+* mounted versus merged material
+* working copies versus canonical ownership
+* what survives de-intertwingling
+* how proposals, accepted merges, and rejected overlap should be preserved
+
+### 3. Identity, Trust, And Signing
+
+Federation discovery exists, but stronger identity and trust rules still need to mature.
+
+That includes:
+
+* how a substrate proves who authored or published it
+* how registry trust should be expressed
+* how signatures, attestations, or signed releases should be attached
+* how tools distinguish a local draft, a public release, and a verified canonical source
+
+### 4. Time, Selectors, And Historical Validity
+
+The protocol already supports addressable fragments and selector detail, but broader temporal and selector rules still need to be tightened.
+
+That includes:
+
+* when a relationship was asserted versus when it was historically true
+* stable ways to describe page, word, span, coordinate, and timecode ranges
+* how revisions, versions, and selector drift should be represented across tools
+
+### 5. AI And Projection Contracts
+
+XanaNode is meant to survive projection into many media, including AI-oriented exports, but the protocol should describe those contracts more directly.
+
+That includes:
+
+* canonical single-file exports for machine readers
+* projection expectations for static sites, desktop tools, mobile capture, and future renderers
+* how review suggestions, transclusion candidates, and semantic route checks move through the stack without becoming tool-private behavior
+
+The short version is simple: XanaNode already has a strong data model, but it still needs clearer protocol language for asking graph questions, carrying federation state, proving authorship, and projecting the same substrate consistently across tools.
 
 ## FAQ
 

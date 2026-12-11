@@ -8,19 +8,19 @@
   ],
   "status": "active",
   "importance": 4,
-  "summary": "Canonical XanaNode protocol repository containing schemas, registries, specs, governance, examples, branding, and proposals.",
+  "summary": "Authoritative specifications, schemas, registries, addressing, provenance, federation, compatibility and governance. Implementations may use other runtimes; the SDK is not mandatory.",
   "relationships": [],
-  "subtype": "protocol",
-  "source_url": "https://github.com/kingc95/XanaNode",
-  "repository": "kingc95/XanaNode",
+  "subtype": "ecosystem_component",
+  "source_url": "https://github.com/XanaNode/XanaNode",
+  "repository": "XanaNode/XanaNode",
   "protocol_role": "schema-and-governance-source",
   "software_version": "",
   "build_metadata": {
     "version": "",
-    "repository": "kingc95/XanaNode",
-    "generated_at": "2026-06-30T05:09:30.706Z",
+    "repository": "XanaNode/XanaNode",
+    "generated_at": "2026-12-11T05:01:04.898Z",
     "built_by": "@xananode/core",
-    "git_commit": "d5e40b5d6eef650dca2282ae32fed417350b0f46",
+    "git_commit": "e08ff2f87342174535c22774d14f872974ed281f",
     "git_branch": "main",
     "dependencies": []
   },
@@ -31,5 +31,15 @@
     "../specs/",
     "../governance/",
     "../examples/minimal-substrate/"
-  ]
+  ],
+  "body": "Authoritative specifications, schemas, registries, addressing, provenance, federation, compatibility and governance. Implementations may use other runtimes; the SDK is not mandatory.\n\nImplementation status: implemented. Local availability: present. Reviewed: 2026-12-10.",
+  "implementation_status": "implemented",
+  "local_availability": "present",
+  "ecosystem_category": "protocol",
+  "workspace_path": "XanaNode-Protocol",
+  "evidence_paths": [
+    "XanaNode-Protocol/specs/xananode-core.md",
+    "XanaNode-Protocol/governance/schema-extension-rules.md"
+  ],
+  "reviewed_at": "2026-12-10"
 }

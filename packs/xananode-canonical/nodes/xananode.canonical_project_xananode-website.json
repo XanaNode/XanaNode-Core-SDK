@@ -1,0 +1,20 @@
+{
+  "id": "xananode.canonical:project/xananode-website",
+  "type": "project",
+  "title": "XanaNode Website",
+  "importance": 4,
+  "subtype": "ecosystem_component",
+  "summary": "Unified editable website source and Firebase publishing repository. Uses the shared Hugo renderer and canonical substrate. Replaces the separate Canonical Website source checkout.",
+  "body": "Unified editable website source and Firebase publishing repository. Uses the shared Hugo renderer and canonical substrate. Replaces the separate Canonical Website source checkout.\n\nImplementation status: unverified. Local availability: present. Reviewed: 2026-12-10.",
+  "implementation_status": "unverified",
+  "local_availability": "present",
+  "ecosystem_category": "application",
+  "workspace_path": "XanaNode-Website",
+  "evidence_paths": [
+    "XanaNode-Website/package.json",
+    "XanaNode-Website/hugo.yaml",
+    "XanaNode-Website/.github/workflows/firebase-hosting-merge.yml"
+  ],
+  "reviewed_at": "2026-12-10",
+  "relationships": []
+}

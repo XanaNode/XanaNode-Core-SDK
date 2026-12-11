@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A XanaNode proposal covering XNP 0001 Namespaces.",
   "artifact_path": "proposals/XNP-0001-namespaces.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0001-namespaces.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0001-namespaces.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# XNP-0001: Namespaces\n\nStatus: Accepted\n\n## Summary\n\nDefines how substrates and extension schemas avoid ID collisions.\n\n## Motivation\n\nXanaNode aims to support independently authored knowledge substrates that can later interoperate. This proposal records the design expectations for namespaces so implementations can converge without requiring centralized control.\n\n## Requirements\n\n- Must remain human-readable.\n- Must remain machine-interpretable.\n- Must preserve provenance.\n- Must avoid destructive merging.\n- Must allow independent substrate ownership.\n\n## Open Questions\n\n- What is the smallest useful implementation?\n- Which parts are required for compatibility?\n- Which parts should remain optional or experimental?\n",
   "asset_path": "assets/raw/protocol/proposals/XNP-0001-namespaces.md",
   "content_id": "sha256:7412974fb68c130d03039ab1a1c6977dc326c910411b6b596a9ac58044d3c327",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0001-namespaces.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0001-namespaces.md",
     "method": "archive",
     "content_id": "sha256:7412974fb68c130d03039ab1a1c6977dc326c910411b6b596a9ac58044d3c327",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# XNP-0001: Namespaces\n\nStatus: Accepted\n\n## Summary\n\nDefines how substrates and extension schemas avoid ID collisions.\n\n## Motivation\n\nXanaNode aims to support independently authored knowledge substrates that can later interoperate. This proposal records the design expectations for namespaces so implementations can converge without requiring centralized control.\n\n## Requirements\n\n- Must remain human-readable.\n- Must remain machine-interpretable.\n- Must preserve provenance.\n- Must avoid destructive merging.\n- Must allow independent substrate ownership.\n\n## Open Questions\n\n- What is the smallest useful implementation?\n- Which parts are required for compatibility?\n- Which parts should remain optional or experimental?\n"
 }

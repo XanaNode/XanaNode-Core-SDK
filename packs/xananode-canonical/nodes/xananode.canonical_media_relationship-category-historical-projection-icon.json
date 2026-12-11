@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/historical.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/historical.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/historical.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the historical relationship category.",
   "relationships": [],
   "content_id": "sha256:47978fb173aa6b107882b1cafc6d6a092130d378046fa6ee75198ea553201a55",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/historical.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/historical.svg",
     "method": "archive",
     "content_id": "sha256:47978fb173aa6b107882b1cafc6d6a092130d378046fa6ee75198ea553201a55",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "historical Relationship Category Projection Icon"
 }

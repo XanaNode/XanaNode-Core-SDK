@@ -6,21 +6,21 @@
   "importance": 4,
   "summary": "A protocol specification covering Merge Validation.",
   "artifact_path": "specs/merge-validation.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/merge-validation.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/specs/merge-validation.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# Merge Validation\n\nMerge validation checks whether multiple substrates can be analyzed together.\n\nIt should verify:\n\n- each substrate has a namespace\n- each node has a stable ID\n- relationship types are declared\n- custom types are declared\n- required fields exist\n- target nodes can be resolved or marked external\n- conflicts are reported rather than silently overwritten\n\nA merge report is not a final truth statement. It is a record of what the merge process found.\n",
   "asset_path": "assets/raw/protocol/specs/merge-validation.md",
   "content_id": "sha256:bc771268de15b40321daa2a8c7f5432a7882d31f2931b59403c48e14a8636676",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/merge-validation.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/specs/merge-validation.md",
     "method": "archive",
     "content_id": "sha256:bc771268de15b40321daa2a8c7f5432a7882d31f2931b59403c48e14a8636676",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# Merge Validation\n\nMerge validation checks whether multiple substrates can be analyzed together.\n\nIt should verify:\n\n- each substrate has a namespace\n- each node has a stable ID\n- relationship types are declared\n- custom types are declared\n- required fields exist\n- target nodes can be resolved or marked external\n- conflicts are reported rather than silently overwritten\n\nA merge report is not a final truth statement. It is a record of what the merge process found.\n"
 }

@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A registry artifact covering README.",
   "artifact_path": "registry/README.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/README.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/registry/README.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# Registry\n\nThe registry directory lists known namespaces, schemas, implementations, and related resources.\n\nThis is not a central authority over truth.\n\nIt is a discovery aid.\n\nKnown implementations are listed in [known-implementations.json](known-implementations.json). Implementation repositories should point back to the protocol version and schema artifacts they target.\n\nKnown federation targets are listed in [federation-targets.json](federation-targets.json). These are discoverable online substrate sources that Workspace tools can clone, identify by branch and commit, and mount into another substrate without absorbing their records.\n",
   "asset_path": "assets/raw/protocol/registry/README.md",
   "content_id": "sha256:2e57be35097a7f0fba2619f97a5839dca73f3b4ca5ea472523f147a9e6108e74",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/README.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/registry/README.md",
     "method": "archive",
     "content_id": "sha256:2e57be35097a7f0fba2619f97a5839dca73f3b4ca5ea472523f147a9e6108e74",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# Registry\n\nThe registry directory lists known namespaces, schemas, implementations, and related resources.\n\nThis is not a central authority over truth.\n\nIt is a discovery aid.\n\nKnown implementations are listed in [known-implementations.json](known-implementations.json). Implementation repositories should point back to the protocol version and schema artifacts they target.\n\nKnown federation targets are listed in [federation-targets.json](federation-targets.json). These are discoverable online substrate sources that Workspace tools can clone, identify by branch and commit, and mount into another substrate without absorbing their records.\n"
 }

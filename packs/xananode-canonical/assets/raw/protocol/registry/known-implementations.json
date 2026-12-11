@@ -4,8 +4,8 @@
       "name": "XanaNode Protocol",
       "type": "protocol",
       "status": "active",
-      "url": "https://github.com/kingc95/XanaNode",
-      "repository": "kingc95/XanaNode",
+      "url": "https://github.com/XanaNode/XanaNode",
+      "repository": "XanaNode/XanaNode",
       "protocol_role": "schema-and-governance-source",
       "description": "Canonical XanaNode protocol repository containing schemas, registries, specs, governance, examples, branding, and proposals.",
       "consumes": [],
@@ -15,14 +15,15 @@
         "../specs/",
         "../governance/",
         "../examples/minimal-substrate/"
-      ]
+      ],
+      "canonical_repository_node_id": "xananode.canonical:source/repository-kingc95-xananode"
     },
     {
       "name": "XanaNode Core SDK",
       "type": "core-sdk",
       "status": "active",
-      "url": "https://github.com/kingc95/XanaNode-Core-SDK",
-      "repository": "kingc95/XanaNode-Core-SDK",
+      "url": "https://github.com/XanaNode/XanaNode-Core-SDK",
+      "repository": "XanaNode/XanaNode-Core-SDK",
       "protocol_role": "reference-core-engine",
       "description": "Renderer-independent parser, validator, graph builder, fragment engine, pack composer, suggestion engine, and exporter for XanaNode substrates.",
       "consumes": [
@@ -38,14 +39,15 @@
         "../schemas/substrate-relationships.schema.json",
         "../schemas/xananode-node-types.v0.3.0.json",
         "../schemas/xananode-relationship-types.v0.5.0.json"
-      ]
+      ],
+      "canonical_repository_node_id": "xananode.canonical:source/repository-kingc95-xananode-core-sdk"
     },
     {
       "name": "XanaNode Hugo Theme",
       "type": "static-site-reference-implementation",
       "status": "active",
-      "url": "https://github.com/kingc95/xananode-hugo",
-      "repository": "kingc95/xananode-hugo",
+      "url": "https://github.com/XanaNode/XanaNode-Hugo",
+      "repository": "XanaNode/XanaNode-Hugo",
       "protocol_role": "reference-renderer",
       "description": "Static-site renderer and graph viewer for XanaNode-compatible substrates.",
       "consumes": [
@@ -59,14 +61,15 @@
         "../schemas/substrate-node.schema.json",
         "../schemas/substrate-relationships.schema.json",
         "../examples/minimal-substrate/"
-      ]
+      ],
+      "canonical_repository_node_id": "xananode.canonical:source/repository-kingc95-xananode-hugo"
     },
     {
       "name": "XanaNode Workspace",
       "type": "workspace-engine",
       "status": "active",
-      "url": "https://github.com/kingc95/XanaNode-Workspace",
-      "repository": "kingc95/XanaNode-Workspace",
+      "url": "https://github.com/XanaNode/XanaNode-Workspace",
+      "repository": "XanaNode/XanaNode-Workspace",
       "protocol_role": "local-first-workspace-layer",
       "description": "Local-first workspace engine for creating, opening, validating, building, importing, and snapshotting XanaNode substrates.",
       "consumes": [
@@ -80,14 +83,15 @@
         "../schemas/author-profile.schema.json",
         "../schemas/substrate-manifest.schema.json",
         "../schemas/substrate-node.schema.json"
-      ]
+      ],
+      "canonical_repository_node_id": "xananode.canonical:source/repository-kingc95-xananode-workspace"
     },
     {
       "name": "XanaNode Studio",
       "type": "desktop-authoring-application",
       "status": "active",
-      "url": "https://github.com/kingc95/XanaNode-Studio",
-      "repository": "kingc95/XanaNode-Studio",
+      "url": "https://github.com/XanaNode/XanaNode-Studio",
+      "repository": "XanaNode/XanaNode-Studio",
       "protocol_role": "desktop-authoring-interface",
       "description": "Electron authoring workbench for creating nodes, editing protocol metadata, navigating graph context, and previewing projection layers.",
       "consumes": [
@@ -100,14 +104,15 @@
         "../schemas/xananode-node-types.v0.3.0.json",
         "../schemas/xananode-relationship-types.v0.5.0.json",
         "../media/images/xananode-icon.svg"
-      ]
+      ],
+      "canonical_repository_node_id": "xananode.canonical:source/repository-kingc95-xananode-studio"
     },
     {
       "name": "XanaNode Mobile",
       "type": "mobile-capture-companion",
       "status": "active",
-      "url": "https://github.com/kingc95/XanaNode-Mobile",
-      "repository": "kingc95/XanaNode-Mobile",
+      "url": "https://github.com/XanaNode/XanaNode-Mobile",
+      "repository": "XanaNode/XanaNode-Mobile",
       "protocol_role": "mobile-capture-interface",
       "description": "Android capture companion for quick substrate intake, field notes, media capture, file import, URL import, QR intake, and portable .substrate handoff.",
       "consumes": [
@@ -123,7 +128,8 @@
         "../schemas/substrate-node.schema.json",
         "../schemas/substrate-relationships.schema.json",
         "../media/images/xananode-icon.svg"
-      ]
+      ],
+      "canonical_repository_node_id": "xananode.canonical:source/repository-kingc95-xananode-mobile"
     }
   ]
 }

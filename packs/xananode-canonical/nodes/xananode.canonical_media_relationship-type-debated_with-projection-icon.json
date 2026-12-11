@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/debated_with.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/debated_with.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/debated_with.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the debated_with relationship type.",
   "relationships": [],
   "content_id": "sha256:c6505d2bb78745efbd2767b3a4326048db14a51dcfa85f496e2b1c9cc510ef25",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/debated_with.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/debated_with.svg",
     "method": "archive",
     "content_id": "sha256:c6505d2bb78745efbd2767b3a4326048db14a51dcfa85f496e2b1c9cc510ef25",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Debated with Relationship Projection Icon"
 }

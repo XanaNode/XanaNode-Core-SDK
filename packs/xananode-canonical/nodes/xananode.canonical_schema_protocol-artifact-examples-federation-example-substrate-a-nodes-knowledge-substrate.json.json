@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A node record from examples/federation-example/substrate-a.",
   "artifact_path": "examples/federation-example/substrate-a/nodes/knowledge-substrate.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-a/nodes/knowledge-substrate.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-a/nodes/knowledge-substrate.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\n  \"id\": \"example.researcher_a:concept/knowledge-substrate\",\n  \"title\": \"Knowledge Substrate\",\n  \"type\": \"concept\",\n  \"importance\": 4,\n  \"summary\": \"A structure for preserving relationships among knowledge objects.\",\n  \"aliases\": [\n    \"Memory Substrate\",\n    \"Relationship-Preserving Knowledge Structure\"\n  ],\n  \"relationships\": [\n    {\n      \"id\": \"example.researcher_a:rel/knowledge-substrate-possible-match-memory-substrate\",\n      \"type\": \"possible_match\",\n      \"target\": \"example.researcher_b:concept/memory-substrate\",\n      \"direction\": \"outgoing\",\n      \"external\": true,\n      \"target_substrate\": \"example.researcher_b\"\n    }\n  ]\n}\n",
   "asset_path": "assets/raw/protocol/examples/federation-example/substrate-a/nodes/knowledge-substrate.json",
   "content_id": "sha256:78fadbd40cf835f382f300d127a05e356c3b48b97f591cc35a6520b391dcdc9f",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-a/nodes/knowledge-substrate.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-a/nodes/knowledge-substrate.json",
     "method": "archive",
     "content_id": "sha256:bd793aebde5c4c792aea47ee820c99e430b3275c65c19e5691a3dfbbe199e389",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\n  \"id\": \"example.researcher_a:concept/knowledge-substrate\",\n  \"title\": \"Knowledge Substrate\",\n  \"type\": \"concept\",\n  \"importance\": 4,\n  \"summary\": \"A structure for preserving relationships among knowledge objects.\",\n  \"aliases\": [\n    \"Memory Substrate\",\n    \"Relationship-Preserving Knowledge Structure\"\n  ],\n  \"relationships\": [\n    {\n      \"id\": \"example.researcher_a:rel/knowledge-substrate-possible-match-memory-substrate\",\n      \"type\": \"possible_match\",\n      \"target\": \"example.researcher_b:concept/memory-substrate\",\n      \"direction\": \"outgoing\",\n      \"external\": true,\n      \"target_substrate\": \"example.researcher_b\"\n    }\n  ]\n}\n"
 }

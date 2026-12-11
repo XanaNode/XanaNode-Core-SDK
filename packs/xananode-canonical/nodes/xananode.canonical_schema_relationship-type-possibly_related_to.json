@@ -16,5 +16,6 @@
   "inverse_line_style": "solid",
   "default_weight": 2,
   "default_visibility": "background",
-  "relationships": []
+  "relationships": [],
+  "directionality": "bidirectional"
 }

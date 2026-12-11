@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/inquiry.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/inquiry.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/inquiry.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the inquiry relationship category.",
   "relationships": [],
   "content_id": "sha256:ba97bd418a55852a7624eb0481845cfd09b4742e0879ee1b6af8d88eb934c317",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/inquiry.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/inquiry.svg",
     "method": "archive",
     "content_id": "sha256:ba97bd418a55852a7624eb0481845cfd09b4742e0879ee1b6af8d88eb934c317",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "inquiry Relationship Category Projection Icon"
 }

@@ -5,7 +5,6 @@
   "subtype": "evidence_path",
   "importance": 5,
   "summary": "A short trail showing that the XanaNode stack proves federation by publishing its own layers as interoperable substrates.",
-  "content": "Follow the stack from the protocol substrate into Core, then outward into Workspace, Studio, Mobile, and Hugo. The canonical substrate points to each real layer as a federated substrate source, while also carrying embedded example namespaces that teach the same federation patterns in a portable local bundle. Together these show that the stack is not one giant opaque application. It is a federation of layers that remain interoperable without surrendering identity.",
   "nodes": [
     "xananode.canonical:claim/stack-demonstrates-federation-through-layer-substrates",
     "xananode.canonical:source/federated-substrate-xananode.protocol",
@@ -54,5 +53,6 @@
       ]
     }
   ],
-  "relationships": []
+  "relationships": [],
+  "body": "Follow the stack from the protocol substrate into Core, then outward into Workspace, Studio, Mobile, and Hugo. The canonical substrate points to each real layer as a federated substrate source, while also carrying embedded example namespaces that teach the same federation patterns in a portable local bundle. Together these show that the stack is not one giant opaque application. It is a federation of layers that remain interoperable without surrendering identity."
 }

@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A node record from examples/minimal-substrate.",
   "artifact_path": "examples/minimal-substrate/nodes/knowledge-gap-missing-relationship-evidence.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/knowledge-gap-missing-relationship-evidence.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/knowledge-gap-missing-relationship-evidence.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\n  \"id\": \"example.minimal:knowledge_gap/missing-relationship-evidence\",\n  \"title\": \"Missing Relationship Evidence\",\n  \"type\": \"knowledge_gap\",\n  \"protocol_id\": \"example.minimal:knowledge_gap/missing-relationship-evidence\",\n  \"content_id\": \"sha256:example-gap-missing-relationship-evidence\",\n  \"version_id\": \"git:HEAD:examples/minimal-substrate/nodes/knowledge-gap-missing-relationship-evidence.json\",\n  \"status\": \"open\",\n  \"importance\": 4,\n  \"summary\": \"The substrate should show when a claim needs more source evidence rather than hiding that absence.\",\n  \"uncertainty_level\": \"high\",\n  \"review_status\": \"needs_review\",\n  \"research_priority\": 4,\n  \"relationships\": [\n    {\n      \"id\": \"example.minimal:rel/question-raises-gap\",\n      \"type\": \"raises\",\n      \"source\": \"example.minimal:question/why-relationships-matter\",\n      \"direction\": \"incoming\"\n    },\n    {\n      \"id\": \"example.minimal:rel/gap-requires-source\",\n      \"type\": \"requires_source\",\n      \"target\": \"example.minimal:source/as-we-may-think\",\n      \"direction\": \"outgoing\"\n    }\n  ]\n}\n",
   "asset_path": "assets/raw/protocol/examples/minimal-substrate/nodes/knowledge-gap-missing-relationship-evidence.json",
   "content_id": "sha256:55c8bd14ef562b0a3a7276f0f794a6246213f39023579fbeb72356a6a14bc159",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/knowledge-gap-missing-relationship-evidence.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/knowledge-gap-missing-relationship-evidence.json",
     "method": "archive",
     "content_id": "sha256:55c8bd14ef562b0a3a7276f0f794a6246213f39023579fbeb72356a6a14bc159",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\n  \"id\": \"example.minimal:knowledge_gap/missing-relationship-evidence\",\n  \"title\": \"Missing Relationship Evidence\",\n  \"type\": \"knowledge_gap\",\n  \"protocol_id\": \"example.minimal:knowledge_gap/missing-relationship-evidence\",\n  \"content_id\": \"sha256:example-gap-missing-relationship-evidence\",\n  \"version_id\": \"git:HEAD:examples/minimal-substrate/nodes/knowledge-gap-missing-relationship-evidence.json\",\n  \"status\": \"open\",\n  \"importance\": 4,\n  \"summary\": \"The substrate should show when a claim needs more source evidence rather than hiding that absence.\",\n  \"uncertainty_level\": \"high\",\n  \"review_status\": \"needs_review\",\n  \"research_priority\": 4,\n  \"relationships\": [\n    {\n      \"id\": \"example.minimal:rel/question-raises-gap\",\n      \"type\": \"raises\",\n      \"source\": \"example.minimal:question/why-relationships-matter\",\n      \"direction\": \"incoming\"\n    },\n    {\n      \"id\": \"example.minimal:rel/gap-requires-source\",\n      \"type\": \"requires_source\",\n      \"target\": \"example.minimal:source/as-we-may-think\",\n      \"direction\": \"outgoing\"\n    }\n  ]\n}\n"
 }

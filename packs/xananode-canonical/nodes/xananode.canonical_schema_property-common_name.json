@@ -1,0 +1,24 @@
+{
+  "id": "xananode.canonical:schema/property-common_name",
+  "title": "Common name",
+  "type": "schema",
+  "subtype": "property_registry_entry",
+  "importance": 4,
+  "summary": "A vernacular or everyday biological name for an organism or taxon.",
+  "registry_type": "common_name",
+  "category": "classification",
+  "aliases": [
+    "vernacular_name"
+  ],
+  "applies_to": [
+    "organism"
+  ],
+  "unit_system": "none",
+  "value_schema": {
+    "type": "string"
+  },
+  "examples": [
+    "American crow"
+  ],
+  "relationships": []
+}

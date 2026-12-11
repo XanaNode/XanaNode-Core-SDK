@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/requires_context.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/requires_context.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/requires_context.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the requires_context relationship type.",
   "relationships": [],
   "content_id": "sha256:a688ed5b544d7abb0ce12e1d0081203c0258b06e41a94327b58ea679b685a73a",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/requires_context.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/requires_context.svg",
     "method": "archive",
     "content_id": "sha256:a688ed5b544d7abb0ce12e1d0081203c0258b06e41a94327b58ea679b685a73a",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Requires context Relationship Projection Icon"
 }

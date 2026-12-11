@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "The structural diff produced by comparing the federation example substrates.",
   "artifact_path": "examples/federation-example/substrate-diff.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-diff.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-diff.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\n  \"id\": \"example.merge:diff/federation-example-001\",\n  \"base\": \"git:fba4906\",\n  \"head\": \"git:HEAD\",\n  \"generated_at\": \"2026-01-01T00:00:00Z\",\n  \"changes\": {\n    \"nodes\": {\n      \"added\": [\n        \"example.researcher_a:concept/knowledge-substrate\",\n        \"example.researcher_b:concept/memory-substrate\"\n      ],\n      \"removed\": [],\n      \"changed\": []\n    },\n    \"relationships\": {\n      \"added\": [\n        \"example.researcher_a:rel/knowledge-substrate-possible-match-memory-substrate\",\n        \"example.researcher_b:rel/memory-substrate-possible-match-knowledge-substrate\"\n      ],\n      \"removed\": [],\n      \"changed\": []\n    },\n    \"schemas\": {\n      \"added\": [],\n      \"removed\": [],\n      \"changed\": []\n    },\n    \"fragments\": {\n      \"added\": [],\n      \"removed\": [],\n      \"changed\": []\n    }\n  },\n  \"conflicts\": [\n    {\n      \"type\": \"identity_ambiguity\",\n      \"nodes\": [\n        \"example.researcher_a:concept/knowledge-substrate\",\n        \"example.researcher_b:concept/memory-substrate\"\n      ],\n      \"resolution\": \"preserve_both\",\n      \"summary\": \"The two concepts are close enough to map but not safe to collapse.\"\n    }\n  ]\n}\n",
   "asset_path": "assets/raw/protocol/examples/federation-example/substrate-diff.json",
   "content_id": "sha256:b171629889cb8036138939eff5b98f5f1e147d0ae91adb26b028240874dcb78c",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-diff.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-diff.json",
     "method": "archive",
     "content_id": "sha256:b171629889cb8036138939eff5b98f5f1e147d0ae91adb26b028240874dcb78c",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\n  \"id\": \"example.merge:diff/federation-example-001\",\n  \"base\": \"git:fba4906\",\n  \"head\": \"git:HEAD\",\n  \"generated_at\": \"2026-01-01T00:00:00Z\",\n  \"changes\": {\n    \"nodes\": {\n      \"added\": [\n        \"example.researcher_a:concept/knowledge-substrate\",\n        \"example.researcher_b:concept/memory-substrate\"\n      ],\n      \"removed\": [],\n      \"changed\": []\n    },\n    \"relationships\": {\n      \"added\": [\n        \"example.researcher_a:rel/knowledge-substrate-possible-match-memory-substrate\",\n        \"example.researcher_b:rel/memory-substrate-possible-match-knowledge-substrate\"\n      ],\n      \"removed\": [],\n      \"changed\": []\n    },\n    \"schemas\": {\n      \"added\": [],\n      \"removed\": [],\n      \"changed\": []\n    },\n    \"fragments\": {\n      \"added\": [],\n      \"removed\": [],\n      \"changed\": []\n    }\n  },\n  \"conflicts\": [\n    {\n      \"type\": \"identity_ambiguity\",\n      \"nodes\": [\n        \"example.researcher_a:concept/knowledge-substrate\",\n        \"example.researcher_b:concept/memory-substrate\"\n      ],\n      \"resolution\": \"preserve_both\",\n      \"summary\": \"The two concepts are close enough to map but not safe to collapse.\"\n    }\n  ]\n}\n"
 }

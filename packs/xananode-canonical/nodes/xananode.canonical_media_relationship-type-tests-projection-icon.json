@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/tests.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/tests.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/tests.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the tests relationship type.",
   "relationships": [],
   "content_id": "sha256:745781d0047f3ee4577cd4fe49c4d3373bb4cd3a6ed85a74af56ea5909bce078",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/tests.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/tests.svg",
     "method": "archive",
     "content_id": "sha256:745781d0047f3ee4577cd4fe49c4d3373bb4cd3a6ed85a74af56ea5909bce078",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Tests Relationship Projection Icon"
 }

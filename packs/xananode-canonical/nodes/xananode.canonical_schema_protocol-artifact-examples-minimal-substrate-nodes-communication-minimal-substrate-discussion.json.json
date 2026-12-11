@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A node record from examples/minimal-substrate.",
   "artifact_path": "examples/minimal-substrate/nodes/communication-minimal-substrate-discussion.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/communication-minimal-substrate-discussion.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/communication-minimal-substrate-discussion.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\n  \"id\": \"example.minimal:communication/minimal-substrate-discussion\",\n  \"title\": \"Minimal Substrate Discussion\",\n  \"type\": \"communication\",\n  \"subtype\": \"discussion\",\n  \"protocol_id\": \"example.minimal:communication/minimal-substrate-discussion\",\n  \"content_id\": \"sha256:example-communication-minimal-substrate-discussion\",\n  \"version_id\": \"git:HEAD:examples/minimal-substrate/nodes/communication-minimal-substrate-discussion.json\",\n  \"status\": \"active\",\n  \"importance\": 3,\n  \"summary\": \"A small example communication showing that questions and responses can be modeled as knowledge flow.\",\n  \"communication_model\": \"many_to_many\",\n  \"communication_pattern\": \"query_response\",\n  \"relationships\": [\n    {\n      \"id\": \"example.minimal:rel/question-asked-in-communication\",\n      \"type\": \"asked_in\",\n      \"source\": \"example.minimal:question/why-relationships-matter\",\n      \"direction\": \"incoming\"\n    },\n    {\n      \"id\": \"example.minimal:rel/response-answered-in-communication\",\n      \"type\": \"answered_in\",\n      \"source\": \"example.minimal:response/relationships-preserve-context\",\n      \"direction\": \"incoming\"\n    }\n  ]\n}\n",
   "asset_path": "assets/raw/protocol/examples/minimal-substrate/nodes/communication-minimal-substrate-discussion.json",
   "content_id": "sha256:bb6e0530e574686ed2d8453dd097106a65aab1b17aaafbf814006edd0d32496e",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/communication-minimal-substrate-discussion.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/communication-minimal-substrate-discussion.json",
     "method": "archive",
     "content_id": "sha256:bb6e0530e574686ed2d8453dd097106a65aab1b17aaafbf814006edd0d32496e",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\n  \"id\": \"example.minimal:communication/minimal-substrate-discussion\",\n  \"title\": \"Minimal Substrate Discussion\",\n  \"type\": \"communication\",\n  \"subtype\": \"discussion\",\n  \"protocol_id\": \"example.minimal:communication/minimal-substrate-discussion\",\n  \"content_id\": \"sha256:example-communication-minimal-substrate-discussion\",\n  \"version_id\": \"git:HEAD:examples/minimal-substrate/nodes/communication-minimal-substrate-discussion.json\",\n  \"status\": \"active\",\n  \"importance\": 3,\n  \"summary\": \"A small example communication showing that questions and responses can be modeled as knowledge flow.\",\n  \"communication_model\": \"many_to_many\",\n  \"communication_pattern\": \"query_response\",\n  \"relationships\": [\n    {\n      \"id\": \"example.minimal:rel/question-asked-in-communication\",\n      \"type\": \"asked_in\",\n      \"source\": \"example.minimal:question/why-relationships-matter\",\n      \"direction\": \"incoming\"\n    },\n    {\n      \"id\": \"example.minimal:rel/response-answered-in-communication\",\n      \"type\": \"answered_in\",\n      \"source\": \"example.minimal:response/relationships-preserve-context\",\n      \"direction\": \"incoming\"\n    }\n  ]\n}\n"
 }

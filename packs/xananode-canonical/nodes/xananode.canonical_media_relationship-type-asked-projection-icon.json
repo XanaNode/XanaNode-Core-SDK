@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/asked.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/asked.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/asked.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the asked relationship type.",
   "relationships": [],
   "content_id": "sha256:44fcf90854aa108decd927711479f2d193dcf987245874b402a72fb03973fa16",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/asked.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/asked.svg",
     "method": "archive",
     "content_id": "sha256:44fcf90854aa108decd927711479f2d193dcf987245874b402a72fb03973fa16",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Asked Relationship Projection Icon"
 }

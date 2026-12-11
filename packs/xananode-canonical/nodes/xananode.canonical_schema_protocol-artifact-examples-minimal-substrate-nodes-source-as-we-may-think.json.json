@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A node record from examples/minimal-substrate.",
   "artifact_path": "examples/minimal-substrate/nodes/source-as-we-may-think.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/source-as-we-may-think.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/source-as-we-may-think.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\r\n  \"id\": \"example.minimal:source/as-we-may-think\",\r\n  \"title\": \"As We May Think\",\n  \"type\": \"source\",\n  \"protocol_id\": \"example.minimal:source/as-we-may-think\",\n  \"content_id\": \"sha256:example-as-we-may-think-source\",\n  \"version_id\": \"git:8e47e70:examples/minimal-substrate/nodes/source-as-we-may-think.json\",\n  \"importance\": 5,\n  \"summary\": \"Vannevar Bush's 1945 essay describing associative trails and the problem of navigating expanding scientific knowledge.\",\r\n  \"author\": \"Vannevar Bush\",\r\n  \"year\": 1945,\r\n  \"source_url\": \"https://www.theatlantic.com/magazine/archive/1945/07/as-we-may-think/303881/\",\r\n  \"rights_status\": \"copyrighted\",\r\n  \"relationships\": [\r\n    {\r\n      \"id\": \"example.minimal:rel/source-supports-claim\",\r\n      \"type\": \"supports\",\r\n      \"target\": \"example.minimal:claim/substrate-is-structure\",\r\n      \"direction\": \"outgoing\"\r\n    },\r\n    {\r\n      \"id\": \"example.minimal:rel/source-discusses-associative-trails\",\r\n      \"type\": \"discusses\",\r\n      \"target\": \"example.minimal:concept/associative-trails\",\r\n      \"direction\": \"outgoing\"\r\n    },\r\n    {\r\n      \"id\": \"example.minimal:rel/trail-starts-with-source\",\r\n      \"type\": \"starts_with\",\r\n      \"source\": \"example.minimal:trail/start-here\",\r\n      \"direction\": \"incoming\"\r\n    },\r\n    {\r\n      \"id\": \"example.minimal:rel/trail-continues-to-claim\",\r\n      \"type\": \"continues_to\",\r\n      \"target\": \"example.minimal:claim/substrate-is-structure\",\r\n      \"direction\": \"outgoing\"\r\n    },\r\n    {\r\n      \"id\": \"example.minimal:rel/fragment-derived-from-source\",\r\n      \"type\": \"derived_from\",\r\n      \"source\": \"example.minimal:fragment/as-we-may-think-0004\",\r\n      \"direction\": \"incoming\"\r\n    }\r\n  ]\r\n}\r\n",
   "asset_path": "assets/raw/protocol/examples/minimal-substrate/nodes/source-as-we-may-think.json",
   "content_id": "sha256:9c0490addf8c560dd86fbf76056b7d9c05847d58466ff454c373a4255fcc14e3",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/source-as-we-may-think.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/source-as-we-may-think.json",
     "method": "archive",
     "content_id": "sha256:9c0490addf8c560dd86fbf76056b7d9c05847d58466ff454c373a4255fcc14e3",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\r\n  \"id\": \"example.minimal:source/as-we-may-think\",\r\n  \"title\": \"As We May Think\",\n  \"type\": \"source\",\n  \"protocol_id\": \"example.minimal:source/as-we-may-think\",\n  \"content_id\": \"sha256:example-as-we-may-think-source\",\n  \"version_id\": \"git:8e47e70:examples/minimal-substrate/nodes/source-as-we-may-think.json\",\n  \"importance\": 5,\n  \"summary\": \"Vannevar Bush's 1945 essay describing associative trails and the problem of navigating expanding scientific knowledge.\",\r\n  \"author\": \"Vannevar Bush\",\r\n  \"year\": 1945,\r\n  \"source_url\": \"https://www.theatlantic.com/magazine/archive/1945/07/as-we-may-think/303881/\",\r\n  \"rights_status\": \"copyrighted\",\r\n  \"relationships\": [\r\n    {\r\n      \"id\": \"example.minimal:rel/source-supports-claim\",\r\n      \"type\": \"supports\",\r\n      \"target\": \"example.minimal:claim/substrate-is-structure\",\r\n      \"direction\": \"outgoing\"\r\n    },\r\n    {\r\n      \"id\": \"example.minimal:rel/source-discusses-associative-trails\",\r\n      \"type\": \"discusses\",\r\n      \"target\": \"example.minimal:concept/associative-trails\",\r\n      \"direction\": \"outgoing\"\r\n    },\r\n    {\r\n      \"id\": \"example.minimal:rel/trail-starts-with-source\",\r\n      \"type\": \"starts_with\",\r\n      \"source\": \"example.minimal:trail/start-here\",\r\n      \"direction\": \"incoming\"\r\n    },\r\n    {\r\n      \"id\": \"example.minimal:rel/trail-continues-to-claim\",\r\n      \"type\": \"continues_to\",\r\n      \"target\": \"example.minimal:claim/substrate-is-structure\",\r\n      \"direction\": \"outgoing\"\r\n    },\r\n    {\r\n      \"id\": \"example.minimal:rel/fragment-derived-from-source\",\r\n      \"type\": \"derived_from\",\r\n      \"source\": \"example.minimal:fragment/as-we-may-think-0004\",\r\n      \"direction\": \"incoming\"\r\n    }\r\n  ]\r\n}\r\n"
 }

@@ -1,0 +1,19 @@
+{
+  "id": "xananode.canonical:project/xananode-canonical-substrate",
+  "type": "project",
+  "title": "XanaNode Canonical Substrate",
+  "importance": 4,
+  "subtype": "ecosystem_component",
+  "summary": "Generated knowledge about XanaNode: vocabulary, governance, software components, evidence snapshots and build provenance. Not the authoritative source repository itself. Generation is invoked; it is not continuous synchronization. This refresh includes an ecosystem inventory and explicit local implementation limits.",
+  "body": "Generated knowledge about XanaNode: vocabulary, governance, software components, evidence snapshots and build provenance. Not the authoritative source repository itself. Generation is invoked; it is not continuous synchronization. This refresh includes an ecosystem inventory and explicit local implementation limits.\n\nImplementation status: implemented. Local availability: present. Reviewed: 2026-12-10.",
+  "implementation_status": "implemented",
+  "local_availability": "present",
+  "ecosystem_category": "substrate",
+  "workspace_path": "XanaNode-Canonical-Substrate",
+  "evidence_paths": [
+    "XanaNode-Canonical-Substrate/README.md",
+    "XanaNode-Core-SDK/src/canonical-pack.js"
+  ],
+  "reviewed_at": "2026-12-10",
+  "relationships": []
+}

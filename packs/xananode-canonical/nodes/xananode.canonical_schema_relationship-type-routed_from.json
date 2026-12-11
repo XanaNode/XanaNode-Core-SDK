@@ -1,0 +1,22 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-routed_from",
+  "title": "Routed From Relationship Term",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 4,
+  "summary": "The routed_from inverse relationship term derived from routes_to.",
+  "version": "0.5.1",
+  "registry_type": "routed_from",
+  "registry_namespace": "xananode",
+  "category": "execution",
+  "directionality": "asymmetric",
+  "inverse": "routes_to",
+  "color": "#67e8f9",
+  "inverse_color": "#0891b2",
+  "line_style": "dashed",
+  "inverse_line_style": "solid",
+  "derived_inverse": true,
+  "default_weight": 4,
+  "default_visibility": "primary",
+  "relationships": []
+}

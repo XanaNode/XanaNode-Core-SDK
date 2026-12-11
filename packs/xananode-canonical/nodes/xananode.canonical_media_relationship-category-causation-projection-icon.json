@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/causation.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/causation.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/causation.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the causation relationship category.",
   "relationships": [],
   "content_id": "sha256:42c87e278f7fa80d7d697169eb9d5b1083c6c96c3c92c5ef64911839809ab8fc",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/causation.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/causation.svg",
     "method": "archive",
     "content_id": "sha256:42c87e278f7fa80d7d697169eb9d5b1083c6c96c3c92c5ef64911839809ab8fc",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "causation Relationship Category Projection Icon"
 }

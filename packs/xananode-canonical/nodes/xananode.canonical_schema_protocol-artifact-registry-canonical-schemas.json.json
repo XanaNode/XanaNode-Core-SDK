@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A registry artifact covering Canonical Schemas.",
   "artifact_path": "registry/canonical-schemas.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/canonical-schemas.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/registry/canonical-schemas.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\n  \"schemas\": [\n    {\n      \"id\": \"xananode-node-types\",\n      \"version\": \"0.3.0\",\n      \"path\": \"../schemas/xananode-node-types.v0.3.0.json\",\n      \"schema\": \"../schemas/xananode-node-types.schema.v0.3.0.json\"\n    },\n    {\n      \"id\": \"xananode-relationship-types\",\n      \"version\": \"0.5.1\",\n      \"path\": \"../schemas/xananode-relationship-types.v0.5.0.json\",\n      \"schema\": \"../schemas/xananode-relationship-types.schema.v0.5.0.json\"\n    },\n    {\n      \"id\": \"substrate-manifest\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/substrate-manifest.schema.json\"\n    },\n    {\n      \"id\": \"substrate-node\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/substrate-node.schema.json\"\n    },\n    {\n      \"id\": \"substrate-relationships\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/substrate-relationships.schema.json\"\n    },\n    {\n      \"id\": \"xananode-property-registry\",\n      \"version\": \"0.1.0\",\n      \"path\": \"../schemas/xananode-property-registry.v0.1.0.json\",\n      \"schema\": \"../schemas/property-registry.schema.json\"\n    },\n    {\n      \"id\": \"merge-report\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/merge-report.schema.json\"\n    },\n    {\n      \"id\": \"compatibility-report\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/compatibility-report.schema.json\"\n    },\n    {\n      \"id\": \"substrate-diff\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/substrate-diff.schema.json\"\n    },\n    {\n      \"id\": \"author-profile\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/author-profile.schema.json\"\n    },\n    {\n      \"id\": \"nanopublication\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/nanopublication.schema.json\"\n    },\n    {\n      \"id\": \"ro-crate-metadata\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/ro-crate-metadata.schema.json\"\n    }\n  ]\n}\n",
   "asset_path": "assets/raw/protocol/registry/canonical-schemas.json",
   "content_id": "sha256:a37a134ff539525456dada8cbafc182f812a50589f3de0358aac77de47cc6928",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/canonical-schemas.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/registry/canonical-schemas.json",
     "method": "archive",
     "content_id": "sha256:e3ab2c3bb83377f8f7963e60e5b33d0337144db5f83da7c27cc40e393e83c3e6",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\n  \"schemas\": [\n    {\n      \"id\": \"xananode-node-types\",\n      \"version\": \"0.3.0\",\n      \"path\": \"../schemas/xananode-node-types.v0.3.0.json\",\n      \"schema\": \"../schemas/xananode-node-types.schema.v0.3.0.json\"\n    },\n    {\n      \"id\": \"xananode-relationship-types\",\n      \"version\": \"0.5.1\",\n      \"path\": \"../schemas/xananode-relationship-types.v0.5.0.json\",\n      \"schema\": \"../schemas/xananode-relationship-types.schema.v0.5.0.json\"\n    },\n    {\n      \"id\": \"substrate-manifest\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/substrate-manifest.schema.json\"\n    },\n    {\n      \"id\": \"substrate-node\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/substrate-node.schema.json\"\n    },\n    {\n      \"id\": \"substrate-relationships\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/substrate-relationships.schema.json\"\n    },\n    {\n      \"id\": \"xananode-property-registry\",\n      \"version\": \"0.1.0\",\n      \"path\": \"../schemas/xananode-property-registry.v0.1.0.json\",\n      \"schema\": \"../schemas/property-registry.schema.json\"\n    },\n    {\n      \"id\": \"merge-report\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/merge-report.schema.json\"\n    },\n    {\n      \"id\": \"compatibility-report\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/compatibility-report.schema.json\"\n    },\n    {\n      \"id\": \"substrate-diff\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/substrate-diff.schema.json\"\n    },\n    {\n      \"id\": \"author-profile\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/author-profile.schema.json\"\n    },\n    {\n      \"id\": \"nanopublication\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/nanopublication.schema.json\"\n    },\n    {\n      \"id\": \"ro-crate-metadata\",\n      \"version\": \"0.1.0\",\n      \"schema\": \"../schemas/ro-crate-metadata.schema.json\"\n    }\n  ]\n}\n"
 }

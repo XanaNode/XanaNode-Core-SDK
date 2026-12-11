@@ -1,0 +1,25 @@
+{
+  "id": "xananode.canonical:schema/property-conservation_status",
+  "title": "Conservation status",
+  "type": "schema",
+  "subtype": "property_registry_entry",
+  "importance": 4,
+  "summary": "A conservation or rarity status for an organism or taxon.",
+  "registry_type": "conservation_status",
+  "category": "classification",
+  "aliases": [
+    "iucn_status",
+    "rarity_status"
+  ],
+  "applies_to": [
+    "organism"
+  ],
+  "unit_system": "none",
+  "value_schema": {
+    "type": "string"
+  },
+  "examples": [
+    "least_concern"
+  ],
+  "relationships": []
+}

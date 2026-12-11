@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { assertRecordWrite, verifyRecord } from "./preservation.js";
 import path from "node:path";
 import fg from "fast-glob";
 import { parseFrontMatter, stringifyFrontMatter } from "./frontmatter.js";
@@ -53,6 +54,7 @@ export async function loadMarkdownNodes(rootDir, options = {}) {
 }
 
 function normalizeJsonNodeRecord(record = {}, relativeFile = "", namespace = "local") {
+  verifyRecord(record);
   const protocolId = record.protocol_id || record.id || "";
   const inferredNamespace = String(protocolId).includes(":") ? String(protocolId).split(":")[0] : namespace;
   const localId = record.local_id
@@ -129,11 +131,14 @@ export function loadJsonRelationships(rootDir) {
 }
 
 export function writeJson(filePath, value) {
+  if (fs.existsSync(filePath)) assertRecordWrite(JSON.parse(fs.readFileSync(filePath,"utf8")), value);
+  else assertRecordWrite(null, value);
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`);
 }
 
 export function writeMarkdownNode(filePath, data, body) {
+  if(fs.existsSync(filePath)){const prior=parseFrontMatter(fs.readFileSync(filePath,"utf8")); assertRecordWrite({...prior.data,body:prior.body}, {...data,body});}
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(filePath, stringifyFrontMatter(data, body));
 }

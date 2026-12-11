@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "The compatibility report for the federation example.",
   "artifact_path": "examples/federation-example/compatibility-report.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/compatibility-report.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/compatibility-report.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\n  \"status\": \"merge-candidate\",\n  \"compatibility_level\": 4,\n  \"details\": \"Both federation example substrates declare manifests, namespaces, stable node IDs, core relationship types, and non-destructive possible-match mappings.\"\n}\n",
   "asset_path": "assets/raw/protocol/examples/federation-example/compatibility-report.json",
   "content_id": "sha256:13c556257221045ff9276bf42f1e3ff8bcad2cf3333838d23d5a5ebbef803491",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/compatibility-report.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/compatibility-report.json",
     "method": "archive",
     "content_id": "sha256:13c556257221045ff9276bf42f1e3ff8bcad2cf3333838d23d5a5ebbef803491",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\n  \"status\": \"merge-candidate\",\n  \"compatibility_level\": 4,\n  \"details\": \"Both federation example substrates declare manifests, namespaces, stable node IDs, core relationship types, and non-destructive possible-match mappings.\"\n}\n"
 }

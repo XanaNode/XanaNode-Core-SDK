@@ -1,0 +1,21 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-owed_by",
+  "title": "Owed by",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 5,
+  "summary": "The source is owed a debt, obligation, or responsibility by the target.",
+  "version": "0.5.1",
+  "registry_type": "owed_by",
+  "registry_namespace": "xananode",
+  "category": "social",
+  "directionality": "asymmetric",
+  "inverse": "owes",
+  "color": "#fecdd3",
+  "inverse_color": "#fb7185",
+  "line_style": "dashed",
+  "inverse_line_style": "dotted",
+  "default_weight": 3,
+  "default_visibility": "secondary",
+  "relationships": []
+}

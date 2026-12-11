@@ -6,6 +6,6 @@
   "importance": 3,
   "summary": "The bundled protocol examples used to teach substrate structure, federation, and review behavior.",
   "artifact_path": "examples/",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/",
   "relationships": []
 }

@@ -1,0 +1,13 @@
+{
+  "id": "xananode.canonical:schema/node-subtype-organism-fictional_species",
+  "title": "Organism subtype: fictional species",
+  "type": "schema",
+  "subtype": "node_subtype_schema",
+  "importance": 4,
+  "summary": "fictional_species is an allowed subtype of the organism node type.",
+  "version": "0.3.0",
+  "registry_type": "fictional_species",
+  "registry_namespace": "xananode",
+  "parent_node_type": "organism",
+  "relationships": []
+}

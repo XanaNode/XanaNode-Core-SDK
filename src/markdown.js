@@ -10,10 +10,44 @@ export function stripMarkdown(markdown) {
 }
 
 export function splitBlocks(markdown) {
-  return String(markdown || "")
-    .split(/\n{2,}/)
-    .map((block) => block.trim())
-    .filter(Boolean);
+  const blocks = [];
+  let current = [];
+  let inFence = false;
+
+  const flush = () => {
+    const block = current.join("\n").trim();
+    if (block) blocks.push(block);
+    current = [];
+  };
+
+  for (const line of String(markdown || "").split(/\r?\n/)) {
+    if (/^```/.test(line.trim())) inFence = !inFence;
+    if (!inFence && !line.trim()) {
+      flush();
+      continue;
+    }
+    current.push(line);
+  }
+  flush();
+  return blocks;
+}
+
+// Protocol code-node convention: a literal code sample is a fenced Markdown
+// block. Keep the source text untouched so projections can label, highlight,
+// copy, or otherwise render it without guessing from prose.
+export function extractFencedCodeBlocks(markdown) {
+  const text = String(markdown || "");
+  const blocks = [];
+  const pattern = /^```([A-Za-z0-9_+.-]*)[^\S\r\n]*\r?\n([\s\S]*?)^```[^\S\r\n]*$/gm;
+  for (const match of text.matchAll(pattern)) {
+    blocks.push({
+      language: match[1] || "",
+      code: match[2].replace(/\r?\n$/, ""),
+      start: match.index,
+      end: match.index + match[0].length
+    });
+  }
+  return blocks;
 }
 
 export function markdownProtectedRanges(markdown) {

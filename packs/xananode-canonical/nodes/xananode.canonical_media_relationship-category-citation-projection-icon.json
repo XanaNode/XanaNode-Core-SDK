@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/citation.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/citation.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/citation.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the citation relationship category.",
   "relationships": [],
   "content_id": "sha256:681bac3266c7644084fb1a81c10db18b1f4e9a58befba8c9e9dfed6cca551553",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/citation.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/citation.svg",
     "method": "archive",
     "content_id": "sha256:681bac3266c7644084fb1a81c10db18b1f4e9a58befba8c9e9dfed6cca551553",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "citation Relationship Category Projection Icon"
 }

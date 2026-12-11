@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/generalizes.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/generalizes.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/generalizes.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the generalizes relationship type.",
   "relationships": [],
   "content_id": "sha256:5866ffff3dd7c0d0ef707410718a7da06636c32fc340ac2732dbbe7e51e89b74",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/generalizes.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/generalizes.svg",
     "method": "archive",
     "content_id": "sha256:5866ffff3dd7c0d0ef707410718a7da06636c32fc340ac2732dbbe7e51e89b74",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Generalizes Relationship Projection Icon"
 }

@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/influence.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/influence.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/influence.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the influence relationship category.",
   "relationships": [],
   "content_id": "sha256:44e285f16a10892334ba4b157dcfc178dbae37624249b4d97acee438426d1ef4",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/influence.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/influence.svg",
     "method": "archive",
     "content_id": "sha256:44e285f16a10892334ba4b157dcfc178dbae37624249b4d97acee438426d1ef4",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "influence Relationship Category Projection Icon"
 }

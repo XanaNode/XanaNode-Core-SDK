@@ -1,48 +1,121 @@
 {
   "@context": {
-    "xana": "https://xananode.org/terms/",
-    "prov": "http://www.w3.org/ns/prov#",
-    "oa": "http://www.w3.org/ns/oa#",
-    "schema": "https://schema.org/",
-    "id": "@id",
+    "@version": 1.1,
+
+    "xana":    "https://xananode.org/terms/",
+    "prov":    "http://www.w3.org/ns/prov#",
+    "oa":      "http://www.w3.org/ns/oa#",
+    "schema":  "https://schema.org/",
+    "skos":    "http://www.w3.org/2004/02/skos/core#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "foaf":    "http://xmlns.com/foaf/0.1/",
+    "rdf":     "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs":    "http://www.w3.org/2000/01/rdf-schema#",
+    "owl":     "http://www.w3.org/2002/07/owl#",
+
+    "id":   "@id",
     "type": "@type",
-    "title": "schema:name",
+
+    "title":   "schema:name",
     "summary": "schema:description",
-    "created_by": {
-      "@id": "prov:wasAttributedTo",
+    "body":    "schema:text",
+    "caption": "schema:caption",
+    "alt":     "schema:alternateName",
+    "aliases": { "@id": "skos:altLabel",  "@container": "@set" },
+    "tags":    { "@id": "schema:keywords", "@container": "@set" },
+
+    "importance": {
+      "@id": "xana:importance",
+      "@type": "xsd:integer"
+    },
+    "status":        "xana:status",
+    "review_status": "xana:reviewStatus",
+    "confidence":    "xana:confidence",
+    "evidence_strength": "xana:evidenceStrength",
+    "uncertainty_level": "xana:uncertaintyLevel",
+    "research_priority": { "@id": "xana:researchPriority", "@type": "xsd:integer" },
+    "rights_status": "dcterms:rights",
+    "license":       "dcterms:license",
+    "description":   "dcterms:description",
+    "language":      "dcterms:language",
+    "source_url":    { "@id": "schema:url", "@type": "@id" },
+
+    "created_by":  { "@id": "prov:wasAttributedTo",     "@type": "@id" },
+    "created_at":  { "@id": "prov:generatedAtTime",     "@type": "xsd:dateTime" },
+    "updated_at":  { "@id": "prov:invalidatedAtTime",   "@type": "xsd:dateTime" },
+    "derived_from":{ "@id": "prov:wasDerivedFrom",      "@type": "@id" },
+    "asserted_by": { "@id": "prov:wasAttributedTo",     "@type": "@id" },
+    "asserted_at": { "@id": "prov:generatedAtTime",     "@type": "xsd:dateTime" },
+    "valid_from":  { "@id": "schema:validFrom",         "@type": "xsd:dateTime" },
+    "valid_to":    { "@id": "schema:validThrough",      "@type": "xsd:dateTime" },
+    "published_by":{ "@id": "dcterms:publisher",        "@type": "@id" },
+    "published_at":{ "@id": "dcterms:issued",           "@type": "xsd:dateTime" },
+    "built_by":    { "@id": "prov:wasGeneratedBy",      "@type": "@id" },
+    "generated_at":{ "@id": "prov:generatedAtTime",     "@type": "xsd:dateTime" },
+
+    "source_node":       { "@id": "xana:sourceNode",          "@type": "@id" },
+    "fragment_id":         "xana:fragmentId",
+    "tumbler":             "xana:tumbler",
+    "content_id":          "xana:contentId",
+    "version_id":          "xana:versionId",
+    "protocol_id":         "xana:protocolId",
+    "source_content_id":   "xana:sourceContentId",
+    "source_version_id":   "xana:sourceVersionId",
+    "signature":           "xana:signature",
+
+    "selector": {
+      "@id": "oa:hasSelector",
       "@type": "@id"
     },
-    "created_at": {
-      "@id": "prov:generatedAtTime",
-      "@type": "schema:DateTime"
-    },
-    "updated_at": {
-      "@id": "prov:invalidatedAtTime",
-      "@type": "schema:DateTime"
-    },
-    "asserted_by": {
-      "@id": "xana:assertedBy",
-      "@type": "@id"
-    },
-    "asserted_at": {
-      "@id": "xana:assertedAt",
-      "@type": "schema:DateTime"
-    },
-    "source_node": {
-      "@id": "xana:sourceNode",
-      "@type": "@id"
-    },
-    "fragment_id": "xana:fragmentId",
-    "tumbler": "xana:tumbler",
-    "selector": "oa:hasSelector",
-    "content_id": "xana:contentId",
-    "version_id": "xana:versionId",
-    "source_content_id": "xana:sourceContentId",
-    "source_version_id": "xana:sourceVersionId",
-    "relationships": "xana:relationships",
-    "evidence": {
-      "@id": "xana:evidence",
-      "@type": "@id"
-    }
+    "TextQuoteSelector":    { "@id": "oa:TextQuoteSelector" },
+    "TextPositionSelector": { "@id": "oa:TextPositionSelector" },
+    "FragmentSelector":     { "@id": "oa:FragmentSelector" },
+    "exact":  "oa:exact",
+    "prefix": "oa:prefix",
+    "suffix": "oa:suffix",
+    "start":  "oa:start",
+    "end":    "oa:end",
+
+    "relationships": { "@id": "xana:relationships", "@container": "@set" },
+    "evidence":      { "@id": "xana:evidence",      "@type": "@id", "@container": "@set" },
+    "weight":        { "@id": "xana:weight",         "@type": "xsd:integer" },
+    "visibility":    "xana:visibility",
+
+    "revises":        { "@id": "prov:wasRevisionOf",   "@type": "@id" },
+    "supersedes":     { "@id": "xana:supersedes",      "@type": "@id" },
+    "superseded_by":  { "@id": "xana:supersededBy",    "@type": "@id" },
+    "revision_id":    "xana:revisionId",
+    "change_summary": "xana:changeSummary",
+    "source_snapshot":"xana:sourceSnapshot",
+    "changed_nodes":  { "@id": "xana:changedNodes",    "@container": "@set" },
+
+    "build_metadata": "xana:buildMetadata",
+    "subtype":        "xana:subtype",
+    "subtypes":       { "@id": "xana:subtypes",  "@container": "@set" },
+    "facets":         { "@id": "xana:facets",    "@container": "@set" },
+    "namespace":      "xana:namespace",
+
+    "maintainers": { "@id": "schema:author",  "@container": "@set" },
+    "email":         "foaf:mbox",
+    "url":         { "@id": "foaf:homepage",   "@type": "@id" },
+
+    "media_type":  "dcterms:format",
+    "mime_type":   "dcterms:format",
+    "asset_path":  "xana:assetPath",
+    "asset_role":  "xana:assetRole",
+
+    "communication_model":   "xana:communicationModel",
+    "communication_pattern": "xana:communicationPattern",
+    "software_version":      "schema:softwareVersion",
+    "schema_version":        "xana:schemaVersion",
+    "research_priority":     { "@id": "xana:researchPriority", "@type": "xsd:integer" },
+
+    "broader": { "@id": "skos:broader",      "@type": "@id", "@container": "@set" },
+    "narrower":{ "@id": "skos:narrower",     "@type": "@id", "@container": "@set" },
+    "related": { "@id": "skos:related",      "@type": "@id", "@container": "@set" },
+    "exact_match":    { "@id": "skos:exactMatch",   "@type": "@id" },
+    "close_match":    { "@id": "skos:closeMatch",   "@type": "@id" },
+    "broad_match":    { "@id": "skos:broadMatch",   "@type": "@id" },
+    "narrow_match":   { "@id": "skos:narrowMatch",  "@type": "@id" }
   }
 }

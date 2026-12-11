@@ -4,13 +4,22 @@
   "title": "Substrate Node",
   "type": "object",
   "additionalProperties": true,
-  "required": ["id", "title", "type", "importance", "summary", "relationships"],
+  "required": [
+    "id",
+    "title",
+    "type",
+    "importance",
+    "summary",
+    "relationships"
+  ],
   "properties": {
     "id": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z][a-z0-9_-]*)*:[a-z][a-z0-9_-]*/[^\\s#]+$"
     },
-    "title": { "type": "string" },
+    "title": {
+      "type": "string"
+    },
     "type": {
       "type": "string",
       "pattern": "^([a-z][a-z0-9_-]*(\\.[a-z][a-z0-9_-]*)*:)?[a-z][a-z0-9_-]*$"
@@ -38,18 +47,35 @@
       },
       "uniqueItems": true
     },
-    "status": { "type": "string" },
+    "status": {
+      "type": "string"
+    },
     "importance": {
       "type": "integer",
       "minimum": 1,
       "maximum": 5
     },
-    "summary": { "type": "string" },
-    "created_by": { "type": "string" },
-    "created_at": { "type": "string", "format": "date-time" },
-    "updated_at": { "type": "string", "format": "date-time" },
-    "source_url": { "type": "string", "format": "uri" },
-    "rights_status": { "type": "string" },
+    "summary": {
+      "type": "string"
+    },
+    "created_by": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "rights_status": {
+      "type": "string"
+    },
     "sharing": {
       "type": "object",
       "description": "Node-level sharing policy. Nodes are shareable by default unless this object or a substrate-level rule says otherwise.",
@@ -62,12 +88,23 @@
         "scope": {
           "type": "string",
           "description": "The intended sharing scope for tools that support private workspaces or limited review.",
-          "enum": ["public", "unlisted", "trusted", "private"]
+          "enum": [
+            "public",
+            "unlisted",
+            "trusted",
+            "private"
+          ]
         },
-        "reason": { "type": "string" },
+        "reason": {
+          "type": "string"
+        },
         "review_status": {
           "type": "string",
-          "enum": ["allowed", "blocked", "needs_review"]
+          "enum": [
+            "allowed",
+            "blocked",
+            "needs_review"
+          ]
         }
       }
     },
@@ -79,36 +116,77 @@
       "type": "string",
       "description": "The role this asset plays for the node, such as primary_media, source_snapshot, thumbnail, transcript, attachment, or archival_copy."
     },
-    "media_type": { "type": "string" },
-    "mime_type": { "type": "string" },
-    "alt": { "type": "string" },
-    "caption": { "type": "string" },
+    "media_type": {
+      "type": "string"
+    },
+    "mime_type": {
+      "type": "string"
+    },
+    "alt": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string"
+    },
     "source_snapshot": {
       "type": "object",
       "description": "Metadata for a captured representation of an external source page.",
       "additionalProperties": false,
       "properties": {
-        "captured_at": { "type": "string", "format": "date-time" },
-        "source_url": { "type": "string", "format": "uri" },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
         "method": {
           "type": "string",
-          "enum": ["opengraph", "screenshot", "readability", "manual", "archive"]
+          "enum": [
+            "opengraph",
+            "screenshot",
+            "readability",
+            "manual",
+            "archive"
+          ]
         },
-        "content_id": { "type": "string" },
-        "rights_status": { "type": "string" },
-        "tool": { "type": "string" }
+        "content_id": {
+          "type": "string"
+        },
+        "rights_status": {
+          "type": "string"
+        },
+        "tool": {
+          "type": "string"
+        }
       }
     },
-    "confidence": { "type": "string" },
+    "confidence": {
+      "type": "string"
+    },
     "uncertainty_level": {
       "type": "string",
       "description": "A canonical epistemic uncertainty level for questions, hypotheses, claims, knowledge gaps, responses, or first-class relationships.",
-      "enum": ["unknown", "low", "medium", "high", "unresolved"]
+      "enum": [
+        "unknown",
+        "low",
+        "medium",
+        "high",
+        "unresolved"
+      ]
     },
     "review_status": {
       "type": "string",
       "description": "Workflow review state for a node or relationship being authored, validated, merged, or deprecated.",
-      "enum": ["draft", "needs_review", "under_review", "approved", "rejected", "deprecated"]
+      "enum": [
+        "draft",
+        "needs_review",
+        "under_review",
+        "approved",
+        "rejected",
+        "deprecated"
+      ]
     },
     "research_priority": {
       "type": "integer",
@@ -119,12 +197,24 @@
     "evidence_strength": {
       "type": "string",
       "description": "Compact assessment of the evidence available for a claim, hypothesis, response, or relationship.",
-      "enum": ["none", "weak", "moderate", "strong", "decisive", "contested"]
+      "enum": [
+        "none",
+        "weak",
+        "moderate",
+        "strong",
+        "decisive",
+        "contested"
+      ]
     },
     "communication_model": {
       "type": "string",
       "description": "Participant topology for a first-class communication.",
-      "enum": ["one_to_one", "one_to_many", "many_to_one", "many_to_many"]
+      "enum": [
+        "one_to_one",
+        "one_to_many",
+        "many_to_one",
+        "many_to_many"
+      ]
     },
     "communication_pattern": {
       "type": "string",
@@ -142,9 +232,15 @@
         "publication"
       ]
     },
-    "protocol_id": { "type": "string" },
-    "content_id": { "type": "string" },
-    "version_id": { "type": "string" },
+    "protocol_id": {
+      "type": "string"
+    },
+    "content_id": {
+      "type": "string"
+    },
+    "version_id": {
+      "type": "string"
+    },
     "software_version": {
       "type": "string",
       "description": "Semantic or package version of a software project, component, renderer, SDK, or application."
@@ -154,36 +250,81 @@
       "description": "Build and runtime provenance for software nodes, generated packs, and projection artifacts.",
       "additionalProperties": false,
       "properties": {
-        "version": { "type": "string" },
-        "git_commit": { "type": "string" },
-        "git_branch": { "type": "string" },
-        "repository": { "type": "string" },
-        "built_at": { "type": "string", "format": "date-time" },
-        "compiled_at": { "type": "string", "format": "date-time" },
-        "generated_at": { "type": "string", "format": "date-time" },
-        "built_by": { "type": "string" },
-        "runtime": { "type": "string" },
-        "platform": { "type": "string" },
+        "version": {
+          "type": "string"
+        },
+        "git_commit": {
+          "type": "string"
+        },
+        "git_branch": {
+          "type": "string"
+        },
+        "repository": {
+          "type": "string"
+        },
+        "built_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "compiled_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "built_by": {
+          "type": "string"
+        },
+        "runtime": {
+          "type": "string"
+        },
+        "platform": {
+          "type": "string"
+        },
         "dependencies": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["name"],
+            "required": [
+              "name"
+            ],
             "properties": {
-              "name": { "type": "string" },
-              "version": { "type": "string" },
-              "repository": { "type": "string" },
-              "relationship": { "type": "string" }
+              "name": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "repository": {
+                "type": "string"
+              },
+              "relationship": {
+                "type": "string"
+              }
             }
           }
         }
       }
     },
-    "source_content_id": { "type": "string" },
-    "source_version_id": { "type": "string" },
-    "signature": { "type": "string" },
-    "source_node": { "type": "string" },
+    "source_content_id": {
+      "type": "string"
+    },
+    "source_version_id": {
+      "type": "string"
+    },
+    "signature": {
+      "type": "string"
+    },
+    "source_node": {
+      "type": "string"
+    },
+    "derived_from": {
+      "type": "string",
+      "description": "Protocol ID of the node this node was derived from. Maps to prov:wasDerivedFrom. Use for transformations, translations, summaries, and canonicalized versions."
+    },
     "fragment_id": {
       "type": "string",
       "pattern": "^[A-Za-z0-9._-]+$"
@@ -210,40 +351,80 @@
             "TimecodeRangeSelector"
           ]
         },
-        "value": { "type": "string" },
-        "exact": { "type": "string" },
-        "prefix": { "type": "string" },
-        "suffix": { "type": "string" },
-        "start": { "type": "integer" },
-        "end": { "type": "integer" },
-        "unit": { "type": "string" },
-        "start_timecode": { "type": "string" },
-        "end_timecode": { "type": "string" },
-        "start_ms": { "type": "integer" },
-        "end_ms": { "type": "integer" }
+        "value": {
+          "type": "string"
+        },
+        "exact": {
+          "type": "string"
+        },
+        "prefix": {
+          "type": "string"
+        },
+        "suffix": {
+          "type": "string"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "end": {
+          "type": "integer"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "start_timecode": {
+          "type": "string"
+        },
+        "end_timecode": {
+          "type": "string"
+        },
+        "start_ms": {
+          "type": "integer"
+        },
+        "end_ms": {
+          "type": "integer"
+        }
       }
     },
     "relationships": {
       "type": "array",
       "items": {
         "type": "object",
-        "additionalProperties": false,
-        "required": ["id", "type", "direction"],
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "type",
+          "direction"
+        ],
         "properties": {
-          "id": { "type": "string" },
+          "id": {
+            "type": "string"
+          },
           "type": {
             "type": "string",
             "pattern": "^([a-z][a-z0-9_-]*(\\.[a-z][a-z0-9_-]*)*:)?[a-z][a-z0-9_-]*$"
           },
-          "source": { "type": "string" },
-          "target": { "type": "string" },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
           "direction": {
             "type": "string",
-            "enum": ["incoming", "outgoing"]
+            "enum": [
+              "incoming",
+              "outgoing"
+            ]
           },
-          "external": { "type": "boolean" },
-          "target_substrate": { "type": "string" }
-        }
+          "external": {
+            "type": "boolean"
+          },
+          "target_substrate": {
+            "type": "string"
+          }
+        },
+        "description": "Relationship reference with open extension metadata. Readers preserve unfamiliar fields through compatible interchange."
       }
     }
   },
@@ -251,9 +432,13 @@
     {
       "if": {
         "properties": {
-          "type": { "const": "fragment" }
+          "type": {
+            "const": "fragment"
+          }
         },
-        "required": ["type"]
+        "required": [
+          "type"
+        ]
       },
       "then": {
         "required": [

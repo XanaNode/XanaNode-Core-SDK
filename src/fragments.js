@@ -1,11 +1,17 @@
 import { stripMarkdown, splitBlocks } from "./markdown.js";
 import { asArray, contentIdFor, fragmentProtocolIdFor, slugify } from "./ids.js";
 
+function fragmentTextForBlock(block) {
+  const fenced = String(block || "").match(/^```[^\r\n]*\r?\n([\s\S]*?)\r?\n```$/);
+  if (fenced) return fenced[1].replace(/\s+/g, " ").trim();
+  return stripMarkdown(block);
+}
+
 export function buildGeneratedFragments(markdown) {
   return splitBlocks(markdown).map((block, index) => ({
     id: String(index + 1).padStart(4, "0"),
     label: `Block ${index + 1}`,
-    text: stripMarkdown(block),
+    text: fragmentTextForBlock(block),
     raw: block,
     selector: { type: "FragmentSelector", value: String(index + 1).padStart(4, "0") },
     generated: true

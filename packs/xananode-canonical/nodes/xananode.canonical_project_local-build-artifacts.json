@@ -1,0 +1,18 @@
+{
+  "id": "xananode.canonical:project/local-build-artifacts",
+  "type": "project",
+  "title": "Local dependencies and build artifacts",
+  "importance": 4,
+  "subtype": "ecosystem_component",
+  "summary": "node_modules, .pnpm-store, temporary directories, ZIP/distribution outputs and hidden tooling metadata support development. They are not additional applications or authoritative semantic sources. They are excluded from this inventory export except for this explanatory record.",
+  "body": "node_modules, .pnpm-store, temporary directories, ZIP/distribution outputs and hidden tooling metadata support development. They are not additional applications or authoritative semantic sources. They are excluded from this inventory export except for this explanatory record.\n\nImplementation status: not_a_product. Local availability: present. Reviewed: 2026-12-10.",
+  "implementation_status": "not_a_product",
+  "local_availability": "present",
+  "ecosystem_category": "tooling",
+  "workspace_path": ".",
+  "evidence_paths": [
+    "README.md"
+  ],
+  "reviewed_at": "2026-12-10",
+  "relationships": []
+}

@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/investigates.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/investigates.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/investigates.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the investigates relationship type.",
   "relationships": [],
   "content_id": "sha256:f111eb932fc43c54b0f2412563864fecc58fa7302aca3f539e038ab276edd8db",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/investigates.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/investigates.svg",
     "method": "archive",
     "content_id": "sha256:f111eb932fc43c54b0f2412563864fecc58fa7302aca3f539e038ab276edd8db",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Investigates Relationship Projection Icon"
 }

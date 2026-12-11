@@ -1,0 +1,38 @@
+{
+  "id": "xananode.canonical:schema/property-taxon_rank",
+  "title": "Taxon rank",
+  "type": "schema",
+  "subtype": "property_registry_entry",
+  "importance": 4,
+  "summary": "The taxonomic or classification rank represented by an organism node.",
+  "registry_type": "taxon_rank",
+  "category": "classification",
+  "aliases": [
+    "rank"
+  ],
+  "applies_to": [
+    "organism"
+  ],
+  "unit_system": "none",
+  "value_schema": {
+    "type": "string",
+    "enum": [
+      "individual",
+      "specimen",
+      "species",
+      "genus",
+      "family",
+      "order",
+      "class",
+      "phylum",
+      "kingdom",
+      "clade",
+      "breed",
+      "cultivar"
+    ]
+  },
+  "examples": [
+    "species"
+  ],
+  "relationships": []
+}

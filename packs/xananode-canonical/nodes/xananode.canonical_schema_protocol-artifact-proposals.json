@@ -6,6 +6,6 @@
   "importance": 3,
   "summary": "The proposal records for protocol changes, experiments, and accepted design decisions.",
   "artifact_path": "proposals/",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/proposals/",
   "relationships": []
 }

@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A governance document covering Moderation Model.",
   "artifact_path": "governance/moderation-model.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/governance/moderation-model.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/governance/moderation-model.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# Moderation Model\n\nXanaNode does not require one universal moderation authority.\n\nEach substrate controls its own moderation rules.\n\nFederation allows independently moderated substrates to be analyzed together while preserving their local decisions.\n\nA substrate may choose to:\n\n- approve nodes\n- reject nodes\n- deprecate claims\n- preserve disputed claims\n- hide low-confidence relationships\n- publish merge reports\n\nModeration actions should themselves be traceable whenever possible.\n",
   "asset_path": "assets/raw/protocol/governance/moderation-model.md",
   "content_id": "sha256:ed7db2a6ee2c8ab204059c8835ebcff1d326372271771931af8c684691a13bb2",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/governance/moderation-model.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/governance/moderation-model.md",
     "method": "archive",
     "content_id": "sha256:ed7db2a6ee2c8ab204059c8835ebcff1d326372271771931af8c684691a13bb2",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# Moderation Model\n\nXanaNode does not require one universal moderation authority.\n\nEach substrate controls its own moderation rules.\n\nFederation allows independently moderated substrates to be analyzed together while preserving their local decisions.\n\nA substrate may choose to:\n\n- approve nodes\n- reject nodes\n- deprecate claims\n- preserve disputed claims\n- hide low-confidence relationships\n- publish merge reports\n\nModeration actions should themselves be traceable whenever possible.\n"
 }

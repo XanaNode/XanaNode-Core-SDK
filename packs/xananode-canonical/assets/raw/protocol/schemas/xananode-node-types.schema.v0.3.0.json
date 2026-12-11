@@ -120,7 +120,8 @@
                     "date",
                     "url",
                     "boolean",
-                    "number"
+                    "number",
+                    "trail_branches"
                   ]
                 },
                 "help": {
@@ -192,6 +193,34 @@
               "subtype_asset_path_template": {
                 "type": "string",
                 "description": "Optional relative path template for subtype projection media. Use {type} and {subtype} placeholders."
+              }
+            }
+          },
+          "standards_mappings": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "rdf_type": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "skos": {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                }
               }
             }
           }

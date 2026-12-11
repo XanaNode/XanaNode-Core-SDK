@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/requires_attribution.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/requires_attribution.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/requires_attribution.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the requires_attribution relationship type.",
   "relationships": [],
   "content_id": "sha256:66030b4e1cdcbfbb3ca67dd1b0d8ff36de31c972d40767cc824cb913367896a0",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/requires_attribution.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/requires_attribution.svg",
     "method": "archive",
     "content_id": "sha256:66030b4e1cdcbfbb3ca67dd1b0d8ff36de31c972d40767cc824cb913367896a0",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "requires attribution Relationship Projection Icon"
 }

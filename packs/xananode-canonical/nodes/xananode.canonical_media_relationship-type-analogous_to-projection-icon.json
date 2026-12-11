@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/analogous_to.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/analogous_to.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/analogous_to.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the analogous_to relationship type.",
   "relationships": [],
   "content_id": "sha256:0d3574d78d309942d1ea5e682afb700de044dc994453889c93119e05aecdff01",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/analogous_to.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/analogous_to.svg",
     "method": "archive",
     "content_id": "sha256:0d3574d78d309942d1ea5e682afb700de044dc994453889c93119e05aecdff01",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Analogous to Relationship Projection Icon"
 }

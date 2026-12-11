@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A XanaNode proposal covering XNP 0002 Extension Schemas.",
   "artifact_path": "proposals/XNP-0002-extension-schemas.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0002-extension-schemas.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0002-extension-schemas.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# XNP-0002: Extension Schemas\n\nStatus: Accepted\n\n## Summary\n\nDefines how custom node and relationship types are declared.\n\n## Motivation\n\nXanaNode aims to support independently authored knowledge substrates that can later interoperate. This proposal records the design expectations for extension schemas so implementations can converge without requiring centralized control.\n\n## Requirements\n\n- Must remain human-readable.\n- Must remain machine-interpretable.\n- Must preserve provenance.\n- Must avoid destructive merging.\n- Must allow independent substrate ownership.\n\n## Open Questions\n\n- What is the smallest useful implementation?\n- Which parts are required for compatibility?\n- Which parts should remain optional or experimental?\n",
   "asset_path": "assets/raw/protocol/proposals/XNP-0002-extension-schemas.md",
   "content_id": "sha256:bf584f00d740397bc7beb74007795b6b1db93b5ae2a1e4abf2346cde97d1a3d8",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0002-extension-schemas.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0002-extension-schemas.md",
     "method": "archive",
     "content_id": "sha256:bf584f00d740397bc7beb74007795b6b1db93b5ae2a1e4abf2346cde97d1a3d8",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# XNP-0002: Extension Schemas\n\nStatus: Accepted\n\n## Summary\n\nDefines how custom node and relationship types are declared.\n\n## Motivation\n\nXanaNode aims to support independently authored knowledge substrates that can later interoperate. This proposal records the design expectations for extension schemas so implementations can converge without requiring centralized control.\n\n## Requirements\n\n- Must remain human-readable.\n- Must remain machine-interpretable.\n- Must preserve provenance.\n- Must avoid destructive merging.\n- Must allow independent substrate ownership.\n\n## Open Questions\n\n- What is the smallest useful implementation?\n- Which parts are required for compatibility?\n- Which parts should remain optional or experimental?\n"
 }

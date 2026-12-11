@@ -15,8 +15,10 @@
     "value": "preventing-tool-hostage"
   },
   "content_id": "sha256:xananode-kernel-thought-fragment-0003",
-  "version_id": "sha256:xananode-kernel-thought-fragment-0003-v1",
+  "version_id": "sha256:xananode-kernel-thought-fragment-0003",
   "rights_status": "canonical-public",
-  "content": "That separation matters because it prevents knowledge from being held hostage by one product. If a proprietary notes tool collapses, changes pricing, or drifts away from its users, the knowledge goes with it. XanaNode keeps the substrate local, protocol-shaped, and portable, so another compatible projection can pick it up and keep going.",
-  "relationships": []
+  "relationships": [],
+  "body": "That separation matters because it prevents knowledge from being held hostage by one product. If a proprietary notes tool collapses, changes pricing, or drifts away from its users, the knowledge goes with it. XanaNode keeps the substrate local, protocol-shaped, and portable, so another compatible projection can pick it up and keep going.",
+  "legacy_version_id": "sha256:xananode-kernel-thought-fragment-0003-v1",
+  "metadata_correction": "Align metadata with the existing published versioned address; preserve the previous metadata value. No fragment body or address changed."
 }

@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A node record from examples/minimal-substrate.",
   "artifact_path": "examples/minimal-substrate/nodes/media-xananode-icon.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/media-xananode-icon.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/media-xananode-icon.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\n  \"id\": \"example.minimal:media/xananode-icon\",\n  \"title\": \"XanaNode Icon\",\n  \"type\": \"media\",\n  \"subtype\": \"logo\",\n  \"media_type\": \"image\",\n  \"mime_type\": \"image/svg+xml\",\n  \"importance\": 5,\n  \"summary\": \"The canonical XanaNode protocol icon used as a portable branding asset.\",\n  \"alt\": \"An abstract X-shaped network logo with a central node and blue and orange relationship lines connecting outer nodes.\",\n  \"asset_path\": \"assets/branding/xananode-icon.svg\",\n  \"asset_role\": \"primary_media\",\n  \"caption\": \"XanaNode protocol icon\",\n  \"creator\": \"Christian Siefen\",\n  \"created_date\": \"2026-06-16T00:00:00Z\",\n  \"source_name\": \"XanaNode Protocol\",\n  \"source_url\": \"https://github.com/kingc95/XanaNode\",\n  \"rights_status\": \"trademarked - see TRADEMARK.md for permissions and reuse restrictions\",\n  \"relationships\": [\n    {\n      \"id\": \"example.minimal:rel/substrate-has-primary-media\",\n      \"type\": \"has_primary_media\",\n      \"source\": \"example.minimal:concept/knowledge-substrate\",\n      \"direction\": \"incoming\"\n    }\n  ]\n}\n",
   "asset_path": "assets/raw/protocol/examples/minimal-substrate/nodes/media-xananode-icon.json",
   "content_id": "sha256:1c2fe98217121fba87b290567625828ed483edc5e5158159b5138e6f1cd709a0",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/media-xananode-icon.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/media-xananode-icon.json",
     "method": "archive",
     "content_id": "sha256:f0017a2b919a5ef65512c7ca28ad5421eb281ecc707eb742f285864c99d0f64d",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\n  \"id\": \"example.minimal:media/xananode-icon\",\n  \"title\": \"XanaNode Icon\",\n  \"type\": \"media\",\n  \"subtype\": \"logo\",\n  \"media_type\": \"image\",\n  \"mime_type\": \"image/svg+xml\",\n  \"importance\": 5,\n  \"summary\": \"The canonical XanaNode protocol icon used as a portable branding asset.\",\n  \"alt\": \"An abstract X-shaped network logo with a central node and blue and orange relationship lines connecting outer nodes.\",\n  \"asset_path\": \"assets/branding/xananode-icon.svg\",\n  \"asset_role\": \"primary_media\",\n  \"caption\": \"XanaNode protocol icon\",\n  \"creator\": \"Christian Siefen\",\n  \"created_date\": \"2026-06-16T00:00:00Z\",\n  \"source_name\": \"XanaNode Protocol\",\n  \"source_url\": \"https://github.com/kingc95/XanaNode\",\n  \"rights_status\": \"trademarked - see TRADEMARK.md for permissions and reuse restrictions\",\n  \"relationships\": [\n    {\n      \"id\": \"example.minimal:rel/substrate-has-primary-media\",\n      \"type\": \"has_primary_media\",\n      \"source\": \"example.minimal:concept/knowledge-substrate\",\n      \"direction\": \"incoming\"\n    }\n  ]\n}\n"
 }

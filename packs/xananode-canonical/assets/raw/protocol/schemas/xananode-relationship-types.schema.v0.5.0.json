@@ -103,7 +103,8 @@
                   "discovery",
                   "cognition",
                   "attention",
-                  "communication"
+                  "communication",
+                  "execution"
                 ]
               },
               {
@@ -113,6 +114,15 @@
           },
           "meaning": {
             "type": "string"
+          },
+          "directionality": {
+            "type": "string",
+            "enum": [
+              "bidirectional",
+              "asymmetric",
+              "unidirectional"
+            ],
+            "description": "Whether this relationship is meant to read the same both ways, has a distinct reverse reading, or is intentionally one-way."
           },
           "inverse": {
             "type": "string"

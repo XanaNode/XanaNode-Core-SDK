@@ -7,28 +7,28 @@
   "schema_version": "xananode-core@0.5.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kingc95/XanaNode-Canonical-Substrate.git",
+    "url": "https://github.com/XanaNode/XanaNode-Canonical-Substrate.git",
     "default_branch": "main"
   },
   "pack": {
     "mode": "mounted",
     "built_by": "@xananode/core",
     "portable": true,
-    "built_at": "2026-06-30T05:09:31.927Z",
+    "built_at": "2026-12-11T05:01:05.337Z",
     "build_metadata": {
       "version": "0.1.0",
-      "git_commit": "5789090f64d4ff9b44c7219cf30e17c21469b8f5",
+      "git_commit": "ccddb1fbd6bf495f989701dfaf6e2ed549249af0",
       "git_branch": "main",
-      "repository": "kingc95/XanaNode-Core-SDK",
-      "generated_at": "2026-06-30T05:09:31.927Z",
+      "repository": "XanaNode/XanaNode-Core-SDK",
+      "generated_at": "2026-12-11T05:01:05.338Z",
       "built_by": "@xananode/core",
-      "runtime": "node v24.16.0",
+      "runtime": "node v24.22.1",
       "platform": "win32/x64",
       "dependencies": [
         {
           "name": "XanaNode Protocol",
-          "version": "d5e40b5",
-          "repository": "kingc95/XanaNode",
+          "version": "e08ff2f",
+          "repository": "XanaNode/XanaNode",
           "relationship": "uses"
         }
       ]
@@ -36,18 +36,18 @@
   },
   "build_metadata": {
     "version": "0.1.0",
-    "git_commit": "5789090f64d4ff9b44c7219cf30e17c21469b8f5",
+    "git_commit": "ccddb1fbd6bf495f989701dfaf6e2ed549249af0",
     "git_branch": "main",
-    "repository": "kingc95/XanaNode-Core-SDK",
-    "generated_at": "2026-06-30T05:09:31.104Z",
+    "repository": "XanaNode/XanaNode-Core-SDK",
+    "generated_at": "2026-12-11T05:01:05.214Z",
     "built_by": "@xananode/core",
-    "runtime": "node v24.16.0",
+    "runtime": "node v24.22.1",
     "platform": "win32/x64",
     "dependencies": [
       {
         "name": "XanaNode Protocol",
-        "version": "d5e40b5",
-        "repository": "kingc95/XanaNode",
+        "version": "e08ff2f",
+        "repository": "XanaNode/XanaNode",
         "relationship": "uses"
       }
     ]

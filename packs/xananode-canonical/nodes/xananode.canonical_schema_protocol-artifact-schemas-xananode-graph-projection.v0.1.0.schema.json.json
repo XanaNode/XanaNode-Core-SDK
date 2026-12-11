@@ -1,0 +1,26 @@
+{
+  "id": "xananode.canonical:schema/protocol-artifact-schemas-xananode-graph-projection.v0.1.0.schema.json",
+  "title": "Schemas / XanaNode Graph Projection V0 1 0 Schema v0.1.0",
+  "type": "schema",
+  "subtype": "protocol_json_artifact",
+  "importance": 4,
+  "summary": "The JSON Schema for the xananode graph projection.v0.1.0.",
+  "artifact_path": "schemas/xananode-graph-projection.v0.1.0.schema.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-graph-projection.v0.1.0.schema.json",
+  "media_type": "document",
+  "mime_type": "application/json",
+  "asset_role": "canonical_raw_source",
+  "rights_status": "Apache-2.0",
+  "relationships": [],
+  "body": "{\r\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\r\n  \"$id\": \"https://xananode.org/schemas/xananode-graph-projection.v0.1.0.schema.json\",\r\n  \"title\": \"XanaNode portable graph projection\",\r\n  \"description\": \"A versionable presentation record. It carries graph layout intent without modifying knowledge-node or relationship semantics.\",\r\n  \"type\": \"object\",\r\n  \"required\": [\"kind\", \"schema_version\", \"id\", \"focus_id\", \"depth\", \"layout\"],\r\n  \"properties\": {\r\n    \"kind\": { \"const\": \"xananode.graph_projection\" },\r\n    \"schema_version\": { \"const\": \"xananode-graph-projection@0.1.0\" },\r\n    \"id\": { \"type\": \"string\", \"pattern\": \"^[a-z0-9][a-z0-9-]*$\" },\r\n    \"focus_id\": { \"type\": \"string\" },\r\n    \"depth\": { \"type\": \"integer\", \"minimum\": 1, \"maximum\": 8 },\r\n    \"viewport\": {\r\n      \"type\": \"object\",\r\n      \"properties\": {\r\n        \"x\": { \"type\": \"number\" },\r\n        \"y\": { \"type\": \"number\" },\r\n        \"scale\": { \"type\": \"number\", \"exclusiveMinimum\": 0 }\r\n      },\r\n      \"additionalProperties\": false\r\n    },\r\n    \"layout\": {\r\n      \"type\": \"object\",\r\n      \"required\": [\"mode\", \"positions\"],\r\n      \"properties\": {\r\n        \"mode\": { \"enum\": [\"manual\", \"automatic\"] },\r\n        \"positions\": {\r\n          \"type\": \"object\",\r\n          \"additionalProperties\": {\r\n            \"type\": \"object\",\r\n            \"required\": [\"x\", \"y\"],\r\n            \"properties\": {\r\n              \"x\": { \"type\": \"number\" },\r\n              \"y\": { \"type\": \"number\" }\r\n            },\r\n            \"additionalProperties\": false\r\n          }\r\n        }\r\n      },\r\n      \"additionalProperties\": false\r\n    },\r\n    \"created_at\": { \"type\": \"string\", \"format\": \"date-time\" },\r\n    \"updated_at\": { \"type\": \"string\", \"format\": \"date-time\" }\r\n  },\r\n  \"additionalProperties\": false\r\n}",
+  "asset_path": "assets/raw/protocol/schemas/xananode-graph-projection.v0.1.0.schema.json",
+  "content_id": "sha256:9d36f0996a85f1e470187a139235be310012d1a81fb9b3e681330d98724f47ac",
+  "source_snapshot": {
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-graph-projection.v0.1.0.schema.json",
+    "method": "archive",
+    "content_id": "sha256:9d36f0996a85f1e470187a139235be310012d1a81fb9b3e681330d98724f47ac",
+    "rights_status": "Apache-2.0",
+    "tool": "@xananode/core"
+  }
+}

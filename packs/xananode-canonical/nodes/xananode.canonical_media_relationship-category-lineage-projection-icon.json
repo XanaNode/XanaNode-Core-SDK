@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/lineage.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/lineage.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/lineage.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the lineage relationship category.",
   "relationships": [],
   "content_id": "sha256:0bf1c4f6f900f8942f0ae8d9f2fd53d1b499ba6d85f2e2b22630cef4cd537ba3",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/lineage.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/lineage.svg",
     "method": "archive",
     "content_id": "sha256:0bf1c4f6f900f8942f0ae8d9f2fd53d1b499ba6d85f2e2b22630cef4cd537ba3",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "lineage Relationship Category Projection Icon"
 }

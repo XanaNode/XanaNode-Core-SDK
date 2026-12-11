@@ -1,0 +1,21 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-admired_by",
+  "title": "Admired by",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 5,
+  "summary": "The source is held in esteem, respect, or aspiration by the target.",
+  "version": "0.5.1",
+  "registry_type": "admired_by",
+  "registry_namespace": "xananode",
+  "category": "social",
+  "directionality": "asymmetric",
+  "inverse": "admires",
+  "color": "#fde68a",
+  "inverse_color": "#f59e0b",
+  "line_style": "dashed",
+  "inverse_line_style": "solid",
+  "default_weight": 3,
+  "default_visibility": "secondary",
+  "relationships": []
+}

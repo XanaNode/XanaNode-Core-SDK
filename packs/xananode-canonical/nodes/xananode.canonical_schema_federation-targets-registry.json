@@ -6,15 +6,15 @@
   "importance": 4,
   "summary": "The protocol registry of known substrate repositories, mounted substrate targets, and recommended federation entry points.",
   "relationships": [],
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/federation-targets.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/registry/federation-targets.json",
   "asset_path": "assets/raw/protocol/registry/federation-targets.json",
   "asset_role": "canonical_raw_source",
   "content_id": "sha256:d859aec5ab80bc7388b61c105bdc88465755e280652fd51c4bb9ea8165e66f38",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/federation-targets.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/registry/federation-targets.json",
     "method": "archive",
-    "content_id": "sha256:b91e7d8b531ac3a9905b9ba70335a791ea44f7212e93d987c3224e6cf32678fe",
+    "content_id": "sha256:ac24b0c407a462c91b8d4251793f8170858dacc23ff061e9c562564123564f03",
     "rights_status": "canonical-public",
     "tool": "@xananode/core"
   }

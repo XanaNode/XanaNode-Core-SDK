@@ -1,0 +1,25 @@
+{
+  "id": "xananode.canonical:media/relationship-type-consumes-projection-icon",
+  "title": "Consumes Relationship Projection Icon",
+  "type": "media",
+  "subtype": "projection_icon",
+  "media_type": "image",
+  "mime_type": "image/svg+xml",
+  "asset_path": "assets/projection/relationship-types/consumes.svg",
+  "asset_role": "relationship_type_projection_icon",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/consumes.svg",
+  "rights_status": "open-source",
+  "importance": 3,
+  "summary": "The canonical projection icon for the consumes relationship type.",
+  "relationships": [],
+  "content_id": "sha256:57d6e85cf48f3e60028d69aaf2bab15b04da06b1cf9f1af49aec3bdbe4f3c52b",
+  "source_snapshot": {
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/consumes.svg",
+    "method": "archive",
+    "content_id": "sha256:57d6e85cf48f3e60028d69aaf2bab15b04da06b1cf9f1af49aec3bdbe4f3c52b",
+    "rights_status": "open-source",
+    "tool": "@xananode/core"
+  },
+  "alt": "Consumes Relationship Projection Icon"
+}

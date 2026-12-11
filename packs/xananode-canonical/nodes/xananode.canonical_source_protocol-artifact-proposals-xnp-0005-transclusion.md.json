@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A XanaNode proposal covering XNP 0005 Transclusion.",
   "artifact_path": "proposals/XNP-0005-transclusion.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0005-transclusion.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0005-transclusion.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# XNP-0005: Transclusion\r\n\r\nStatus: Experimental\r\n\r\n## Summary\r\n\r\nDefines inclusion by reference rather than copying.\r\n\r\nThe initial interoperable form uses a `transcludes` relationship from a consuming node to a fragment node with a stable `tumbler` address.\r\n\r\n## Motivation\r\n\r\nXanaNode aims to support independently authored knowledge substrates that can later interoperate. This proposal records the design expectations for transclusion so implementations can converge without requiring centralized control.\r\n\r\n## Requirements\r\n\r\n- Must remain human-readable.\r\n- Must remain machine-interpretable.\r\n- Must preserve provenance.\r\n- Must avoid destructive merging.\r\n- Must allow independent substrate ownership.\r\n\r\n## Open Questions\r\n\r\n- What is the smallest useful implementation?\r\n- Which parts are required for compatibility?\r\n- Which parts should remain optional or experimental?\r\n",
   "asset_path": "assets/raw/protocol/proposals/XNP-0005-transclusion.md",
   "content_id": "sha256:398aa00de8a8e7b71ae9af6271f4c06d43c0546707b346c8ae299993e3f3e7a7",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0005-transclusion.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0005-transclusion.md",
     "method": "archive",
     "content_id": "sha256:398aa00de8a8e7b71ae9af6271f4c06d43c0546707b346c8ae299993e3f3e7a7",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# XNP-0005: Transclusion\r\n\r\nStatus: Experimental\r\n\r\n## Summary\r\n\r\nDefines inclusion by reference rather than copying.\r\n\r\nThe initial interoperable form uses a `transcludes` relationship from a consuming node to a fragment node with a stable `tumbler` address.\r\n\r\n## Motivation\r\n\r\nXanaNode aims to support independently authored knowledge substrates that can later interoperate. This proposal records the design expectations for transclusion so implementations can converge without requiring centralized control.\r\n\r\n## Requirements\r\n\r\n- Must remain human-readable.\r\n- Must remain machine-interpretable.\r\n- Must preserve provenance.\r\n- Must avoid destructive merging.\r\n- Must allow independent substrate ownership.\r\n\r\n## Open Questions\r\n\r\n- What is the smallest useful implementation?\r\n- Which parts are required for compatibility?\r\n- Which parts should remain optional or experimental?\r\n"
 }

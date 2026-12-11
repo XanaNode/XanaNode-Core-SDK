@@ -15,8 +15,10 @@
     "value": "federation-over-monopolies"
   },
   "content_id": "sha256:xananode-kernel-thought-fragment-0004",
-  "version_id": "sha256:xananode-kernel-thought-fragment-0004-v1",
+  "version_id": "sha256:xananode-kernel-thought-fragment-0004",
   "rights_status": "canonical-public",
-  "content": "Federation is the ecosystem layer. Linux did not become important because one company owned all computation. It mattered because many independent actors could build on a common base. XanaNode aims for the same pattern with independently authored substrates that can mount, compare, and merge without surrendering provenance, lineage, disagreement, or ownership.",
-  "relationships": []
+  "relationships": [],
+  "body": "Federation is the ecosystem layer. Linux did not become important because one company owned all computation. It mattered because many independent actors could build on a common base. XanaNode aims for the same pattern with independently authored substrates that can mount, compare, and merge without surrendering provenance, lineage, disagreement, or ownership.",
+  "legacy_version_id": "sha256:xananode-kernel-thought-fragment-0004-v1",
+  "metadata_correction": "Align metadata with the existing published versioned address; preserve the previous metadata value. No fragment body or address changed."
 }

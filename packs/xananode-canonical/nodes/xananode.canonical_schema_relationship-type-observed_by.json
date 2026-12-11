@@ -1,0 +1,21 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-observed_by",
+  "title": "Observed by",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 5,
+  "summary": "The source observation was made, witnessed, or recorded by the target person or agent.",
+  "version": "0.5.1",
+  "registry_type": "observed_by",
+  "registry_namespace": "xananode",
+  "category": "provenance",
+  "directionality": "asymmetric",
+  "inverse": "witness_of",
+  "color": "#06b6d4",
+  "inverse_color": "#67e8f9",
+  "line_style": "solid",
+  "inverse_line_style": "dashed",
+  "default_weight": 4,
+  "default_visibility": "primary",
+  "relationships": []
+}

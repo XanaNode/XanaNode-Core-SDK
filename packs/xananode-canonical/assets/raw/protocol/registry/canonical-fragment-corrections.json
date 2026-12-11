@@ -1,0 +1,40 @@
+{
+  "reviewed_at": "2026-12-09",
+  "corrections": [
+    {
+      "id": "xananode.canonical:fragment/relationships-preserve-knowledge-sentence",
+      "previous_version_id": "sha256:canonical-pack-v0-1-0-fragment-0001",
+      "version_id": "sha256:relationship-preservation-sentence",
+      "tumbler": "xananode.canonical:claim/relationships-preserve-knowledge@sha256:canonical-pack-v0-1-0#fragment/0001@sha256:relationship-preservation-sentence",
+      "reason": "Align metadata with the existing published versioned address; preserve the previous metadata value. No fragment body or address changed."
+    },
+    {
+      "id": "xananode.canonical:fragment/xananode-kernel-thought-0001",
+      "previous_version_id": "sha256:xananode-kernel-thought-fragment-0001-v1",
+      "version_id": "sha256:xananode-kernel-thought-fragment-0001",
+      "tumbler": "xananode.canonical:source/xananode-kernel-for-human-thought-draft@sha256:xananode-kernel-for-human-thought-draft-source-v1#fragment/0001@sha256:xananode-kernel-thought-fragment-0001",
+      "reason": "Align metadata with the existing published versioned address; preserve the previous metadata value. No fragment body or address changed."
+    },
+    {
+      "id": "xananode.canonical:fragment/xananode-kernel-thought-0002",
+      "previous_version_id": "sha256:xananode-kernel-thought-fragment-0002-v1",
+      "version_id": "sha256:xananode-kernel-thought-fragment-0002",
+      "tumbler": "xananode.canonical:source/xananode-kernel-for-human-thought-draft@sha256:xananode-kernel-for-human-thought-draft-source-v1#fragment/0002@sha256:xananode-kernel-thought-fragment-0002",
+      "reason": "Align metadata with the existing published versioned address; preserve the previous metadata value. No fragment body or address changed."
+    },
+    {
+      "id": "xananode.canonical:fragment/xananode-kernel-thought-0003",
+      "previous_version_id": "sha256:xananode-kernel-thought-fragment-0003-v1",
+      "version_id": "sha256:xananode-kernel-thought-fragment-0003",
+      "tumbler": "xananode.canonical:source/xananode-kernel-for-human-thought-draft@sha256:xananode-kernel-for-human-thought-draft-source-v1#fragment/0003@sha256:xananode-kernel-thought-fragment-0003",
+      "reason": "Align metadata with the existing published versioned address; preserve the previous metadata value. No fragment body or address changed."
+    },
+    {
+      "id": "xananode.canonical:fragment/xananode-kernel-thought-0004",
+      "previous_version_id": "sha256:xananode-kernel-thought-fragment-0004-v1",
+      "version_id": "sha256:xananode-kernel-thought-fragment-0004",
+      "tumbler": "xananode.canonical:source/xananode-kernel-for-human-thought-draft@sha256:xananode-kernel-for-human-thought-draft-source-v1#fragment/0004@sha256:xananode-kernel-thought-fragment-0004",
+      "reason": "Align metadata with the existing published versioned address; preserve the previous metadata value. No fragment body or address changed."
+    }
+  ]
+}

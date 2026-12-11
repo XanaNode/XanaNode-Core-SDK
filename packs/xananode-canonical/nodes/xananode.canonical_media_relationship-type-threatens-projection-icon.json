@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/threatens.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/threatens.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/threatens.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the threatens relationship type.",
   "relationships": [],
   "content_id": "sha256:3c523e1ab0dc63d7aa674869bd1fdb529fb14b1dd211874a600310ec20b17e82",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/threatens.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/threatens.svg",
     "method": "archive",
     "content_id": "sha256:3c523e1ab0dc63d7aa674869bd1fdb529fb14b1dd211874a600310ec20b17e82",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Threatens Relationship Projection Icon"
 }

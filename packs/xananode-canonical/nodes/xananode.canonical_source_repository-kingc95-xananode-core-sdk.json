@@ -5,8 +5,8 @@
   "subtype": "git_repository",
   "importance": 4,
   "summary": "Public Git repository for XanaNode Core SDK.",
-  "source_url": "https://github.com/kingc95/XanaNode-Core-SDK",
-  "repository": "kingc95/XanaNode-Core-SDK",
+  "source_url": "https://github.com/XanaNode/XanaNode-Core-SDK",
+  "repository": "XanaNode/XanaNode-Core-SDK",
   "rights_status": "external",
   "relationships": []
 }

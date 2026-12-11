@@ -5,6 +5,7 @@ export * from "./markdown.js";
 export * from "./fragments.js";
 export * from "./graph.js";
 export * from "./cleanup.js";
+export * from "./trash.js";
 export * from "./projection.js";
 export * from "./viewer-engine.js";
 export * from "./io.js";
@@ -16,3 +17,9 @@ export * from "./kinship.js";
 export * from "./build.js";
 export * from "./canonical-pack.js";
 export * from "./init.js";
+export * from "./tiddlywiki.js";
+export * from "./query.js";
+
+export * from "./preservation.js";
+export * from "./source-archive.js";
+export * from "./retrieval.js";

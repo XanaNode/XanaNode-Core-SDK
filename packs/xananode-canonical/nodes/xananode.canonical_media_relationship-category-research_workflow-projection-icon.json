@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/research_workflow.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/research_workflow.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/research_workflow.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the research_workflow relationship category.",
   "relationships": [],
   "content_id": "sha256:d87f0cf0457e32b99c9a692191e4aa027e4c6d5da6e8b26af2885fab8ece44ed",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/research_workflow.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/research_workflow.svg",
     "method": "archive",
     "content_id": "sha256:d87f0cf0457e32b99c9a692191e4aa027e4c6d5da6e8b26af2885fab8ece44ed",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "research workflow Relationship Category Projection Icon"
 }

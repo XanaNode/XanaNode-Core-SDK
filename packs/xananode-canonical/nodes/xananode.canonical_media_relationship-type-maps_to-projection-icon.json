@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/maps_to.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/maps_to.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/maps_to.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the maps_to relationship type.",
   "relationships": [],
   "content_id": "sha256:fec744d35d05d8000f2a67b2fa86bfb57ee7c6851d5ae221c5935b5942ff7e0b",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/maps_to.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/maps_to.svg",
     "method": "archive",
     "content_id": "sha256:fec744d35d05d8000f2a67b2fa86bfb57ee7c6851d5ae221c5935b5942ff7e0b",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Maps to Relationship Projection Icon"
 }

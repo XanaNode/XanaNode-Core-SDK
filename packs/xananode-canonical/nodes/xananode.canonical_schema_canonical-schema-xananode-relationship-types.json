@@ -9,16 +9,16 @@
   "version": "0.5.1",
   "schema_path": "../schemas/xananode-relationship-types.schema.v0.5.0.json",
   "artifact_path": "../schemas/xananode-relationship-types.v0.5.0.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-relationship-types.schema.v0.5.0.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-relationship-types.schema.v0.5.0.json",
   "relationships": [],
   "asset_path": "assets/raw/protocol/schemas/xananode-relationship-types.schema.v0.5.0.json",
   "asset_role": "canonical_raw_source",
   "content_id": "sha256:32aa53969c9cc55a7f258202c9910e7639bafb4a114abb93e2ca67e8b556c3c3",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-relationship-types.schema.v0.5.0.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-relationship-types.schema.v0.5.0.json",
     "method": "archive",
-    "content_id": "sha256:05cca697d1cc06aa94c11fce8b0237e051ca4416e3f31eebf32a473e5e5e150d",
+    "content_id": "sha256:e306dfe0a4568df19967595de0d2fe494fd33c85d67e7c0b79cbc2d788c15636",
     "rights_status": "canonical-public",
     "tool": "@xananode/core"
   }

@@ -5,8 +5,8 @@
   "subtype": "git_repository",
   "importance": 4,
   "summary": "Public Git repository for XanaNode Workspace.",
-  "source_url": "https://github.com/kingc95/XanaNode-Workspace",
-  "repository": "kingc95/XanaNode-Workspace",
+  "source_url": "https://github.com/XanaNode/XanaNode-Workspace",
+  "repository": "XanaNode/XanaNode-Workspace",
   "rights_status": "external",
   "relationships": []
 }

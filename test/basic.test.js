@@ -3,7 +3,70 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
-import { advanceViewerPlaybackState, analyzeSubstrateIntake, analyzeTextIntake, buildBundledCanonicalPack, buildGraphProjection, buildHopNeighborhood, buildSearchPlan, buildSubstrate, buildViewerGraphModel, buildViewerSearchState, createProjectionRegistry, createViewerTourSession, describeViewerGraphDensity, getViewerTimedDwellMs, getViewerTrailNodeIds, loadSubstratePack, normalizePackReference, pickNextViewerTourNode, rememberViewerTourVisit, relationshipsFromProjectionNodes, selectViewerLabeledNodes, writeCanonicalPack, writeSubstrateArtifacts } from "../src/index.js";
+import { advanceViewerPlaybackSession, advanceViewerPlaybackState, analyzeSubstrateIntake, analyzeTextIntake, applyViewerPlaybackBranchChoice, applyViewerPlaybackSelection, buildBundledCanonicalPack, buildGraphProjection, buildHopNeighborhood, buildSearchPlan, buildSubstrate, buildViewerGraphModel, buildViewerSearchState, closeViewerPathExplorer, closeViewerTrailPlaybackSession, createProjectionRegistry, createViewerPathState, createViewerPlaybackSession, createViewerPlaybackSessionForNode, createViewerTourSession, describeViewerGraphDensity, executeViewerPathQuery, getViewerTimedDwellMs, getViewerTrailNodeIds, importTiddlyWikiArtifacts, inferViewerRelationshipDirectionality, jumpViewerPlaybackSession, jumpViewerTrailPlayback, loadSubstratePack, normalizePackReference, openViewerPathExplorer, pickNextViewerTourNode, rememberViewerTourVisit, relationshipsFromProjectionNodes, resolveViewerTrailPlaybackNode, selectViewerLabeledNodes, setViewerPathAllowReverse, setViewerPathEndpointFromFocus, setViewerPathMaxDepth, setViewerTrailPlayback, startViewerPlaybackSessionForNode, stopViewerPlaybackSession, swapViewerPathEndpoints, toggleViewerTrailPlaybackSession, updateViewerPathField, writeCanonicalPack, writeSubstrateArtifacts, writeTiddlyWikiArtifacts } from "../src/index.js";
+import { buildSharedViewerGraphScene } from "../src/viewer-graph.js";
+import { extractFencedCodeBlocks } from "../src/markdown.js";
+import { buildTiddlyWikiTiddlers } from "../src/tiddlywiki.js";
+
+test("extracts literal fenced Markdown code blocks from any node body", () => {
+  const body = "Explanation.\n\n```detect-it-script\nint Net::getStatus();\n```\n\nMore prose.";
+  assert.deepEqual(extractFencedCodeBlocks(body), [{
+    language: "detect-it-script",
+    code: "int Net::getStatus();",
+    start: 14,
+    end: 59
+  }]);
+});
+
+test("loads portable node files that use canonical protocol_id", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "xananode-protocol-id-pack-"));
+  try {
+    fs.mkdirSync(path.join(root, "nodes"));
+    fs.writeFileSync(path.join(root, "nodes", "sample.json"), JSON.stringify({
+      protocol_id: "test:code/sample",
+      title: "Sample",
+      type: "code"
+    }));
+    const pack = loadSubstratePack(root);
+    assert.equal(pack.nodes.length, 1);
+    assert.equal(pack.nodes[0].id, "test:code/sample");
+    assert.equal(pack.nodes[0].protocol_id, "test:code/sample");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("exports directory substrate bodies and node-owned relationships to TiddlyWiki", async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "xananode-tiddly-directory-"));
+  const output = path.join(root, "export");
+  try {
+    fs.mkdirSync(path.join(root, "nodes"));
+    fs.writeFileSync(path.join(root, "substrate.json"), JSON.stringify({ namespace: "test", repository: { type: "git", url: "local", default_branch: "main" } }));
+    fs.writeFileSync(path.join(root, "nodes", "first.json"), JSON.stringify({
+      title: "First", type: "concept", protocol_id: "test:concept/first", body: "Body text", relationships: [{ type: "related_to", target: "test:concept/second" }]
+    }));
+    fs.writeFileSync(path.join(root, "nodes", "second.json"), JSON.stringify({ title: "Second", type: "concept", protocol_id: "test:concept/second" }));
+    const result = await writeTiddlyWikiArtifacts(root, output);
+    const first = result.tiddlers.find((tiddler) => tiddler.title === "First");
+    assert.match(first.text, /Body text/);
+    assert.match(first.text, /Outgoing Relationships/);
+    assert.ok(result.tiddlers.some((tiddler) => tiddler["xananode-record-kind"] === "relationship"));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("uses signature titles for overloaded code symbols", () => {
+  const projection = buildTiddlyWikiTiddlers({ nodes: [
+    { id: "test:code/first", title: "Net::draw_text", type: "code", signature: "void draw_text(Image&in, string&in);" },
+    { id: "test:code/second", title: "Net::draw_text", type: "code", signature: "void draw_text(string&in);" }
+  ] });
+  const titles = projection.tiddlers.filter((tiddler) => tiddler["xananode-record-kind"] === "node").map((tiddler) => tiddler.title);
+  assert.deepEqual(titles, [
+    "Net::draw_text - void draw_text(Image&in, string&in)",
+    "Net::draw_text - void draw_text(string&in)"
+  ]);
+});
 
 test("builds bundled example substrate", async () => {
   const root = path.resolve("templates/basic");
@@ -175,6 +238,34 @@ test("fans parallel relationships into separate projection lanes", () => {
   assert.notEqual(projection.edges[0].parallelEdgeLane, projection.edges[1].parallelEdgeLane);
 });
 
+test("shared viewer graph scene is deterministic across shell input order", () => {
+  const nodes = [
+    { id: "center", title: "Center", type: "concept" },
+    { id: "person-a", title: "Person A", type: "person" },
+    { id: "source-b", title: "Source B", type: "source" },
+    { id: "publication-c", title: "Publication C", type: "publication" }
+  ];
+  const relationships = [
+    { source: "center", target: "source-b", type: "evidence_for" },
+    { source: "center", target: "person-a", type: "had_participant" },
+    { source: "center", target: "publication-c", type: "continues_to" },
+    { source: "publication-c", target: "source-b", type: "documents" }
+  ];
+
+  const first = buildSharedViewerGraphScene(nodes, relationships, {
+    focusId: "center",
+    maxDepth: 2,
+    exhaustive: true
+  });
+  const second = buildSharedViewerGraphScene([...nodes].reverse(), [...relationships].reverse(), {
+    focusId: "center",
+    maxDepth: 2,
+    exhaustive: true
+  });
+
+  assert.deepEqual(summarizeSharedViewerScene(first), summarizeSharedViewerScene(second));
+});
+
 test("hop neighborhoods include neighbors of direct neighbors at depth two", () => {
   const nodes = [
     { id: "start", title: "Start", type: "trail" },
@@ -215,6 +306,77 @@ test("viewer search plans strip conversational lead-ins", () => {
   assert.equal(plan.raw, "Who is Vannevar Bush and why does he matter?");
   assert.equal(plan.normalized, "vannevar bush matter");
   assert.deepEqual(plan.tokens, ["vannevar", "bush", "matter"]);
+});
+
+test("viewer path helpers keep explorer state consistent across wrappers", () => {
+  let pathState = createViewerPathState();
+  pathState = openViewerPathExplorer(pathState, "example:trail/start-here", { preferSource: true });
+  assert.equal(pathState.active, true);
+  assert.equal(pathState.sourceQuery, "example:trail/start-here");
+  assert.equal(pathState.summary, "");
+
+  pathState = updateViewerPathField(pathState, "targetQuery", "example:question/how-to-make-a-campfire");
+  assert.equal(pathState.targetQuery, "example:question/how-to-make-a-campfire");
+
+  pathState = setViewerPathEndpointFromFocus(pathState, "target", "example:response/campfire-basic-answer");
+  assert.equal(pathState.targetQuery, "example:response/campfire-basic-answer");
+
+  pathState = swapViewerPathEndpoints(pathState);
+  assert.equal(pathState.sourceQuery, "example:response/campfire-basic-answer");
+  assert.equal(pathState.targetQuery, "example:trail/start-here");
+
+  pathState = setViewerPathAllowReverse(pathState, false);
+  assert.equal(pathState.allowReverse, false);
+
+  pathState = setViewerPathMaxDepth(pathState, 99, { maxDepth: 24, fallbackDepth: 6 });
+  assert.equal(pathState.maxDepth, 24);
+
+  pathState = closeViewerPathExplorer(pathState);
+  assert.equal(pathState.active, false);
+  assert.deepEqual(pathState.results, []);
+});
+
+test("viewer playback session helpers standardize start, pause, and close behavior", () => {
+  const trailNode = {
+    id: "trail/start-here",
+    type: "trail",
+    trail_nodes: ["node/a", "node/b", "node/c"]
+  };
+
+  const started = startViewerPlaybackSessionForNode(trailNode, [trailNode], {
+    focusId: "trail/start-here",
+    normalizeId: (value) => String(value || "").trim(),
+    playback: true,
+    tourActive: true
+  });
+
+  assert.equal(started.tourActive, true);
+  assert.equal(started.tourIndex, 0);
+  assert.deepEqual(started.tourVisited, ["trail/start-here"]);
+  assert.deepEqual(started.tourRecent, ["trail/start-here"]);
+  assert.equal(started.activeTrail?.playback, true);
+
+  const paused = toggleViewerTrailPlaybackSession(started);
+  assert.equal(paused.activeTrail?.playback, false);
+
+  const resumed = toggleViewerTrailPlaybackSession(paused);
+  assert.equal(resumed.activeTrail?.playback, true);
+
+  const trailClosed = closeViewerTrailPlaybackSession(resumed);
+  assert.equal(trailClosed.activeTrail, null);
+  assert.equal(trailClosed.tourActive, true);
+
+  const fullyStopped = closeViewerTrailPlaybackSession(resumed, { stopTour: true });
+  assert.equal(fullyStopped.activeTrail, null);
+  assert.equal(fullyStopped.tourActive, false);
+  assert.deepEqual(fullyStopped.tourVisited, []);
+});
+
+test("viewer relationship directionality infers sane defaults from inverse data", () => {
+  assert.equal(inferViewerRelationshipDirectionality({ type: "supports", inverse: "supported_by" }), "asymmetric");
+  assert.equal(inferViewerRelationshipDirectionality({ type: "spouse_of", inverse: "spouse_of" }), "bidirectional");
+  assert.equal(inferViewerRelationshipDirectionality({ type: "follows" }), "unidirectional");
+  assert.equal(inferViewerRelationshipDirectionality({ type: "friend_of", directionality: "asymmetric" }), "asymmetric");
 });
 
 test("viewer graph model applies shared subtype and relationship filters", () => {
@@ -290,6 +452,32 @@ test("viewer search state reports pending and live matches", () => {
   assert.match(ready.meta, /match/i);
 });
 
+test("viewer path helpers share query defaults and summaries", () => {
+  const nodes = [
+    { id: "x:person/douglas-adams", title: "Douglas Adams", type: "person" },
+    { id: "x:publication/hyperland", title: "Hyperland", type: "publication" },
+    { id: "x:concept/xananode", title: "XanaNode", type: "concept" }
+  ];
+  const edges = [
+    { source: "x:person/douglas-adams", target: "x:publication/hyperland", type: "authored" },
+    { source: "x:publication/hyperland", target: "x:concept/xananode", type: "influenced" }
+  ];
+
+  const pathState = createViewerPathState({
+    sourceQuery: "Douglas Adams",
+    targetQuery: "XanaNode",
+    maxDepth: 4,
+    maxPaths: 3
+  });
+  const result = executeViewerPathQuery(pathState, nodes, edges);
+
+  assert.equal(result.sourceNode.id, "x:person/douglas-adams");
+  assert.equal(result.targetNode.id, "x:concept/xananode");
+  assert.equal(result.results.length, 1);
+  assert.match(result.summary, /within 4 hops/i);
+  assert.equal(result.pathState.results.length, 1);
+});
+
 test("viewer playback helpers keep tour visit state and advance trail playback", () => {
   const trailNode = {
     id: "x:trail/start-here",
@@ -323,6 +511,103 @@ test("viewer playback helpers keep tour visit state and advance trail playback",
   assert.equal(advance.nextId, "x:concept/one");
 });
 
+test("viewer playback session helpers share trail stepping and stop behavior", () => {
+  const session = createViewerPlaybackSession({
+    focusId: "x:trail/start-here",
+    trailNode: {
+      id: "x:trail/start-here",
+      type: "trail",
+      nodes: ["x:concept/one", "x:concept/two", "x:concept/three"]
+    },
+    tourActive: true
+  });
+
+  const stepped = advanceViewerPlaybackSession(session, {
+    focusId: "x:trail/start-here",
+    nodes: [],
+    normalizeId: (value) => String(value || "").trim()
+  });
+  assert.equal(stepped.kind, "node");
+  assert.equal(stepped.nextId, "x:concept/one");
+
+  const visited = applyViewerPlaybackSelection(stepped.session, "x:trail/start-here", {
+    nextId: stepped.nextId,
+    visibleCount: 12
+  });
+  assert.equal(visited.previousFocusId, "x:trail/start-here");
+  assert.equal(visited.tourRecent.at(-1), "x:concept/one");
+
+  const jumpedTrail = jumpViewerTrailPlayback(visited.activeTrail, "x:concept/three", { playback: true });
+  assert.equal(jumpedTrail.index, 3);
+  assert.equal(jumpedTrail.playback, true);
+
+  const stopped = stopViewerPlaybackSession({ ...visited, activeTrail: jumpedTrail }, {
+    stopTour: true,
+    stopTrail: true
+  });
+  assert.equal(stopped.tourActive, false);
+  assert.equal(stopped.activeTrail, null);
+  assert.deepEqual(stopped.tourVisited, []);
+});
+
+test("viewer playback helpers resolve trail context from a member node and keep branch state in one session object", () => {
+  const allNodes = [
+    {
+      id: "x:trail/start-here",
+      type: "trail",
+      nodes: ["x:concept/one", "x:concept/two"],
+      branches: [
+        {
+          after: "x:concept/one",
+          prompt: "Pick the next branch",
+          choices: [
+            { label: "Deep path", nodes: ["x:concept/three", "x:concept/four"] }
+          ]
+        }
+      ]
+    },
+    { id: "x:concept/one", type: "concept" },
+    { id: "x:concept/two", type: "concept" }
+  ];
+
+  const memberNode = allNodes[1];
+  const trailNode = resolveViewerTrailPlaybackNode(memberNode, allNodes);
+  assert.equal(trailNode?.id, "x:trail/start-here");
+
+  const session = createViewerPlaybackSessionForNode(memberNode, allNodes, {
+    normalizeId: (value) => String(value || "").trim()
+  });
+  assert.equal(session.activeTrail?.trailId, "x:trail/start-here");
+
+  const resumed = setViewerTrailPlayback(session, true);
+  assert.equal(resumed.activeTrail?.playback, true);
+
+  const jumped = jumpViewerPlaybackSession({
+    ...resumed,
+    trailBranchPrompt: {
+      after: "x:concept/one",
+      choices: [{ label: "Deep path", nodes: ["x:concept/three", "x:concept/four"] }]
+    }
+  }, "x:concept/two", { playback: true });
+  assert.equal(jumped.activeTrail?.index, 2);
+  assert.equal(jumped.trailBranchPrompt, null);
+
+  const branched = applyViewerPlaybackBranchChoice({
+    ...resumed,
+    trailBranchPrompt: {
+      after: "x:concept/one",
+      choices: [{ label: "Deep path", nodes: ["x:concept/three", "x:concept/four"] }]
+    }
+  }, {
+    label: "Deep path",
+    nodes: ["x:concept/three", "x:concept/four"]
+  }, {
+    normalizeId: (value) => String(value || "").trim()
+  });
+  assert.deepEqual(branched.activeTrail?.nodes, ["x:concept/three", "x:concept/four"]);
+  assert.equal(branched.trailBranchPrompt, null);
+});
+
 test("viewer density helpers mark dense graphs and preserve useful labels", () => {
   const graph = {
     nodes: [
@@ -345,6 +630,329 @@ test("viewer density helpers mark dense graphs and preserve useful labels", () =
   assert.ok(visibleLabels.has("focus"));
   assert.ok(visibleLabels.has("near-a") || visibleLabels.has("near-b"));
   assert.equal(visibleLabels.has("far"), false);
+});
+
+test("round-trips a basic substrate through TiddlyWiki export back into an authored substrate", async () => {
+  const sourceRoot = path.resolve("templates/basic");
+  const exportDir = fs.mkdtempSync(path.join(os.tmpdir(), "xananode-tiddly-export-"));
+  const importDir = fs.mkdtempSync(path.join(os.tmpdir(), "xananode-tiddly-import-"));
+  try {
+    const exported = await writeTiddlyWikiArtifacts(sourceRoot, exportDir, { inputMode: "authored" });
+    const imported = await importTiddlyWikiArtifacts(exported.outputFile, importDir, {
+      name: "Imported Basic",
+      namespace: "imported.basic"
+    });
+
+    assert.ok(fs.existsSync(path.join(imported.rootDir, "substrate.json")));
+    assert.ok(fs.existsSync(path.join(imported.rootDir, "content", "nodes", "tiddlywiki-import")));
+
+    const rebuilt = await buildSubstrate(imported.rootDir);
+    assert.equal(rebuilt.manifest.namespace, "imported.basic");
+    assert.equal(rebuilt.protocolNodes.filter((node) => node.title === "Start Here").length, 1);
+    assert.ok(rebuilt.protocolNodes.some((node) => node.title === "How do you make a campfire?"));
+    assert.ok(rebuilt.relationships.some((relationship) => relationship.type === "raised_by"));
+  } finally {
+    fs.rmSync(exportDir, { recursive: true, force: true });
+    fs.rmSync(importDir, { recursive: true, force: true });
+  }
+});
+
+test("TiddlyWiki export includes native trail setup and primary media fields", () => {
+  const projection = buildTiddlyWikiTiddlers({
+    manifest: { name: "Trail Cards", namespace: "trail.cards" },
+    protocolNodes: [
+      {
+        id: "trail.cards:trail/card-order",
+        protocol_id: "trail.cards:trail/card-order",
+        title: "Card Order",
+        type: "trail",
+        nodes: [
+          "trail.cards:item/card-001",
+          "trail.cards:item/autographed-card-card-001"
+        ]
+      },
+      {
+        id: "trail.cards:item/card-001",
+        protocol_id: "trail.cards:item/card-001",
+        title: "001 - Base",
+        type: "item",
+        front_media_id: "trail.cards:media/card-001-front",
+        back_media_id: "trail.cards:media/card-001-back"
+      },
+      {
+        id: "trail.cards:item/autographed-card-card-001",
+        protocol_id: "trail.cards:item/autographed-card-card-001",
+        title: "Autographed Card - Card #1",
+        type: "item",
+        autograph_signer: "Douglas Adams",
+        tags: ["card-type:autograph-card", "subset:autograph-cards"],
+        body: [
+          "## Discovery",
+          "",
+          "Found by **Collector One**.",
+          "",
+          "[Source](https://example.com/card)",
+          "",
+          "```",
+          "Signed back text",
+          "```"
+        ].join("\n"),
+        front_media_id: "trail.cards:media/card-001-front",
+        back_media_id: "trail.cards:media/autographed-card-card-1-back"
+      },
+      {
+        id: "trail.cards:media/card-001-front",
+        protocol_id: "trail.cards:media/card-001-front",
+        title: "001 - Base front",
+        type: "media",
+        mime_type: "image/jpeg",
+        asset_path: "missing-front.jpg"
+      },
+      {
+        id: "trail.cards:media/card-001-back",
+        protocol_id: "trail.cards:media/card-001-back",
+        title: "001 - Base back",
+        type: "media",
+        mime_type: "image/jpeg",
+        asset_path: "missing-back.jpg"
+      },
+      {
+        id: "trail.cards:media/autographed-card-card-1-back",
+        protocol_id: "trail.cards:media/autographed-card-card-1-back",
+        title: "Autographed Card - Card #1 back",
+        type: "media",
+        mime_type: "image/jpeg",
+        asset_path: "missing-signed-back.jpg"
+      }
+    ],
+    relationships: [
+      {
+        id: "trail.cards:rel/signed-primary",
+        source: "trail.cards:item/autographed-card-card-001",
+        target: "trail.cards:media/autographed-card-card-1-back",
+        type: "has_primary_media"
+      },
+      {
+        id: "trail.cards:rel/signed-front",
+        source: "trail.cards:item/autographed-card-card-001",
+        target: "trail.cards:media/card-001-front",
+        type: "contains"
+      },
+      {
+        id: "trail.cards:rel/signed-back",
+        source: "trail.cards:item/autographed-card-card-001",
+        target: "trail.cards:media/autographed-card-card-1-back",
+        type: "contains"
+      }
+    ]
+  });
+
+  const tiddlersByTitle = new Map(projection.tiddlers.map((tiddler) => [tiddler.title, tiddler]));
+  assert.ok(tiddlersByTitle.has("$:/DefaultTiddlers"));
+  assert.ok(tiddlersByTitle.has("$:/StoryList"));
+  assert.ok(!tiddlersByTitle.has("$:/xananode/ui/ViewTemplate/TrailNavigation"));
+  assert.ok(tiddlersByTitle.has("XanaNode Trail Previous Button"));
+  assert.ok(tiddlersByTitle.has("XanaNode Trail Next Button"));
+  assert.ok(tiddlersByTitle.has("$:/config/ViewToolbarButtons/Visibility/XanaNode Trail Previous Button"));
+  assert.ok(tiddlersByTitle.has("$:/config/ViewToolbarButtons/Visibility/XanaNode Trail Next Button"));
+  assert.ok(tiddlersByTitle.has("$:/xananode/ui/Stylesheet"));
+  assert.equal(tiddlersByTitle.get("XanaNode Trail Previous Button").condition, "[<currentTiddler>has[xananode-trail-previous]]");
+  assert.equal(tiddlersByTitle.get("XanaNode Trail Next Button").condition, "[<currentTiddler>has[xananode-trail-next]]");
+
+  const trail = tiddlersByTitle.get("Card Order");
+  assert.deepEqual(trail.list, ["001 - Base", "Autographed Card - Card #1"]);
+  assert.ok(trail.tags.includes("XanaNode Trail"));
+  assert.match(trail.text, /# \[\[001 - Base\]\]/);
+  assert.match(trail.text, /# \[\[Autographed Card - Card #1\]\]/);
+
+  const base = tiddlersByTitle.get("001 - Base");
+  assert.match(base["xananode-trail-navigation"], /\[\[Next >\|Autographed Card - Card #1\]\]/);
+  assert.match(base.text, /! Trails/);
+  assert.doesNotMatch(base.text, /Trail Navigation/);
+  assert.equal(base["xananode-trail-current"], "Card Order");
+  assert.equal(base["xananode-trail-next"], "Autographed Card - Card #1");
+
+  const signed = tiddlersByTitle.get("Autographed Card - Card #1");
+  assert.equal(signed["xananode-primary-media"], "Asset: Autographed Card - Card #1 back");
+  assert.equal(signed["xananode-trail-previous"], "001 - Base");
+  assert.match(signed.text, /!! Discovery/);
+  assert.match(signed.text, /Found by ''Collector One''\./);
+  assert.match(signed.text, /\[ext\[Source\|https:\/\/example\.com\/card\]\]/);
+  assert.match(signed.text, /<pre><code>Signed back text<\/code><\/pre>/);
+  assert.doesNotMatch(signed.text, /\*\*Collector One\*\*/);
+  assert.ok(signed.tags.includes("card-type:autograph-card"));
+  assert.ok(signed.tags.includes("subset:autograph-cards"));
+  assert.ok(signed.text.indexOf("[img width=640 [Asset: Autographed Card - Card #1 back]]") < signed.text.indexOf("[img width=640 [Asset: 001 - Base front]]"));
+});
+
+test("authored primary media suppresses default front-media derivation", async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "xananode-authored-primary-"));
+  try {
+    fs.writeFileSync(path.join(root, "substrate.json"), JSON.stringify({
+      name: "Authored Primary",
+      namespace: "authored.primary",
+      repository: { type: "git", url: "local", default_branch: "main" }
+    }, null, 2));
+    fs.mkdirSync(path.join(root, "nodes", "item", "artifact"), { recursive: true });
+    fs.mkdirSync(path.join(root, "nodes", "media"), { recursive: true });
+    fs.writeFileSync(path.join(root, "nodes", "item", "artifact", "signed.json"), JSON.stringify({
+      title: "Signed Card",
+      type: "item",
+      subtype: "artifact",
+      protocol_id: "authored.primary:item/signed",
+      front_media_id: "authored.primary:media/front",
+      back_media_id: "authored.primary:media/signed-back",
+      relationships: [
+        { type: "has_primary_media", target: "authored.primary:media/signed-back" }
+      ]
+    }, null, 2));
+    fs.writeFileSync(path.join(root, "nodes", "media", "front.json"), JSON.stringify({
+      title: "Front",
+      type: "media",
+      protocol_id: "authored.primary:media/front"
+    }, null, 2));
+    fs.writeFileSync(path.join(root, "nodes", "media", "signed-back.json"), JSON.stringify({
+      title: "Signed Back",
+      type: "media",
+      protocol_id: "authored.primary:media/signed-back"
+    }, null, 2));
+
+    const built = await buildSubstrate(root);
+    const signed = built.protocolNodes.find((node) => node.id === "authored.primary:item/signed");
+    const primaryTargets = (signed?.relationships || [])
+      .filter((relationship) => relationship.type === "has_primary_media")
+      .map((relationship) => relationship.target);
+    assert.deepEqual(primaryTargets, ["authored.primary:media/signed-back"]);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("signed variants inherit base-card non-media relationships", async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "xananode-signed-base-links-"));
+  try {
+    fs.writeFileSync(path.join(root, "substrate.json"), JSON.stringify({
+      name: "Signed Base Links",
+      namespace: "signed.links",
+      repository: { type: "git", url: "local", default_branch: "main" }
+    }, null, 2));
+    fs.mkdirSync(path.join(root, "nodes", "item", "artifact"), { recursive: true });
+    fs.writeFileSync(path.join(root, "nodes", "item", "artifact", "base.json"), JSON.stringify({
+      title: "Base Card",
+      type: "item",
+      subtype: "artifact",
+      protocol_id: "signed.links:item/base",
+      relationships: [
+        { type: "related_to", target: "signed.links:item/character" },
+        { type: "has_primary_media", target: "signed.links:media/front" }
+      ]
+    }, null, 2));
+    fs.writeFileSync(path.join(root, "nodes", "item", "artifact", "signed.json"), JSON.stringify({
+      title: "Signed Card",
+      type: "item",
+      subtype: "artifact",
+      protocol_id: "signed.links:item/signed",
+      autograph_signer: "Douglas Adams",
+      base_card_id: "signed.links:item/base",
+      relationships: [
+        { type: "has_primary_media", target: "signed.links:media/signed-back" }
+      ]
+    }, null, 2));
+    fs.writeFileSync(path.join(root, "nodes", "item", "artifact", "character.json"), JSON.stringify({
+      title: "Character",
+      type: "item",
+      subtype: "artifact",
+      protocol_id: "signed.links:item/character"
+    }, null, 2));
+
+    const built = await buildSubstrate(root);
+    const signed = built.protocolNodes.find((node) => node.id === "signed.links:item/signed");
+    assert.ok((signed?.relationships || []).some((relationship) => (
+      relationship.type === "related_to" &&
+      relationship.target === "signed.links:item/character"
+    )));
+    assert.equal((signed?.relationships || []).filter((relationship) => relationship.type === "has_primary_media").length, 1);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("imports TiddlyWiki tiddlers with richer type inference and wiki-link carry-over", async () => {
+  const sourceFile = path.join(os.tmpdir(), `xananode-tiddly-${Date.now()}.json`);
+  const importDir = fs.mkdtempSync(path.join(os.tmpdir(), "xananode-tiddly-rich-import-"));
+  try {
+    fs.writeFileSync(sourceFile, JSON.stringify([
+      {
+        title: "Douglas Adams",
+        type: "text/vnd.tiddlywiki",
+        tags: ["people", "author"],
+        text: [
+          "Douglas was just zis guy, you know?",
+          "",
+          "The author of [[The Hitchhiker's Guide to the Galaxy]], and a founder of [[The Digital Village]].",
+          "",
+          "His site: https://douglasadams.com/",
+          "",
+          "He was a BIG fan of the [[Apple Macintosh]]."
+        ].join("\n")
+      },
+      {
+        title: "The Hitchhiker's Guide to the Galaxy",
+        type: "text/vnd.tiddlywiki",
+        tags: ["book", "publication"],
+        text: "A landmark comic science-fiction work."
+      },
+      {
+        title: "The Digital Village",
+        type: "text/vnd.tiddlywiki",
+        tags: ["organization", "company"],
+        text: "A digital media company."
+      },
+      {
+        title: "Apple Macintosh",
+        type: "text/vnd.tiddlywiki",
+        tags: ["technology", "computer"],
+        text: "A personal computer platform."
+      }
+    ], null, 2));
+
+    await importTiddlyWikiArtifacts(sourceFile, importDir, {
+      name: "Imported Douglas Wiki",
+      namespace: "imported.douglas"
+    });
+
+    const rebuilt = await buildSubstrate(importDir);
+    const douglas = rebuilt.protocolNodes.find((node) => node.title === "Douglas Adams");
+    const hitchhikers = rebuilt.protocolNodes.find((node) => node.title === "The Hitchhiker's Guide to the Galaxy");
+    const digitalVillage = rebuilt.protocolNodes.find((node) => node.title === "The Digital Village");
+    const macintosh = rebuilt.protocolNodes.find((node) => node.title === "Apple Macintosh");
+
+    assert.equal(douglas?.type, "person");
+    assert.ok((douglas?.subtypes || []).includes("writer"));
+    assert.ok(Array.isArray(douglas?.external_urls));
+    assert.ok(douglas.external_urls.includes("https://douglasadams.com/"));
+    assert.equal(hitchhikers?.type, "publication");
+    assert.equal(digitalVillage?.type, "organization");
+    assert.equal(macintosh?.type, "technology");
+    assert.ok(rebuilt.relationships.some((relationship) => (
+      relationship.source === douglas.id &&
+      relationship.target === hitchhikers.id &&
+      relationship.type === "mentions"
+    )));
+    assert.ok(rebuilt.relationships.some((relationship) => (
+      relationship.source === douglas.id &&
+      relationship.target === digitalVillage.id &&
+      relationship.type === "mentions"
+    )));
+    assert.ok(rebuilt.relationships.some((relationship) => (
+      relationship.source === douglas.id &&
+      relationship.target === macintosh.id &&
+      relationship.type === "mentions"
+    )));
+  } finally {
+    fs.rmSync(sourceFile, { force: true });
+    fs.rmSync(importDir, { recursive: true, force: true });
+  }
 });
 
 test("bundles the current protocol schema inventory", () => {
@@ -986,14 +1594,46 @@ test("writes bundled canonical pack with raw protocol snapshots and duplicate re
     assert.ok(nodes.some((node) => (
       node.id === "xananode.canonical:source/protocol-artifact-readme.md" &&
       node.asset_path === "assets/raw/protocol/README.md" &&
-      String(node.content || "").includes("XanaNode")
+      String(node.body || "").includes("XanaNode")
     )));
     assert.ok(nodes.some((node) => (
       node.id === "xananode.canonical:source/protocol-artifact-specs-substrates.md" &&
       node.asset_path === "assets/raw/protocol/specs/substrates.md" &&
-      String(node.content || "").includes("substrate")
+      String(node.body || "").includes("substrate")
     )));
   } finally {
     fs.rmSync(out, { recursive: true, force: true });
   }
 });
+
+function summarizeSharedViewerScene(scene = {}) {
+  const graph = scene.graph || {};
+  return {
+    viewport: roundViewport(scene.viewport),
+    nodes: (graph.nodes || []).map((node) => ({
+      id: node.id,
+      x: roundCoord(node.x),
+      y: roundCoord(node.y),
+      type: node.type,
+      hop: node.hop
+    })),
+    edges: (graph.edges || []).map((edge) => ({
+      source: edge.source?.id || edge.source,
+      target: edge.target?.id || edge.target,
+      type: edge.type,
+      lane: edge.parallelEdgeLane ?? edge.lane ?? 0
+    }))
+  };
+}
+
+function roundViewport(viewport = {}) {
+  return {
+    x: roundCoord(viewport.x),
+    y: roundCoord(viewport.y),
+    scale: roundCoord(viewport.scale)
+  };
+}
+
+function roundCoord(value) {
+  return Math.round(Number(value || 0) * 1000) / 1000;
+}

@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/falsifies.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/falsifies.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/falsifies.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the falsifies relationship type.",
   "relationships": [],
   "content_id": "sha256:fcf8a4443382c07cac155cf57c97c6ecd8436d7e14682ac86ccc1fc1fc20d52b",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/falsifies.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/falsifies.svg",
     "method": "archive",
     "content_id": "sha256:fcf8a4443382c07cac155cf57c97c6ecd8436d7e14682ac86ccc1fc1fc20d52b",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Falsifies Relationship Projection Icon"
 }

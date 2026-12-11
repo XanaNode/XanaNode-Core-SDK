@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/schema_mapping.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/schema_mapping.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/schema_mapping.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the schema_mapping relationship category.",
   "relationships": [],
   "content_id": "sha256:d3f7a8726e99426f288cc65101c86f554c991b65a2cb53bae1179de4d2eed7db",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/schema_mapping.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/schema_mapping.svg",
     "method": "archive",
     "content_id": "sha256:d3f7a8726e99426f288cc65101c86f554c991b65a2cb53bae1179de4d2eed7db",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "schema mapping Relationship Category Projection Icon"
 }

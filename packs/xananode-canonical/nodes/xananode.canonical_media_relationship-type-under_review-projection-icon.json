@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/under_review.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/under_review.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/under_review.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the under_review relationship type.",
   "relationships": [],
   "content_id": "sha256:9436d3411fafdb3581511a0fe50859def86b8409bece189318a1c9a401656359",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/under_review.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/under_review.svg",
     "method": "archive",
     "content_id": "sha256:9436d3411fafdb3581511a0fe50859def86b8409bece189318a1c9a401656359",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Under review Relationship Projection Icon"
 }

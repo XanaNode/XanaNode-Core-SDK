@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/motivates_inquiry.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/motivates_inquiry.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/motivates_inquiry.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the motivates_inquiry relationship type.",
   "relationships": [],
   "content_id": "sha256:f0808e040974566b49e8de48eb6a145aff7022c2668fd0e1c4f2ff006210481b",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/motivates_inquiry.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/motivates_inquiry.svg",
     "method": "archive",
     "content_id": "sha256:f0808e040974566b49e8de48eb6a145aff7022c2668fd0e1c4f2ff006210481b",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Motivates inquiry Relationship Projection Icon"
 }

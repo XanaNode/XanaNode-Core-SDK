@@ -1,0 +1,22 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-observation_site_of",
+  "title": "Observation Site Of Relationship Term",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 4,
+  "summary": "The observation_site_of inverse relationship term derived from observed_at.",
+  "version": "0.5.1",
+  "registry_type": "observation_site_of",
+  "registry_namespace": "xananode",
+  "category": "location",
+  "directionality": "asymmetric",
+  "inverse": "observed_at",
+  "color": "#bef264",
+  "inverse_color": "#84cc16",
+  "line_style": "dashed",
+  "inverse_line_style": "dotted",
+  "derived_inverse": true,
+  "default_weight": 4,
+  "default_visibility": "primary",
+  "relationships": []
+}

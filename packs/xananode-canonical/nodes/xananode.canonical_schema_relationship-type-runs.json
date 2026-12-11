@@ -1,0 +1,21 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-runs",
+  "title": "Runs",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 5,
+  "summary": "The source runtime, service, process, or actor executes the target program, model, workflow, task, or operation.",
+  "version": "0.5.1",
+  "registry_type": "runs",
+  "registry_namespace": "xananode",
+  "category": "execution",
+  "directionality": "asymmetric",
+  "inverse": "run_by",
+  "color": "#0891b2",
+  "inverse_color": "#67e8f9",
+  "line_style": "solid",
+  "inverse_line_style": "dashed",
+  "default_weight": 5,
+  "default_visibility": "primary",
+  "relationships": []
+}

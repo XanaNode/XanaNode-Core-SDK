@@ -17,5 +17,6 @@
   "color": "#bef264",
   "inverse_color": "#84cc16",
   "line_style": "dotted",
-  "inverse_line_style": "dotted"
+  "inverse_line_style": "dotted",
+  "directionality": "asymmetric"
 }

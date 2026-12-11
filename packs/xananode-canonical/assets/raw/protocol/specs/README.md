@@ -21,3 +21,12 @@ Key documents:
 - [implementation-compatibility.md](implementation-compatibility.md)
 
 The current core registry files are versioned and define the protocol vocabulary used throughout the repository.
+
+
+## Implementation evidence (non-normative)
+
+[December 2026 implementation review](implementation-status-2026-12.md) records observed behavior and limits without changing compatibility requirements or proposal status.
+
+## Authoring preservation reference milestone
+
+See [the experimental preservation contract](authoring-preservation-reference-2026-12.md) for protected writes, proposal/decision provenance, native source interchange and the independent-reader scenario. This supplements the December implementation review; it does not retroactively change that earlier audit or imply all applications conform.

@@ -6,21 +6,21 @@
   "importance": 4,
   "summary": "The JSON Schema for the nanopublication.",
   "artifact_path": "schemas/nanopublication.schema.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/nanopublication.schema.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/nanopublication.schema.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"$id\": \"https://xananode.org/schemas/nanopublication.schema.json\",\n  \"title\": \"XanaNode Nanopublication Profile\",\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"required\": [\"id\", \"claim\", \"assertion\", \"provenance\", \"publication_info\"],\n  \"properties\": {\n    \"id\": { \"type\": \"string\" },\n    \"claim\": { \"type\": \"string\" },\n    \"assertion\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\"summary\"],\n      \"properties\": {\n        \"summary\": { \"type\": \"string\" },\n        \"relationships\": {\n          \"type\": \"array\",\n          \"items\": { \"type\": \"string\" }\n        }\n      }\n    },\n    \"provenance\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"asserted_by\": { \"type\": \"string\" },\n        \"asserted_at\": { \"type\": \"string\", \"format\": \"date-time\" },\n        \"evidence\": {\n          \"type\": \"array\",\n          \"items\": { \"type\": \"string\" }\n        }\n      }\n    },\n    \"publication_info\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"published_by\": { \"type\": \"string\" },\n        \"published_at\": { \"type\": \"string\", \"format\": \"date-time\" },\n        \"license\": { \"type\": \"string\" },\n        \"content_id\": { \"type\": \"string\" }\n      }\n    }\n  }\n}\n",
   "asset_path": "assets/raw/protocol/schemas/nanopublication.schema.json",
   "content_id": "sha256:e39ee3b6c2fe4d069450c7b45d0fdeddcb7be0af88f35d436d4a4aab54d8285d",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/nanopublication.schema.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/nanopublication.schema.json",
     "method": "archive",
     "content_id": "sha256:e39ee3b6c2fe4d069450c7b45d0fdeddcb7be0af88f35d436d4a4aab54d8285d",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"$id\": \"https://xananode.org/schemas/nanopublication.schema.json\",\n  \"title\": \"XanaNode Nanopublication Profile\",\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"required\": [\"id\", \"claim\", \"assertion\", \"provenance\", \"publication_info\"],\n  \"properties\": {\n    \"id\": { \"type\": \"string\" },\n    \"claim\": { \"type\": \"string\" },\n    \"assertion\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"required\": [\"summary\"],\n      \"properties\": {\n        \"summary\": { \"type\": \"string\" },\n        \"relationships\": {\n          \"type\": \"array\",\n          \"items\": { \"type\": \"string\" }\n        }\n      }\n    },\n    \"provenance\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"asserted_by\": { \"type\": \"string\" },\n        \"asserted_at\": { \"type\": \"string\", \"format\": \"date-time\" },\n        \"evidence\": {\n          \"type\": \"array\",\n          \"items\": { \"type\": \"string\" }\n        }\n      }\n    },\n    \"publication_info\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"published_by\": { \"type\": \"string\" },\n        \"published_at\": { \"type\": \"string\", \"format\": \"date-time\" },\n        \"license\": { \"type\": \"string\" },\n        \"content_id\": { \"type\": \"string\" }\n      }\n    }\n  }\n}\n"
 }

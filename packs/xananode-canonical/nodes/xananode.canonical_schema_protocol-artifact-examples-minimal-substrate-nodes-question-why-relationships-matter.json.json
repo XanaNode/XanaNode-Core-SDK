@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A node record from examples/minimal-substrate.",
   "artifact_path": "examples/minimal-substrate/nodes/question-why-relationships-matter.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/question-why-relationships-matter.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/question-why-relationships-matter.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\n  \"id\": \"example.minimal:question/why-relationships-matter\",\n  \"title\": \"Why do relationships matter?\",\n  \"type\": \"question\",\n  \"protocol_id\": \"example.minimal:question/why-relationships-matter\",\n  \"content_id\": \"sha256:example-question-why-relationships-matter\",\n  \"version_id\": \"git:HEAD:examples/minimal-substrate/nodes/question-why-relationships-matter.json\",\n  \"status\": \"open\",\n  \"importance\": 5,\n  \"summary\": \"An inquiry into why preserving relationship structure changes what a knowledge system can do.\",\n  \"uncertainty_level\": \"medium\",\n  \"review_status\": \"needs_review\",\n  \"research_priority\": 4,\n  \"relationships\": [\n    {\n      \"id\": \"example.minimal:rel/question-raises-gap\",\n      \"type\": \"raises\",\n      \"target\": \"example.minimal:knowledge_gap/missing-relationship-evidence\",\n      \"direction\": \"outgoing\"\n    },\n    {\n      \"id\": \"example.minimal:rel/response-answers-question\",\n      \"type\": \"answers\",\n      \"source\": \"example.minimal:response/relationships-preserve-context\",\n      \"direction\": \"incoming\"\n    },\n    {\n      \"id\": \"example.minimal:rel/question-asked-in-communication\",\n      \"type\": \"asked_in\",\n      \"target\": \"example.minimal:communication/minimal-substrate-discussion\",\n      \"direction\": \"outgoing\"\n    }\n  ]\n}\n",
   "asset_path": "assets/raw/protocol/examples/minimal-substrate/nodes/question-why-relationships-matter.json",
   "content_id": "sha256:cb8c7af6d5c7504af1471ecf6c2bd7b4351b32a84440aea754b0ed7e42f22cb4",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/question-why-relationships-matter.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/question-why-relationships-matter.json",
     "method": "archive",
     "content_id": "sha256:cb8c7af6d5c7504af1471ecf6c2bd7b4351b32a84440aea754b0ed7e42f22cb4",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\n  \"id\": \"example.minimal:question/why-relationships-matter\",\n  \"title\": \"Why do relationships matter?\",\n  \"type\": \"question\",\n  \"protocol_id\": \"example.minimal:question/why-relationships-matter\",\n  \"content_id\": \"sha256:example-question-why-relationships-matter\",\n  \"version_id\": \"git:HEAD:examples/minimal-substrate/nodes/question-why-relationships-matter.json\",\n  \"status\": \"open\",\n  \"importance\": 5,\n  \"summary\": \"An inquiry into why preserving relationship structure changes what a knowledge system can do.\",\n  \"uncertainty_level\": \"medium\",\n  \"review_status\": \"needs_review\",\n  \"research_priority\": 4,\n  \"relationships\": [\n    {\n      \"id\": \"example.minimal:rel/question-raises-gap\",\n      \"type\": \"raises\",\n      \"target\": \"example.minimal:knowledge_gap/missing-relationship-evidence\",\n      \"direction\": \"outgoing\"\n    },\n    {\n      \"id\": \"example.minimal:rel/response-answers-question\",\n      \"type\": \"answers\",\n      \"source\": \"example.minimal:response/relationships-preserve-context\",\n      \"direction\": \"incoming\"\n    },\n    {\n      \"id\": \"example.minimal:rel/question-asked-in-communication\",\n      \"type\": \"asked_in\",\n      \"target\": \"example.minimal:communication/minimal-substrate-discussion\",\n      \"direction\": \"outgoing\"\n    }\n  ]\n}\n"
 }

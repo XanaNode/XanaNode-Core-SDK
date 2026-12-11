@@ -5,8 +5,8 @@
   "subtype": "git_repository",
   "importance": 4,
   "summary": "Public Git repository for XanaNode Hugo Theme.",
-  "source_url": "https://github.com/kingc95/xananode-hugo",
-  "repository": "kingc95/xananode-hugo",
+  "source_url": "https://github.com/XanaNode/XanaNode-Hugo",
+  "repository": "XanaNode/XanaNode-Hugo",
   "rights_status": "external",
   "relationships": []
 }

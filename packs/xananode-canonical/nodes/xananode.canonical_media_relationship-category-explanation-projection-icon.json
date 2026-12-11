@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/explanation.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/explanation.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/explanation.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the explanation relationship category.",
   "relationships": [],
   "content_id": "sha256:4e4874d5199141421f5a5d7b171ebb98658441850c3dac004c0049372537f1d3",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/explanation.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/explanation.svg",
     "method": "archive",
     "content_id": "sha256:4e4874d5199141421f5a5d7b171ebb98658441850c3dac004c0049372537f1d3",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "explanation Relationship Category Projection Icon"
 }

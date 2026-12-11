@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "generated_at": "2026-12-09T17:03:41.918Z",
+  "scope": "Synthetic Scribe source archive -> fresh Scribe workspace + independent standard-library reader",
+  "nodes": 17,
+  "invariants": [
+    "identity",
+    "prose",
+    "order",
+    "alternatives",
+    "authorship",
+    "protected-write rejection",
+    "tamper detection",
+    "node and relationship extensions",
+    "explicit unresolved federation",
+    "fresh reopening"
+  ],
+  "limitations": [
+    "No independent Android application run",
+    "No authentication of claimed contributor identity",
+    "Raw filesystem edits cannot be prevented",
+    "No cross-process collaborative transaction guarantee"
+  ],
+  "artifacts": "D:\\XanaNode-Master\\tmp\\authoring-conformance-fqRcZH"
+}

@@ -44,10 +44,22 @@
           "value_kind": "enum",
           "help": "Use this when it matters to the record or to kinship inference. Leave it blank when unknown, irrelevant, or not yours to assert.",
           "options": [
-            { "value": "female", "label": "Female" },
-            { "value": "male", "label": "Male" },
-            { "value": "nonbinary", "label": "Nonbinary" },
-            { "value": "unknown", "label": "Unknown" }
+            {
+              "value": "female",
+              "label": "Female"
+            },
+            {
+              "value": "male",
+              "label": "Male"
+            },
+            {
+              "value": "nonbinary",
+              "label": "Nonbinary"
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown"
+            }
           ]
         },
         {
@@ -90,6 +102,16 @@
         "icon_label": "P",
         "asset_path": "assets/projection/node-types/person.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/person/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:Person",
+          "foaf:Person"
+        ],
+        "skos": {
+          "exact_match": "foaf:Person",
+          "close_match": "schema:Person"
+        }
       }
     },
     {
@@ -133,6 +155,14 @@
         "icon_label": "C",
         "asset_path": "assets/projection/node-types/concept.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/concept/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "skos:Concept"
+        ],
+        "skos": {
+          "exact_match": "skos:Concept"
+        }
       }
     },
     {
@@ -178,6 +208,15 @@
         "icon_label": "C",
         "asset_path": "assets/projection/node-types/claim.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/claim/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:Claim",
+          "xana:Claim"
+        ],
+        "skos": {
+          "close_match": "schema:Claim"
+        }
       }
     },
     {
@@ -278,6 +317,15 @@
         "icon_label": "S",
         "asset_path": "assets/projection/node-types/source.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/source/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "prov:Entity",
+          "dcterms:BibliographicResource"
+        ],
+        "skos": {
+          "close_match": "dcterms:BibliographicResource"
+        }
       }
     },
     {
@@ -320,6 +368,12 @@
         "icon_label": "E",
         "asset_path": "assets/projection/node-types/essay.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/essay/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:Article",
+          "dcterms:Text"
+        ]
       }
     },
     {
@@ -353,6 +407,20 @@
         "claims",
         "sources"
       ],
+      "editable_fields": [
+        {
+          "key": "observed_date",
+          "label": "Observed date",
+          "value_kind": "date",
+          "help": "The date on which the observation was made or the incident occurred."
+        },
+        {
+          "key": "source_url",
+          "label": "Source URL",
+          "value_kind": "url",
+          "help": "The primary online location for the source of this observation."
+        }
+      ],
       "namespace": "xananode",
       "id": "xananode:observation",
       "core": true,
@@ -362,6 +430,12 @@
         "icon_label": "O",
         "asset_path": "assets/projection/node-types/observation.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/observation/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:Observation",
+          "prov:Entity"
+        ]
       }
     },
     {
@@ -468,6 +542,12 @@
         "icon_label": "M",
         "asset_path": "assets/projection/node-types/media.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/media/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:MediaObject",
+          "dcterms:MediaObject"
+        ]
       }
     },
     {
@@ -519,6 +599,12 @@
         "icon_label": "I",
         "asset_path": "assets/projection/node-types/item.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/item/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:Thing",
+          "dcterms:PhysicalObject"
+        ]
       }
     },
     {
@@ -581,18 +667,54 @@
           "label": "Taxon rank",
           "value_kind": "enum",
           "options": [
-            "individual",
-            "specimen",
-            "species",
-            "genus",
-            "family",
-            "order",
-            "class",
-            "phylum",
-            "kingdom",
-            "clade",
-            "breed",
-            "cultivar"
+            {
+              "value": "individual",
+              "label": "Individual"
+            },
+            {
+              "value": "specimen",
+              "label": "Specimen"
+            },
+            {
+              "value": "species",
+              "label": "Species"
+            },
+            {
+              "value": "genus",
+              "label": "Genus"
+            },
+            {
+              "value": "family",
+              "label": "Family"
+            },
+            {
+              "value": "order",
+              "label": "Order"
+            },
+            {
+              "value": "class",
+              "label": "Class"
+            },
+            {
+              "value": "phylum",
+              "label": "Phylum"
+            },
+            {
+              "value": "kingdom",
+              "label": "Kingdom"
+            },
+            {
+              "value": "clade",
+              "label": "Clade"
+            },
+            {
+              "value": "breed",
+              "label": "Breed"
+            },
+            {
+              "value": "cultivar",
+              "label": "Cultivar"
+            }
           ],
           "help": "The taxonomic or classification rank represented by this node."
         },
@@ -601,11 +723,26 @@
           "label": "Biological sex",
           "value_kind": "enum",
           "options": [
-            "female",
-            "male",
-            "hermaphroditic",
-            "asexual",
-            "unknown"
+            {
+              "value": "female",
+              "label": "Female"
+            },
+            {
+              "value": "male",
+              "label": "Male"
+            },
+            {
+              "value": "hermaphroditic",
+              "label": "Hermaphroditic"
+            },
+            {
+              "value": "asexual",
+              "label": "Asexual"
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown"
+            }
           ],
           "help": "The biological sex when it matters to the record or lineage."
         },
@@ -684,6 +821,15 @@
         "icon_label": "E",
         "asset_path": "assets/projection/node-types/event.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/event/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:Event",
+          "dcterms:Event"
+        ],
+        "skos": {
+          "exact_match": "schema:Event"
+        }
       }
     },
     {
@@ -728,6 +874,14 @@
         "icon_label": "P",
         "asset_path": "assets/projection/node-types/place.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/place/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:Place"
+        ],
+        "skos": {
+          "exact_match": "schema:Place"
+        }
       }
     },
     {
@@ -772,6 +926,15 @@
         "icon_label": "O",
         "asset_path": "assets/projection/node-types/organization.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/organization/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:Organization",
+          "foaf:Organization"
+        ],
+        "skos": {
+          "exact_match": "schema:Organization"
+        }
       }
     },
     {
@@ -814,6 +977,73 @@
         "icon_label": "P",
         "asset_path": "assets/projection/node-types/project.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/project/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:Project",
+          "schema:CreativeWork"
+        ]
+      }
+    },
+    {
+      "type": "code",
+      "label": "Code",
+      "color": {
+        "bg": "#818cf8",
+        "fg": "#11122d",
+        "outline": "#e0e7ff"
+      },
+      "purpose": "A software artifact or addressable programming-language symbol, such as an API, module, class, callable, data member, or declared type. Its body is Markdown: use fenced code blocks (for example, ```javascript) for literal source, signatures, declarations, and runnable examples so readers can distinguish and copy code.",
+      "allowed_subtypes": [
+        "api",
+        "module",
+        "namespace",
+        "class",
+        "interface",
+        "struct",
+        "function",
+        "method",
+        "constructor",
+        "destructor",
+        "field",
+        "property",
+        "enum",
+        "enum_member",
+        "type_alias",
+        "constant",
+        "parameter"
+      ],
+      "required_frontmatter": [
+        "title",
+        "type",
+        "importance",
+        "summary",
+        "relationships"
+      ],
+      "recommended_frontmatter": [
+        "body",
+        "signature",
+        "declaration",
+        "language",
+        "module",
+        "source_url",
+        "version"
+      ],
+      "namespace": "xananode",
+      "id": "xananode:code",
+      "core": true,
+      "extends": null,
+      "projection": {
+        "icon": "code",
+        "icon_label": "</>",
+        "asset_path": "assets/projection/node-types/code.svg",
+        "subtype_asset_path_template": "assets/projection/node-subtypes/code/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:SoftwareSourceCode",
+          "xana:CodeSymbol"
+        ]
       }
     },
     {
@@ -857,6 +1087,12 @@
         "icon_label": "T",
         "asset_path": "assets/projection/node-types/technology.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/technology/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:SoftwareApplication",
+          "dcterms:Software"
+        ]
       }
     },
     {
@@ -912,6 +1148,12 @@
         "icon_label": "P",
         "asset_path": "assets/projection/node-types/publication.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/publication/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:CreativeWork",
+          "dcterms:BibliographicResource"
+        ]
       }
     },
     {
@@ -954,6 +1196,12 @@
         "icon_label": "C",
         "asset_path": "assets/projection/node-types/community.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/community/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:Organization",
+          "foaf:Group"
+        ]
       }
     },
     {
@@ -1000,6 +1248,12 @@
         "icon_label": "R",
         "asset_path": "assets/projection/node-types/relationship.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/relationship/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "xana:Relationship",
+          "rdf:Statement"
+        ]
       }
     },
     {
@@ -1042,6 +1296,15 @@
         "icon_label": "R",
         "asset_path": "assets/projection/node-types/revision.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/revision/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "prov:Revision",
+          "prov:Entity"
+        ],
+        "skos": {
+          "close_match": "prov:Revision"
+        }
       }
     },
     {
@@ -1069,6 +1332,14 @@
         "nodes",
         "relationships"
       ],
+      "editable_fields": [
+        {
+          "key": "branches",
+          "label": "Branch points",
+          "value_kind": "trail_branches",
+          "help": "Ordered, complete alternative routes selected at a named trail node. Official editors render this as structured branch and choice controls."
+        }
+      ],
       "recommended_frontmatter": [
         "concepts",
         "people",
@@ -1084,6 +1355,12 @@
         "icon_label": "T",
         "asset_path": "assets/projection/node-types/trail.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/trail/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:ItemList",
+          "xana:Trail"
+        ]
       }
     },
     {
@@ -1134,6 +1411,12 @@
         "icon_label": "S",
         "asset_path": "assets/projection/node-types/schema.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/schema/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "owl:Ontology",
+          "xana:Schema"
+        ]
       }
     },
     {
@@ -1183,6 +1466,15 @@
         "icon_label": "F",
         "asset_path": "assets/projection/node-types/fragment.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/fragment/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "oa:SpecificResource",
+          "xana:Fragment"
+        ],
+        "skos": {
+          "exact_match": "oa:SpecificResource"
+        }
       }
     },
     {
@@ -1228,6 +1520,12 @@
         "icon_label": "Q",
         "asset_path": "assets/projection/node-types/question.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/question/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:Question",
+          "xana:Question"
+        ]
       }
     },
     {
@@ -1273,6 +1571,11 @@
         "icon_label": "H",
         "asset_path": "assets/projection/node-types/hypothesis.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/hypothesis/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "xana:Hypothesis"
+        ]
       }
     },
     {
@@ -1317,6 +1620,11 @@
         "icon_label": "P",
         "asset_path": "assets/projection/node-types/problem.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/problem/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "xana:Problem"
+        ]
       }
     },
     {
@@ -1362,6 +1670,11 @@
         "icon_label": "KG",
         "asset_path": "assets/projection/node-types/knowledge_gap.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/knowledge_gap/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "xana:KnowledgeGap"
+        ]
       }
     },
     {
@@ -1415,6 +1728,12 @@
         "icon_label": "C",
         "asset_path": "assets/projection/node-types/communication.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/communication/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:CommunicateAction",
+          "xana:Communication"
+        ]
       }
     },
     {
@@ -1459,6 +1778,12 @@
         "icon_label": "R",
         "asset_path": "assets/projection/node-types/response.svg",
         "subtype_asset_path_template": "assets/projection/node-subtypes/response/{subtype}.svg"
+      },
+      "standards_mappings": {
+        "rdf_type": [
+          "schema:Answer",
+          "xana:Response"
+        ]
       }
     }
   ],

@@ -1,0 +1,2384 @@
+{
+  "id": "xananode.canonical:revision/repository-organization-migration-2026-12-10",
+  "title": "Repository links moved to the XanaNode organization",
+  "date": "2026-12-10",
+  "reason": "The maintained protocol and application repositories moved from the personal kingc95 account to the XanaNode GitHub organization. Canonical links still named the previous locations. This revision corrects current addresses without changing node identities. The protocol repository is XanaNode/XanaNode, not XanaNode-Protocol. Workspace and Alphabet were also transferred to the organization as part of completing the implementation chain. Transfers preserved repository identities and public visibility. Historical source text is retained.",
+  "changes": [
+    {
+      "node_id": "example.minimal:media/xananode-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode",
+      "after": "https://github.com/XanaNode/XanaNode"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-claim-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/claim.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/claim.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-code-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/code.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/code.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-communication-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/communication.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/communication.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-community-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/community.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/community.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-concept-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/concept.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/concept.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-essay-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/essay.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/essay.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-event-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/event.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/event.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-fragment-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/fragment.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/fragment.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-hypothesis-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/hypothesis.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/hypothesis.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-item-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/item.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/item.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-knowledge_gap-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/knowledge_gap.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/knowledge_gap.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-media-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/media.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/media.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-observation-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/observation.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/observation.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-organism-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/organism.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/organism.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-organization-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/organization.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/organization.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-person-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/person.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/person.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-place-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/place.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/place.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-problem-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/problem.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/problem.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-project-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/project.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/project.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-publication-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/publication.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/publication.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-question-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/question.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/question.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-relationship-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/relationship.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/relationship.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-response-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/response.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/response.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-revision-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/revision.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/revision.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-schema-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/schema.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/schema.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-source-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/source.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/source.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-technology-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/technology.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/technology.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/node-type-trail-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/trail.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/trail.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/protocol-artifact-examples-minimal-substrate-assets-branding-xananode-icon.svg",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/assets/branding/xananode-icon.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/assets/branding/xananode-icon.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/protocol-artifact-media-images-xananode-icon.svg",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/images/xananode-icon.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/images/xananode-icon.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-attention-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/attention.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/attention.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-causation-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/causation.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/causation.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-citation-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/citation.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/citation.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-claim_structure-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/claim_structure.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/claim_structure.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-cognition-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/cognition.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/cognition.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-communication-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/communication.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/communication.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-comparison-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/comparison.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/comparison.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-composition-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/composition.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/composition.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-creation-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/creation.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/creation.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-definition-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/definition.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/definition.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-discovery-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/discovery.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/discovery.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-evidence-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/evidence.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/evidence.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-evolution-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/evolution.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/evolution.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-execution-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/execution.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/execution.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-explanation-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/explanation.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/explanation.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-generic-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/generic.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/generic.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-governance-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/governance.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/governance.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-historical-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/historical.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/historical.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-identity-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/identity.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/identity.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-influence-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/influence.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/influence.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-inquiry-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/inquiry.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/inquiry.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-knowledge_workflow-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/knowledge_workflow.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/knowledge_workflow.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-lineage-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/lineage.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/lineage.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-location-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/location.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/location.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-participation-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/participation.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/participation.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-reasoning-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/reasoning.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/reasoning.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-representation-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/representation.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/representation.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-research_workflow-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/research_workflow.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/research_workflow.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-revision-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/revision.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/revision.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-schema_mapping-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/schema_mapping.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/schema_mapping.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-social-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/social.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/social.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-temporal-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/temporal.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/temporal.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-category-uncertainty-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/uncertainty.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/uncertainty.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-abstraction_of-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/abstraction_of.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/abstraction_of.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-adapted_from-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/adapted_from.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/adapted_from.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-adapted_into-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/adapted_into.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/adapted_into.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-alias_of-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/alias_of.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/alias_of.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-alternative_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/alternative_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/alternative_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-analogous_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/analogous_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/analogous_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-announced-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/announced.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/announced.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-answered_in-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/answered_in.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/answered_in.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-answers-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/answers.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/answers.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-anticipated-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/anticipated.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/anticipated.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-anticipates-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/anticipates.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/anticipates.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-appears_as-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/depicts.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/depicts.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-appears_in-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/appears_in.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/appears_in.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-approved-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/approved.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/approved.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-arrives_at-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/arrives_at.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/arrives_at.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-asked_in-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/asked_in.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/asked_in.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-asked-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/asked.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/asked.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-assembled_from-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/assembled_from.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/assembled_from.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-authored-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/authored.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/authored.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-broadcast_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/broadcast_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/broadcast_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-broader_than-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/broader_than.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/broader_than.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-cites-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/cites.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/cites.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-clarifies-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/clarifies.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/clarifies.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-co_authored_with-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/co_authored_with.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/co_authored_with.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-coined-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/coined.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/coined.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-collaborated_with-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/collaborated_with.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/collaborated_with.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-communicated_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/communicated_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/communicated_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-compatible_with-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/compatible_with.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/compatible_with.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-consumes-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/consumes.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/consumes.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-contains-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/contains.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/contains.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-contemporary_of-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/contemporary_of.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/contemporary_of.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-context_for-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/context_for.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/context_for.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-continues_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/continues_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/continues_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-contradicts-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/contradicts.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/contradicts.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-contrasts_with-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/contrasts_with.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/contrasts_with.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-costumed_as-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/depicts.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/depicts.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-created-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/created.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/created.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-critical_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/critical_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/critical_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-debated_with-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/debated_with.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/debated_with.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-deep_links_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/deep_links_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/deep_links_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-defines-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/defines.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/defines.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-demonstrates-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/demonstrates.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/demonstrates.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-depends_on-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/depends_on.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/depends_on.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-depicts-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/depicts.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/depicts.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-deploys_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/deploys_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/deploys_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-derived_from-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/derived_from.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/derived_from.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-discussed_with-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/discussed_with.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/discussed_with.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-discusses-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/discusses.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/discusses.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-disputed_identity-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/disputed_identity.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/disputed_identity.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-disputes-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/disputes.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/disputes.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-documents-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/documents.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/documents.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-enables-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/enables.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/enables.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-equivalent_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/equivalent_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/equivalent_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-evidence_for-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/evidence_for.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/evidence_for.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-example_of-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/example_of.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/example_of.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-explains-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/explains.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/explains.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-extends-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/extends.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/extends.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-extension_of-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/extension_of.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/extension_of.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-fails_to_answer-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/fails_to_answer.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/fails_to_answer.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-falsifies-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/falsifies.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/falsifies.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-features-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/features.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/features.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-format_translated_from-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/format_translated_from.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/format_translated_from.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-format_translated_into-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/format_translated_into.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/format_translated_into.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-frequently_misunderstood-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/frequently_misunderstood.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/frequently_misunderstood.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-friend_of-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/friend_of.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/friend_of.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-generalizes-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/generalizes.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/generalizes.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-generated-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/generated.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/generated.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-governed_by-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/governed_by.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/governed_by.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-has_claim-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/has_claim.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/has_claim.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-has_primary_media-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/has_primary_media.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/has_primary_media.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-high_risk_for-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/high_risk_for.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/high_risk_for.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-identified-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/identified.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/identified.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-implements-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/implements.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/implements.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-important_for-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/important_for.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/important_for.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-includes-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/includes.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/includes.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-influenced-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/influenced.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/influenced.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-ingredient_of-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/ingredient_of.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/ingredient_of.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-insufficient_evidence-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/insufficient_evidence.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/insufficient_evidence.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-interviewed-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/interviewed.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/interviewed.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-introduced_in-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/introduced_in.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/introduced_in.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-introduced-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/introduced.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/introduced.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-investigates-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/investigates.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/investigates.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-licensed_under-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/licensed_under.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/licensed_under.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-loads-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/loads.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/loads.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-made_of-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/made_of.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/made_of.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-maps_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/maps_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/maps_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-medium_transition-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/medium_transition.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/medium_transition.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-medium_transitioned_from-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/medium_transitioned_from.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/medium_transitioned_from.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-memorializes-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/memorializes.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/memorializes.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-mentions-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/mentions.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/mentions.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-motivated_by-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/motivated_by.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/motivated_by.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-motivates_inquiry-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/motivates_inquiry.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/motivates_inquiry.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-negotiated_with-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/negotiated_with.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/negotiated_with.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-occurred_at-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/occurred_at.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/occurred_at.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-overlooked_by-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/overlooked_by.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/overlooked_by.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-parallel_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/parallel_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/parallel_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-partially_answers-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/partially_answers.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/partially_answers.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-participated_in-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/participated_in.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/participated_in.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-popularized-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/popularized.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/popularized.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-portrays-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/depicts.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/depicts.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-possible_match-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/possible_match.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/possible_match.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-possibly_related_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/possibly_related_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/possibly_related_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-preceded-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/preceded.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/preceded.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-presented_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/presented_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/presented_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-presented-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/presented.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/presented.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-preserves-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/preserves.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/preserves.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-proposed-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/proposed.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/proposed.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-quotes-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/quotes.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/quotes.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-raises-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/raises.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/raises.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-refines-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/refines.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/refines.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-registers_with-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/registers_with.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/registers_with.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-related_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/related_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/related_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-replied_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/replied_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/replied_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-reported_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/reported_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/reported_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-represents-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/represents.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/represents.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-requires_attribution-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/requires_attribution.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/requires_attribution.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-requires_context-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/requires_context.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/requires_context.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-requires_information-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/requires_information.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/requires_information.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-requires_review-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/requires_review.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/requires_review.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-requires_source-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/requires_source.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/requires_source.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-requires_validation-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/requires_validation.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/requires_validation.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-requires-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/requires.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/requires.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-resonates_with-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/resonates_with.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/resonates_with.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-results_from-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/results_from.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/results_from.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-routes_to-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/routes_to.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/routes_to.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-runs-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/runs.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/runs.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-same_concept-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/same_concept.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/same_concept.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-same_entity-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/same_entity.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/same_entity.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-same_person-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/same_person.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/same_person.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-same_source-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/same_source.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/same_source.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-shapes-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/shapes.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/shapes.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-shares_pattern_with-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/shares_pattern_with.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/shares_pattern_with.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-specializes-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/specializes.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/specializes.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-speculative-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/speculative.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/speculative.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-spoke_at-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/spoke_at.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/spoke_at.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-starts_with-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/starts_with.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/starts_with.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-styled_as-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/depicts.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/depicts.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-supersedes-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/supersedes.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/supersedes.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-supports-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/supports.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/supports.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-tests-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/tests.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/tests.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-threatens-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/threatens.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/threatens.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-trademarked_by-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/trademarked_by.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/trademarked_by.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-trained_on-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/trained_on.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/trained_on.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-transcludes-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/transcludes.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/transcludes.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-under_review-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/under_review.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/under_review.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-unresolved-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/unresolved.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/unresolved.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-updates-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/updates.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/updates.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-uses-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/uses.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/uses.svg"
+    },
+    {
+      "node_id": "xananode.canonical:media/relationship-type-validates-projection-icon",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/validates.svg",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/validates.svg"
+    },
+    {
+      "node_id": "xananode.canonical:project/xananode-core-sdk",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Core-SDK",
+      "after": "https://github.com/XanaNode/XanaNode-Core-SDK"
+    },
+    {
+      "node_id": "xananode.canonical:project/xananode-core-sdk",
+      "field": "repository",
+      "before": "kingc95/XanaNode-Core-SDK",
+      "after": "XanaNode/XanaNode-Core-SDK"
+    },
+    {
+      "node_id": "xananode.canonical:project/xananode-hugo-theme",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/xananode-hugo",
+      "after": "https://github.com/XanaNode/XanaNode-Hugo"
+    },
+    {
+      "node_id": "xananode.canonical:project/xananode-hugo-theme",
+      "field": "repository",
+      "before": "kingc95/xananode-hugo",
+      "after": "XanaNode/XanaNode-Hugo"
+    },
+    {
+      "node_id": "xananode.canonical:project/xananode-mobile",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Mobile",
+      "after": "https://github.com/XanaNode/XanaNode-Mobile"
+    },
+    {
+      "node_id": "xananode.canonical:project/xananode-mobile",
+      "field": "repository",
+      "before": "kingc95/XanaNode-Mobile",
+      "after": "XanaNode/XanaNode-Mobile"
+    },
+    {
+      "node_id": "xananode.canonical:project/xananode-protocol",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode",
+      "after": "https://github.com/XanaNode/XanaNode"
+    },
+    {
+      "node_id": "xananode.canonical:project/xananode-protocol",
+      "field": "repository",
+      "before": "kingc95/XanaNode",
+      "after": "XanaNode/XanaNode"
+    },
+    {
+      "node_id": "xananode.canonical:project/xananode-studio",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Studio",
+      "after": "https://github.com/XanaNode/XanaNode-Studio"
+    },
+    {
+      "node_id": "xananode.canonical:project/xananode-studio",
+      "field": "repository",
+      "before": "kingc95/XanaNode-Studio",
+      "after": "XanaNode/XanaNode-Studio"
+    },
+    {
+      "node_id": "xananode.canonical:publication/xnp-0004-merge-validation",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0004-merge-validation.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0004-merge-validation.md"
+    },
+    {
+      "node_id": "xananode.canonical:schema/canonical-schema-author-profile",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/author-profile.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/author-profile.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/canonical-schema-compatibility-report",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/compatibility-report.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/compatibility-report.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/canonical-schema-merge-report",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/merge-report.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/merge-report.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/canonical-schema-nanopublication",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/nanopublication.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/nanopublication.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/canonical-schema-ro-crate-metadata",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/ro-crate-metadata.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/ro-crate-metadata.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/canonical-schema-substrate-diff",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/substrate-diff.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/substrate-diff.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/canonical-schema-substrate-manifest",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/substrate-manifest.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/substrate-manifest.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/canonical-schema-substrate-node",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/substrate-node.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/substrate-node.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/canonical-schema-substrate-relationships",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/substrate-relationships.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/substrate-relationships.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/canonical-schema-xananode-node-types",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-node-types.schema.v0.3.0.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-node-types.schema.v0.3.0.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/canonical-schema-xananode-property-registry",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/property-registry.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/property-registry.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/canonical-schema-xananode-relationship-types",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-relationship-types.schema.v0.5.0.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-relationship-types.schema.v0.5.0.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/canonical-schemas-registry",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/canonical-schemas.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/registry/canonical-schemas.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/federation-targets-registry",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/federation-targets.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/registry/federation-targets.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/known-implementations-registry",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/known-implementations.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/registry/known-implementations.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/namespace-registry",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/namespaces.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/registry/namespaces.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/namespace-schema",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/namespace.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/namespace.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/node-type-registry",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-node-types.v0.3.0.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-node-types.v0.3.0.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/property-registry",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-property-registry.v0.1.0.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-property-registry.v0.1.0.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/property-registry-schema",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/property-registry.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/property-registry.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-contexts",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/contexts/",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/contexts/"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-contexts-xananode.context.jsonld",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/contexts/xananode.context.jsonld",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/contexts/xananode.context.jsonld"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-compatibility-report.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/compatibility-report.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/compatibility-report.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-merge-report.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/merge-report.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/merge-report.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-review-workspace-nodes-federation-review-proof.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/review-workspace/nodes/federation-review-proof.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/review-workspace/nodes/federation-review-proof.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-review-workspace-nodes-knowledge-substrate.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/review-workspace/nodes/knowledge-substrate.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/review-workspace/nodes/knowledge-substrate.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-review-workspace-nodes-memory-substrate.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/review-workspace/nodes/memory-substrate.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/review-workspace/nodes/memory-substrate.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-review-workspace-nodes-non-destructive-merge-review.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/review-workspace/nodes/non-destructive-merge-review.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/review-workspace/nodes/non-destructive-merge-review.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-review-workspace-nodes-person-researcher-a.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/review-workspace/nodes/person-researcher-a.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/review-workspace/nodes/person-researcher-a.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-review-workspace-nodes-person-researcher-b.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/review-workspace/nodes/person-researcher-b.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/review-workspace/nodes/person-researcher-b.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-review-workspace-relationships.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/review-workspace/relationships.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/review-workspace/relationships.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-review-workspace-substrate.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/review-workspace/substrate.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/review-workspace/substrate.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-substrate-a-nodes-knowledge-substrate.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-a/nodes/knowledge-substrate.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-a/nodes/knowledge-substrate.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-substrate-a-nodes-person-researcher-a.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-a/nodes/person-researcher-a.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-a/nodes/person-researcher-a.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-substrate-a-relationships.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-a/relationships.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-a/relationships.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-substrate-a-substrate.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-a/substrate.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-a/substrate.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-substrate-b-nodes-memory-substrate.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-b/nodes/memory-substrate.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-b/nodes/memory-substrate.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-substrate-b-nodes-person-researcher-b.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-b/nodes/person-researcher-b.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-b/nodes/person-researcher-b.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-substrate-b-relationships.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-b/relationships.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-b/relationships.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-substrate-b-substrate.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-b/substrate.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-b/substrate.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-federation-example-substrate-diff.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-diff.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-diff.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-author-profile.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/author-profile.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/author-profile.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-nanopublication-substrate-claim.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nanopublication-substrate-claim.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nanopublication-substrate-claim.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-nodes-claim-substrate-structure.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/claim-substrate-structure.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/claim-substrate-structure.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-nodes-communication-minimal-substrate-discussion.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/communication-minimal-substrate-discussion.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/communication-minimal-substrate-discussion.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-nodes-concept-associative-trails.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/concept-associative-trails.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/concept-associative-trails.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-nodes-essay-relationship-navigation-intro.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/essay-relationship-navigation-intro.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/essay-relationship-navigation-intro.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-nodes-fragment-as-we-may-think-0004.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/fragment-as-we-may-think-0004.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/fragment-as-we-may-think-0004.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-nodes-knowledge-gap-missing-relationship-evidence.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/knowledge-gap-missing-relationship-evidence.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/knowledge-gap-missing-relationship-evidence.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-nodes-knowledge-substrate.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/knowledge-substrate.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/knowledge-substrate.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-nodes-media-xananode-icon.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/media-xananode-icon.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/media-xananode-icon.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-nodes-person-example-maintainer.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/person-example-maintainer.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/person-example-maintainer.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-nodes-question-why-relationships-matter.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/question-why-relationships-matter.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/question-why-relationships-matter.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-nodes-response-relationships-preserve-context.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/response-relationships-preserve-context.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/response-relationships-preserve-context.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-nodes-source-as-we-may-think.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/source-as-we-may-think.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/source-as-we-may-think.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-nodes-trail-start-here.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/trail-start-here.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/trail-start-here.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-relationships.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/relationships.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/relationships.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-ro-crate-metadata.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/ro-crate-metadata.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/ro-crate-metadata.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-examples-minimal-substrate-substrate.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/substrate.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/substrate.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-governance",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/governance/",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/governance/"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-proposals",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/proposals/"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-registry",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/registry/"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-registry-canonical-fragment-corrections.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/canonical-fragment-corrections.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/registry/canonical-fragment-corrections.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-registry-canonical-schemas.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/canonical-schemas.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/registry/canonical-schemas.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-registry-ecosystem-inventory.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/ecosystem-inventory.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/registry/ecosystem-inventory.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-registry-federation-targets.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/federation-targets.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/registry/federation-targets.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-registry-federation-targets.schema.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/federation-targets.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/registry/federation-targets.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-registry-known-implementations.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/known-implementations.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/registry/known-implementations.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-registry-namespaces.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/namespaces.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/registry/namespaces.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-root",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-author-profile.schema.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/author-profile.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/author-profile.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-compatibility-report.schema.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/compatibility-report.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/compatibility-report.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-merge-report.schema.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/merge-report.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/merge-report.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-namespace.schema.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/namespace.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/namespace.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-nanopublication.schema.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/nanopublication.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/nanopublication.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-property-registry.schema.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/property-registry.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/property-registry.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-ro-crate-metadata.schema.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/ro-crate-metadata.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/ro-crate-metadata.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-substrate-diff.schema.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/substrate-diff.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/substrate-diff.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-substrate-layout.schema.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/substrate-layout.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/substrate-layout.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-substrate-manifest.schema.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/substrate-manifest.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/substrate-manifest.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-substrate-node.schema.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/substrate-node.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/substrate-node.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-substrate-relationships.schema.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/substrate-relationships.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/substrate-relationships.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-xananode-graph-projection.v0.1.0.schema.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-graph-projection.v0.1.0.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-graph-projection.v0.1.0.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-xananode-node-types.schema.v0.3.0.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-node-types.schema.v0.3.0.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-node-types.schema.v0.3.0.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-xananode-node-types.v0.3.0.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-node-types.v0.3.0.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-node-types.v0.3.0.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-xananode-property-registry.v0.1.0.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-property-registry.v0.1.0.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-property-registry.v0.1.0.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-xananode-relationship-types.schema.v0.5.0.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-relationship-types.schema.v0.5.0.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-relationship-types.schema.v0.5.0.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-xananode-relationship-types.v0.5.0.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-relationship-types.v0.5.0.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-relationship-types.v0.5.0.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-schemas-xananode-substrate-layout.v0.1.0.json",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-substrate-layout.v0.1.0.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-substrate-layout.v0.1.0.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/protocol-artifact-specs",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/"
+    },
+    {
+      "node_id": "xananode.canonical:schema/relationship-type-registry",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-relationship-types.v0.5.0.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-relationship-types.v0.5.0.json"
+    },
+    {
+      "node_id": "xananode.canonical:schema/ro-crate-metadata-schema",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/ro-crate-metadata.schema.json",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/ro-crate-metadata.schema.json"
+    },
+    {
+      "node_id": "xananode.canonical:source/federated-substrate-xananode.canonical",
+      "field": "repository",
+      "before": "https://github.com/kingc95/XanaNode-Canonical-Substrate.git",
+      "after": "https://github.com/XanaNode/XanaNode-Canonical-Substrate.git"
+    },
+    {
+      "node_id": "xananode.canonical:source/federated-substrate-xananode.core",
+      "field": "repository",
+      "before": "https://github.com/kingc95/XanaNode-Core-SDK.git",
+      "after": "https://github.com/XanaNode/XanaNode-Core-SDK.git"
+    },
+    {
+      "node_id": "xananode.canonical:source/federated-substrate-xananode.hugo",
+      "field": "repository",
+      "before": "https://github.com/kingc95/XanaNode-Hugo.git",
+      "after": "https://github.com/XanaNode/XanaNode-Hugo.git"
+    },
+    {
+      "node_id": "xananode.canonical:source/federated-substrate-xananode.lineage",
+      "field": "repository",
+      "before": "https://github.com/kingc95/XanaNode-Core-SDK.git",
+      "after": "https://github.com/XanaNode/XanaNode-Core-SDK.git"
+    },
+    {
+      "node_id": "xananode.canonical:source/federated-substrate-xananode.mobile",
+      "field": "repository",
+      "before": "https://github.com/kingc95/XanaNode-Mobile.git",
+      "after": "https://github.com/XanaNode/XanaNode-Mobile.git"
+    },
+    {
+      "node_id": "xananode.canonical:source/federated-substrate-xananode.protocol",
+      "field": "repository",
+      "before": "https://github.com/kingc95/XanaNode-Protocol.git",
+      "after": "https://github.com/XanaNode/XanaNode.git"
+    },
+    {
+      "node_id": "xananode.canonical:source/federated-substrate-xananode.studio",
+      "field": "repository",
+      "before": "https://github.com/kingc95/XanaNode-Studio.git",
+      "after": "https://github.com/XanaNode/XanaNode-Studio.git"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-examples-federation-example-readme.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/README.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/README.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-examples-federation-example-review-workspace-readme.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/review-workspace/README.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/review-workspace/README.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-examples-federation-example-substrate-a-readme.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-a/README.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-a/README.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-examples-federation-example-substrate-b-readme.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-b/README.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-b/README.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-examples-minimal-substrate-nodes-readme.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/README.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/README.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-examples-minimal-substrate-readme.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/README.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/README.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-examples-readme.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/README.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/examples/README.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-governance-canonical-type-policy.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/governance/canonical-type-policy.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/governance/canonical-type-policy.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-governance-dispute-resolution.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/governance/dispute-resolution.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/governance/dispute-resolution.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-governance-federation-rules.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/governance/federation-rules.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/governance/federation-rules.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-governance-moderation-model.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/governance/moderation-model.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/governance/moderation-model.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-governance-readme.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/governance/README.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/governance/README.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-governance-schema-extension-rules.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/governance/schema-extension-rules.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/governance/schema-extension-rules.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-governance-versioning-policy.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/governance/versioning-policy.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/governance/versioning-policy.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-license.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/LICENSE.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/LICENSE.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-notice",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/NOTICE",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/NOTICE"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-proposals-readme.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/README.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/proposals/README.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-proposals-xnp-0001-namespaces.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0001-namespaces.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0001-namespaces.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-proposals-xnp-0002-extension-schemas.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0002-extension-schemas.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0002-extension-schemas.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-proposals-xnp-0003-federation.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0003-federation.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0003-federation.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-proposals-xnp-0004-merge-validation.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0004-merge-validation.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0004-merge-validation.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-proposals-xnp-0005-transclusion.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0005-transclusion.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0005-transclusion.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-proposals-xnp-0006-tumbler-addressing.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0006-tumbler-addressing.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0006-tumbler-addressing.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-proposals-xnp-0007-git-backed-substrates.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0007-git-backed-substrates.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0007-git-backed-substrates.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-proposals-xnp-0008-derived-inverse-relationships.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0008-derived-inverse-relationships.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0008-derived-inverse-relationships.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-proposals-xnp-0009-standards-alignment.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0009-standards-alignment.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0009-standards-alignment.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-proposals-xnp-0010-federation-discovery-and-trust.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0010-federation-discovery-and-trust.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0010-federation-discovery-and-trust.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-proposals-xnp-0011-studio-local-first-authoring.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0011-studio-local-first-authoring.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0011-studio-local-first-authoring.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-proposals-xnp-0012-executable-tool-contract.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0012-executable-tool-contract.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0012-executable-tool-contract.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-proposals-xnp-0013-query-and-traversal.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0013-query-and-traversal.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0013-query-and-traversal.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-readme.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/README.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/README.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-registry-readme.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/README.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/registry/README.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-schemas-readme.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/README.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/schemas/README.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-specs-authoring-preservation-reference-2026-12.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/authoring-preservation-reference-2026-12.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/authoring-preservation-reference-2026-12.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-specs-compatibility-levels.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/compatibility-levels.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/compatibility-levels.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-specs-federation.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/federation.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/federation.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-specs-implementation-compatibility.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/implementation-compatibility.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/implementation-compatibility.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-specs-implementation-status-2026-12.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/implementation-status-2026-12.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/implementation-status-2026-12.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-specs-interoperability.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/interoperability.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/interoperability.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-specs-merge-validation.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/merge-validation.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/merge-validation.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-specs-namespaces.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/namespaces.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/namespaces.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-specs-nodes.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/nodes.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/nodes.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-specs-readme.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/README.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/README.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-specs-relationships.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/relationships.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/relationships.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-specs-studio.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/studio.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/studio.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-specs-substrates.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/substrates.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/substrates.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-specs-transclusion.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/transclusion.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/transclusion.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-specs-tumbler-addressing.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/tumbler-addressing.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/tumbler-addressing.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-specs-xananode-core.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/xananode-core.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/specs/xananode-core.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/protocol-artifact-trademark.md",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/TRADEMARK.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/TRADEMARK.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/repository-kingc95-xananode",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode",
+      "after": "https://github.com/XanaNode/XanaNode"
+    },
+    {
+      "node_id": "xananode.canonical:source/repository-kingc95-xananode",
+      "field": "repository",
+      "before": "kingc95/XanaNode",
+      "after": "XanaNode/XanaNode"
+    },
+    {
+      "node_id": "xananode.canonical:source/repository-kingc95-xananode-core-sdk",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Core-SDK",
+      "after": "https://github.com/XanaNode/XanaNode-Core-SDK"
+    },
+    {
+      "node_id": "xananode.canonical:source/repository-kingc95-xananode-core-sdk",
+      "field": "repository",
+      "before": "kingc95/XanaNode-Core-SDK",
+      "after": "XanaNode/XanaNode-Core-SDK"
+    },
+    {
+      "node_id": "xananode.canonical:source/repository-kingc95-xananode-hugo",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/xananode-hugo",
+      "after": "https://github.com/XanaNode/XanaNode-Hugo"
+    },
+    {
+      "node_id": "xananode.canonical:source/repository-kingc95-xananode-hugo",
+      "field": "repository",
+      "before": "kingc95/xananode-hugo",
+      "after": "XanaNode/XanaNode-Hugo"
+    },
+    {
+      "node_id": "xananode.canonical:source/repository-kingc95-xananode-mobile",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Mobile",
+      "after": "https://github.com/XanaNode/XanaNode-Mobile"
+    },
+    {
+      "node_id": "xananode.canonical:source/repository-kingc95-xananode-mobile",
+      "field": "repository",
+      "before": "kingc95/XanaNode-Mobile",
+      "after": "XanaNode/XanaNode-Mobile"
+    },
+    {
+      "node_id": "xananode.canonical:source/repository-kingc95-xananode-studio",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Studio",
+      "after": "https://github.com/XanaNode/XanaNode-Studio"
+    },
+    {
+      "node_id": "xananode.canonical:source/repository-kingc95-xananode-studio",
+      "field": "repository",
+      "before": "kingc95/XanaNode-Studio",
+      "after": "XanaNode/XanaNode-Studio"
+    },
+    {
+      "node_id": "xananode.canonical:source/xananode-hugo-repository",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Hugo",
+      "after": "https://github.com/XanaNode/XanaNode-Hugo"
+    },
+    {
+      "node_id": "xananode.canonical:source/xananode-license-policy",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/LICENSE.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/LICENSE.md"
+    },
+    {
+      "node_id": "xananode.canonical:source/xananode-notice",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/NOTICE",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/NOTICE"
+    },
+    {
+      "node_id": "xananode.canonical:source/xananode-trademark-policy",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Protocol/blob/main/TRADEMARK.md",
+      "after": "https://github.com/XanaNode/XanaNode/blob/main/TRADEMARK.md"
+    },
+    {
+      "node_id": "xananode.canonical:project/xananode-workspace",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Workspace",
+      "after": "https://github.com/XanaNode/XanaNode-Workspace"
+    },
+    {
+      "node_id": "xananode.canonical:project/xananode-workspace",
+      "field": "repository",
+      "before": "kingc95/XanaNode-Workspace",
+      "after": "XanaNode/XanaNode-Workspace"
+    },
+    {
+      "node_id": "xananode.canonical:source/federated-substrate-xananode.alphabet",
+      "field": "repository",
+      "before": "https://github.com/kingc95/XanaNode-Alphabet-Substrate.git",
+      "after": "https://github.com/XanaNode/XanaNode-Alphabet-Substrate.git"
+    },
+    {
+      "node_id": "xananode.canonical:source/federated-substrate-xananode.workspace",
+      "field": "repository",
+      "before": "https://github.com/kingc95/XanaNode-Workspace.git",
+      "after": "https://github.com/XanaNode/XanaNode-Workspace.git"
+    },
+    {
+      "node_id": "xananode.canonical:source/repository-kingc95-xananode-workspace",
+      "field": "source_url",
+      "before": "https://github.com/kingc95/XanaNode-Workspace",
+      "after": "https://github.com/XanaNode/XanaNode-Workspace"
+    },
+    {
+      "node_id": "xananode.canonical:source/repository-kingc95-xananode-workspace",
+      "field": "repository",
+      "before": "kingc95/XanaNode-Workspace",
+      "after": "XanaNode/XanaNode-Workspace"
+    }
+  ]
+}

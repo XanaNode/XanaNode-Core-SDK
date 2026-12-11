@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/spoke_at.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/spoke_at.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/spoke_at.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the spoke_at relationship type.",
   "relationships": [],
   "content_id": "sha256:e09c0820cc7ca0c86645e5a68b08266322e279a5f2621c1afea0d83c68f2ff0a",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/spoke_at.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/spoke_at.svg",
     "method": "archive",
     "content_id": "sha256:e09c0820cc7ca0c86645e5a68b08266322e279a5f2621c1afea0d83c68f2ff0a",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Spoke at Relationship Projection Icon"
 }

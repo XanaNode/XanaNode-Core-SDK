@@ -3,6 +3,8 @@ import path from "node:path";
 import { initSubstrate } from "./init.js";
 import { buildSubstrate, writeSubstrateArtifacts } from "./build.js";
 import { writeCanonicalPack } from "./canonical-pack.js";
+import { querySubstrate } from "./query.js";
+import { importTiddlyWikiArtifacts, writeTiddlyWikiArtifacts } from "./tiddlywiki.js";
 
 const CORE_CLI_VERSION = "0.1.0";
 
@@ -236,6 +238,106 @@ export async function runCli(argv = process.argv) {
       };
       if (options.json) return printJson(commandEnvelope("inspect", summary));
       printJson(summary);
+    });
+
+  program.command("query")
+    .argument("[source]", "authored substrate directory, portable substrate directory, or .substrate/.json bundle", ".")
+    .requiredOption("--kind <kind>", "node_lookup, neighborhood, path, provenance, or trail")
+    .option("--node <idOrTitle>", "focus node id or title")
+    .option("--from <idOrTitle>", "path source node")
+    .option("--to <idOrTitle>", "path target node")
+    .option("--depth <number>", "hop depth or path depth", "2")
+    .option("--max-paths <number>", "maximum returned paths", "6")
+    .option("--relationship-type <types...>", "filter relationship types")
+    .option("--node-type <types...>", "filter node types")
+    .option("--no-allow-reverse", "disable reverse path traversal")
+    .option("--json", "print machine-readable JSON")
+    .description("run a canonical XanaNode graph query against a substrate source")
+    .action(async (source, options) => {
+      const result = await querySubstrate(path.resolve(source), {
+        kind: options.kind,
+        node: options.node,
+        from: options.from,
+        to: options.to,
+        max_depth: Number(options.depth || 2),
+        max_paths: Number(options.maxPaths || 6),
+        relationship_types: options.relationshipType,
+        node_types: options.nodeType,
+        allow_reverse: options.allowReverse
+      });
+      if (options.json) return printJson(commandEnvelope("query", result));
+
+      printJson(result);
+    });
+
+  program.command("export-tiddlywiki")
+    .argument("[source]", "authored substrate directory, portable substrate directory, or .substrate/.json bundle", ".")
+    .requiredOption("--out <dir>", "TiddlyWiki output directory")
+    .option("--input-mode <mode>", "auto, authored, or portable", "auto")
+    .option("--include-drafts", "include draft nodes when source is an authored substrate", false)
+    .option("--include-private", "include nodes marked private by sharing policy when source is an authored substrate", false)
+    .option("--file-name <name>", "output JSON filename", "xananode-tiddlers.json")
+    .option("--json", "print machine-readable JSON")
+    .description("export a substrate as TiddlyWiki import tiddlers")
+    .action(async (source, options) => {
+      const sourcePath = path.resolve(source);
+      const outputDir = path.resolve(options.out);
+      const result = await writeTiddlyWikiArtifacts(sourcePath, outputDir, {
+        inputMode: options.inputMode,
+        includeDrafts: options.includeDrafts,
+        includePrivate: options.includePrivate,
+        fileName: options.fileName
+      });
+      const summary = {
+        source: result.sourcePath,
+        mode: result.mode,
+        output_file: result.outputFile,
+        report_file: result.reportFile,
+        manifest: result.manifest,
+        counts: {
+          tiddlers: result.tiddlers.length,
+          warnings: result.warnings.length
+        },
+        warnings: result.warnings
+      };
+      if (options.json) return printJson(commandEnvelope("export-tiddlywiki", summary));
+      console.log(`Wrote TiddlyWiki import to ${result.outputFile}`);
+      console.log(`Mode: ${result.mode}`);
+      console.log(`Tiddlers: ${result.tiddlers.length}`);
+      if (result.warnings.length) console.log(`Warnings: ${result.warnings.length}`);
+    });
+
+  program.command("import-tiddlywiki")
+    .argument("[source]", "TiddlyWiki JSON export file", ".")
+    .requiredOption("--out <dir>", "authored substrate output directory")
+    .option("--name <name>", "substrate name")
+    .option("--namespace <namespace>", "substrate namespace")
+    .option("--version <version>", "substrate version", "0.1.0")
+    .option("--repository-url <url>", "repository URL recorded in substrate.json", "local")
+    .option("--default-branch <branch>", "default Git branch recorded in substrate.json", "main")
+    .option("--json", "print machine-readable JSON")
+    .description("import a TiddlyWiki JSON export into an authored XanaNode substrate folder")
+    .action(async (source, options) => {
+      const sourcePath = path.resolve(source);
+      const outputDir = path.resolve(options.out);
+      const result = await importTiddlyWikiArtifacts(sourcePath, outputDir, {
+        name: options.name,
+        namespace: options.namespace,
+        version: options.version,
+        repositoryUrl: options.repositoryUrl,
+        defaultBranch: options.defaultBranch
+      });
+      const summary = {
+        source: sourcePath,
+        output_dir: result.rootDir,
+        report_file: result.reportFile,
+        manifest: result.manifest,
+        counts: result.counts
+      };
+      if (options.json) return printJson(commandEnvelope("import-tiddlywiki", summary));
+      console.log(`Imported TiddlyWiki export into ${result.rootDir}`);
+      console.log(`Nodes: ${result.counts.nodes}`);
+      console.log(`Relationships: ${result.counts.relationships}`);
     });
 
   await program.parseAsync(argv);

@@ -1,0 +1,25 @@
+{
+  "id": "xananode.canonical:media/relationship-type-deploys_to-projection-icon",
+  "title": "Deploys to Relationship Projection Icon",
+  "type": "media",
+  "subtype": "projection_icon",
+  "media_type": "image",
+  "mime_type": "image/svg+xml",
+  "asset_path": "assets/projection/relationship-types/deploys_to.svg",
+  "asset_role": "relationship_type_projection_icon",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/deploys_to.svg",
+  "rights_status": "open-source",
+  "importance": 3,
+  "summary": "The canonical projection icon for the deploys_to relationship type.",
+  "relationships": [],
+  "content_id": "sha256:cf424164c7c93e9fabdb5912185f3cc0b59b90b1f48789b6a2bbbaf487b02652",
+  "source_snapshot": {
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/deploys_to.svg",
+    "method": "archive",
+    "content_id": "sha256:cf424164c7c93e9fabdb5912185f3cc0b59b90b1f48789b6a2bbbaf487b02652",
+    "rights_status": "open-source",
+    "tool": "@xananode/core"
+  },
+  "alt": "Deploys to Relationship Projection Icon"
+}

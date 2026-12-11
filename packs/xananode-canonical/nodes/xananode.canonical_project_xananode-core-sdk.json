@@ -2,29 +2,29 @@
   "id": "xananode.canonical:project/xananode-core-sdk",
   "title": "XanaNode Core SDK",
   "type": "project",
-  "subtype": "core-sdk",
+  "subtype": "ecosystem_component",
   "status": "active",
   "importance": 4,
-  "summary": "Renderer-independent parser, validator, graph builder, fragment engine, pack composer, suggestion engine, and exporter for XanaNode substrates.",
+  "summary": "Renderer-independent Node reference implementation: parsing, validation, fragments, typed graphs, intake analysis, bundles, queries, CLI and TiddlyWiki interchange. Query contract remains draft; unfamiliar relationship metadata preservation is incomplete.",
   "relationships": [],
-  "source_url": "https://github.com/kingc95/XanaNode-Core-SDK",
-  "repository": "kingc95/XanaNode-Core-SDK",
+  "source_url": "https://github.com/XanaNode/XanaNode-Core-SDK",
+  "repository": "XanaNode/XanaNode-Core-SDK",
   "protocol_role": "reference-core-engine",
   "software_version": "",
   "build_metadata": {
     "version": "0.1.0",
-    "repository": "kingc95/XanaNode-Core-SDK",
-    "generated_at": "2026-06-30T05:09:30.853Z",
+    "repository": "XanaNode/XanaNode-Core-SDK",
+    "generated_at": "2026-12-11T05:01:04.951Z",
     "built_by": "@xananode/core",
-    "git_commit": "5789090f64d4ff9b44c7219cf30e17c21469b8f5",
+    "git_commit": "ccddb1fbd6bf495f989701dfaf6e2ed549249af0",
     "git_branch": "main",
-    "runtime": "node v24.16.0",
+    "runtime": "node v24.22.1",
     "platform": "win32/x64",
     "dependencies": [
       {
         "name": "XanaNode Protocol",
-        "version": "d5e40b5",
-        "repository": "kingc95/XanaNode",
+        "version": "e08ff2f",
+        "repository": "XanaNode/XanaNode",
         "relationship": "uses"
       },
       {
@@ -62,5 +62,16 @@
     "../schemas/substrate-relationships.schema.json",
     "../schemas/xananode-node-types.v0.3.0.json",
     "../schemas/xananode-relationship-types.v0.5.0.json"
-  ]
+  ],
+  "body": "Renderer-independent Node reference implementation: parsing, validation, fragments, typed graphs, intake analysis, bundles, queries, CLI and TiddlyWiki interchange. Query contract remains draft; unfamiliar relationship metadata preservation is incomplete.\n\nImplementation status: implemented. Local availability: present. Reviewed: 2026-12-10.",
+  "implementation_status": "implemented",
+  "local_availability": "present",
+  "ecosystem_category": "sdk",
+  "workspace_path": "XanaNode-Core-SDK",
+  "evidence_paths": [
+    "XanaNode-Core-SDK/src/index.js",
+    "XanaNode-Core-SDK/src/query.js",
+    "XanaNode-Core-SDK/src/graph.js"
+  ],
+  "reviewed_at": "2026-12-10"
 }

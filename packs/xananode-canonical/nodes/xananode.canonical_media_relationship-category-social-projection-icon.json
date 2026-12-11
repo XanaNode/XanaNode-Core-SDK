@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/social.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/social.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/social.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the social relationship category.",
   "relationships": [],
   "content_id": "sha256:8c2d79b7aeb182f6554e74dbcc2598a4aa1d39c0f75fd9c6836956f4d1cd986e",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/social.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/social.svg",
     "method": "archive",
     "content_id": "sha256:8c2d79b7aeb182f6554e74dbcc2598a4aa1d39c0f75fd9c6836956f4d1cd986e",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "social Relationship Category Projection Icon"
 }

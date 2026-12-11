@@ -1,0 +1,21 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-claims_to_be",
+  "title": "Claims to be",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 5,
+  "summary": "The source explicitly claims an identity, role, status, or classification represented by the target.",
+  "version": "0.5.1",
+  "registry_type": "claims_to_be",
+  "registry_namespace": "xananode",
+  "category": "identity",
+  "directionality": "unidirectional",
+  "inverse": "",
+  "color": "#c4b5fd",
+  "inverse_color": "#ddd6fe",
+  "line_style": "dotted",
+  "inverse_line_style": "dotted",
+  "default_weight": 3,
+  "default_visibility": "secondary",
+  "relationships": []
+}

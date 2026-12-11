@@ -1,0 +1,25 @@
+{
+  "id": "xananode.canonical:media/node-type-code-projection-icon",
+  "title": "Code Projection Icon",
+  "type": "media",
+  "subtype": "projection_icon",
+  "media_type": "image",
+  "mime_type": "image/svg+xml",
+  "asset_path": "assets/projection/node-types/code.svg",
+  "asset_role": "node_type_projection_icon",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/code.svg",
+  "rights_status": "open-source",
+  "importance": 3,
+  "summary": "The canonical projection icon for the code node type.",
+  "relationships": [],
+  "content_id": "sha256:28f3394e63e7ac168190b0b663d591b9f9608bb3f699df566b5a925f98bc4ff7",
+  "source_snapshot": {
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/code.svg",
+    "method": "archive",
+    "content_id": "sha256:28f3394e63e7ac168190b0b663d591b9f9608bb3f699df566b5a925f98bc4ff7",
+    "rights_status": "open-source",
+    "tool": "@xananode/core"
+  },
+  "alt": "Code Projection Icon"
+}

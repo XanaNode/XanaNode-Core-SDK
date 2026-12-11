@@ -4,18 +4,32 @@
   "title": "Substrate Relationship List",
   "type": "object",
   "additionalProperties": false,
-  "required": ["relationships"],
+  "required": [
+    "relationships"
+  ],
   "properties": {
     "relationships": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "source", "target", "type", "summary"],
+        "required": [
+          "id",
+          "source",
+          "target",
+          "type",
+          "summary"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "source": { "type": "string" },
-          "target": { "type": "string" },
+          "id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
           "type": {
             "type": "string",
             "pattern": "^([a-z][a-z0-9_-]*(\\.[a-z][a-z0-9_-]*)*:)?[a-z][a-z0-9_-]*$"
@@ -27,27 +41,72 @@
           },
           "visibility": {
             "type": "string",
-            "enum": ["primary", "secondary", "background"]
+            "enum": [
+              "primary",
+              "secondary",
+              "background"
+            ]
           },
-          "summary": { "type": "string" },
-          "asserted_by": { "type": "string" },
-          "asserted_at": { "type": "string", "format": "date-time" },
-          "valid_from": { "type": "string", "format": "date-time" },
-          "valid_to": { "type": "string", "format": "date-time" },
-          "confidence": { "type": "string" },
-          "content_id": { "type": "string" },
-          "version_id": { "type": "string" },
-          "signature": { "type": "string" },
+          "summary": {
+            "type": "string"
+          },
+          "asserted_by": {
+            "type": "string"
+          },
+          "asserted_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "created_by": {
+            "type": "string",
+            "description": "Protocol ID of the agent who created this relationship entry. Maps to prov:wasAttributedTo."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "ISO-8601 datetime when this relationship was recorded. Maps to prov:generatedAtTime."
+          },
+          "valid_from": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "valid_to": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "confidence": {
+            "type": "string"
+          },
+          "content_id": {
+            "type": "string"
+          },
+          "version_id": {
+            "type": "string"
+          },
+          "signature": {
+            "type": "string"
+          },
           "tumbler": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z][a-z0-9_-]*)*:[a-z][a-z0-9_-]*/[^\\s#@]+(@[^\\s#]+)?(#fragment/[A-Za-z0-9._-]+(@[^\\s#]+)?)?$"
           },
           "evidence": {
             "type": "array",
-            "items": { "type": "string" }
+            "items": {
+              "type": "string"
+            }
           },
-          "external": { "type": "boolean" },
-          "target_substrate": { "type": "string" }
+          "external": {
+            "type": "boolean"
+          },
+          "target_substrate": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Namespaced extension metadata, including source evidence, extraction method, review status and assertion qualifications. Consumers must preserve unknown fields."
+          }
         }
       }
     }

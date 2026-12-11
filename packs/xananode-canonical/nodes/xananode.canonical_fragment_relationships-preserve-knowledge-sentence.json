@@ -15,7 +15,9 @@
     "value": "tagline"
   },
   "content_id": "sha256:relationship-preservation-sentence",
-  "version_id": "sha256:canonical-pack-v0-1-0-fragment-0001",
+  "version_id": "sha256:relationship-preservation-sentence",
   "rights_status": "open-source",
-  "relationships": []
+  "relationships": [],
+  "legacy_version_id": "sha256:canonical-pack-v0-1-0-fragment-0001",
+  "metadata_correction": "Align metadata with the existing published versioned address; preserve the previous metadata value. No fragment body or address changed."
 }

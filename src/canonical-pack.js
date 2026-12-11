@@ -13,6 +13,7 @@ const bundledCanonicalPackRoot = path.join(packageRoot, "packs", "xananode-canon
 const schemaRoot = path.join(packageRoot, "schemas");
 const registryRoot = path.join(packageRoot, "registry");
 const protocolRoot = path.join(packageRoot, "vendor", "xananode-protocol");
+const protocolSchemaRoot = path.join(protocolRoot, "schemas");
 const assertedAt = "2026-06-19T00:00:00.000Z";
 const staleSyntheticRelationshipIds = new Set([
   "xananode.canonical:rel/claim-fragments-can-address-ranges-timecodes-and-media-regions-responds_to-claim-copy-paste-breaks-lineage",
@@ -23,6 +24,17 @@ const staleSyntheticRelationshipIds = new Set([
   "xananode.canonical:rel/project-xananode-protocol-uses-source-protocol-artifact-schemas-artifact-0",
   "xananode.canonical:rel/project-xananode-protocol-uses-source-protocol-artifact-specs-artifact-2"
 ]);
+
+// Canonical node text lives in `body` (schema:text). Fold any legacy `content`
+// alias into `body` so the generated pack only ever emits one field.
+function foldNodeContentIntoBody(node) {
+  if (!node || typeof node !== "object" || !("content" in node)) return node;
+  const { content, ...rest } = node;
+  if (rest.body === undefined || rest.body === null || rest.body === "") {
+    rest.body = content;
+  }
+  return rest;
+}
 
 function isSuppressedExampleRecord(record) {
   const values = [
@@ -175,6 +187,9 @@ function protocolRawRelativePath(node) {
   ].filter(Boolean);
   for (const value of candidates) {
     const raw = String(value || "");
+    if (raw.includes("github.com/XanaNode/XanaNode/blob/main/")) {
+      return raw.split("github.com/XanaNode/XanaNode/blob/main/").pop();
+    }
     if (raw.includes("github.com/kingc95/XanaNode-Protocol/blob/main/")) {
       return raw.split("github.com/kingc95/XanaNode-Protocol/blob/main/").pop();
     }
@@ -222,7 +237,7 @@ function attachProtocolRawSnapshots(nodes = [], outDir, generatedAt = new Date()
 }
 
 function listProtocolRawFiles(root = protocolRoot) {
-  const includeRoots = new Set(["contexts", "examples", "governance", "links", "media", "proposals", "registry", "schemas", "specs", "tools"]);
+  const includeRoots = new Set(["conformance", "contexts", "examples", "governance", "links", "media", "proposals", "registry", "schemas", "specs", "tools"]);
   const includeRootFiles = new Set(["LICENSE.md", "NOTICE", "README.md", "TRADEMARK.md"]);
   const includeExtensions = new Set([".json", ".jsonld", ".md", ".txt", ".svg", ".png", ".ico", ".webmanifest"]);
   const files = [];
@@ -430,7 +445,7 @@ function coreBuildMetadata(options = {}) {
     version: packageVersion(),
     git_commit: gitValue(packageRoot, ["rev-parse", "HEAD"]),
     git_branch: gitValue(packageRoot, ["rev-parse", "--abbrev-ref", "HEAD"]),
-    repository: "kingc95/XanaNode-Core-SDK",
+    repository: "XanaNode/XanaNode-Core-SDK",
     generated_at: generatedAt,
     built_by: "@xananode/core",
     runtime: `node ${process.version}`,
@@ -439,7 +454,7 @@ function coreBuildMetadata(options = {}) {
       {
         name: "XanaNode Protocol",
         version: "",
-        repository: "kingc95/XanaNode",
+        repository: "XanaNode/XanaNode",
         relationship: "uses",
         ...(gitValue(protocolRoot, ["rev-parse", "HEAD"]) ? { version: gitValue(protocolRoot, ["rev-parse", "--short", "HEAD"]) } : {})
       }
@@ -457,7 +472,8 @@ function registrySlug(value) {
 }
 
 function latestRegistryFile(prefix) {
-  const files = fs.readdirSync(schemaRoot)
+  const registrySchemaRoot = protocolSchemaRoot;
+  const files = fs.readdirSync(registrySchemaRoot)
     .filter((name) => name.startsWith(`${prefix}.v`) && name.endsWith(".json") && !name.includes(".schema."))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   return files.at(-1);
@@ -480,7 +496,7 @@ function registryRelationshipId(kind, type) {
 }
 
 function protocolSourceUrl(relativePath) {
-  return `https://github.com/kingc95/XanaNode-Protocol/blob/main/${String(relativePath || "").replace(/\\/g, "/").replace(/^\.\.\//, "")}`;
+  return `https://github.com/XanaNode/XanaNode/blob/main/${String(relativePath || "").replace(/\\/g, "/").replace(/^\.\.\//, "")}`;
 }
 
 function protocolRawFileKind(relativePath) {
@@ -718,7 +734,7 @@ function implementationBuildMetadata(item, options = {}) {
     generated_at: buildTimestamp(options),
     built_by: "@xananode/core"
   };
-  if (item.repository === "kingc95/XanaNode-Core-SDK") {
+  if (["kingc95/XanaNode-Core-SDK", "XanaNode/XanaNode-Core-SDK"].includes(item.repository)) {
     const coreMetadata = coreBuildMetadata(options);
     return {
       ...metadata,
@@ -729,7 +745,7 @@ function implementationBuildMetadata(item, options = {}) {
       ]
     };
   }
-  if (item.repository === "kingc95/XanaNode") {
+  if (["kingc95/XanaNode", "XanaNode/XanaNode"].includes(item.repository)) {
     return {
       ...metadata,
       git_commit: gitValue(protocolRoot, ["rev-parse", "HEAD"]),
@@ -801,6 +817,7 @@ function projectionMediaNode(kind, value, title, assetPath, assetRole, summary) 
     title,
     type: "media",
     subtype: "projection_icon",
+    alt: title,
     media_type: "image",
     mime_type: "image/svg+xml",
     asset_path: assetPath,
@@ -865,7 +882,7 @@ function buildRegistryTypeNodes() {
   const relationshipTypesFile = latestRegistryFile("xananode-relationship-types");
 
   if (nodeTypesFile) {
-    const registry = readJson(path.join(schemaRoot, nodeTypesFile));
+    const registry = readJson(path.join(protocolSchemaRoot, nodeTypesFile));
     for (const item of registry.node_types || []) {
       const type = item.type;
       if (!type) continue;
@@ -951,7 +968,7 @@ function buildRegistryTypeNodes() {
   }
 
   if (relationshipTypesFile) {
-    const registry = readJson(path.join(schemaRoot, relationshipTypesFile));
+    const registry = readJson(path.join(protocolSchemaRoot, relationshipTypesFile));
     const declaredTypes = new Set((registry.relationship_types || []).map((item) => item.type).filter(Boolean));
     const categoryIds = new Map();
     const inverseTerms = new Map();
@@ -1023,6 +1040,7 @@ function buildRegistryTypeNodes() {
         registry_type: type,
         registry_namespace: item.namespace || "xananode",
         category: item.category || "",
+        directionality: item.directionality || "",
         inverse: item.inverse || "",
         color: item.color || "",
         inverse_color: item.inverse_color || "",
@@ -1097,6 +1115,7 @@ function buildRegistryTypeNodes() {
         registry_type: inverseType,
         registry_namespace: sourceItem.namespace || "xananode",
         category: sourceItem.category || "",
+        directionality: sourceItem.directionality || "",
         inverse: sourceItem.type || "",
         color: sourceItem.inverse_color || sourceItem.color || "",
         inverse_color: sourceItem.color || sourceItem.inverse_color || "",
@@ -1143,7 +1162,7 @@ function buildPropertyRegistryNodes() {
   const relationships = [];
   const propertyRegistryFile = latestRegistryFile("xananode-property-registry");
   if (!propertyRegistryFile) return { nodes, relationships };
-  const registry = readJson(path.join(schemaRoot, propertyRegistryFile));
+  const registry = readJson(path.join(protocolSchemaRoot, propertyRegistryFile));
   for (const item of registry.property_registry || []) {
     if (!item.id) continue;
     const nodeId = `xananode.canonical:schema/property-${registrySlug(item.id)}`;
@@ -1300,7 +1319,7 @@ function buildSoftwareStackNodes(options = {}) {
   for (const item of registry.implementations || []) {
     if (!item.name) continue;
     const projectId = `xananode.canonical:project/${registrySlug(item.name)}`;
-    const repoId = `xananode.canonical:source/repository-${registrySlug(item.repository || item.name)}`;
+    const repoId = item.canonical_repository_node_id || `xananode.canonical:source/repository-${registrySlug(item.repository || item.name)}`;
     const buildMetadata = implementationBuildMetadata(item, options);
 
     nodes.push({
@@ -2031,13 +2050,14 @@ function buildProtocolRawFileNodes() {
       summary: protocolRawFileSummary(relativePath),
       artifact_path: relativePath,
       source_url: protocolSourceUrl(relativePath),
+      ...(kind.type === "media" && /xananode-icon\.svg$/i.test(relativePath) ? { alt: "XanaNode logo" } : {}),
       media_type: kind.media_type,
       mime_type: kind.mime_type,
       asset_role: "canonical_raw_source",
       rights_status: protocolArtifactRightsStatus(relativePath),
       relationships: []
     };
-    if (rawText) node.content = rawText;
+    if (rawText) node.body = rawText;
     nodes.push(node);
     relationships.push(schemaRegistryRelationship(
       groupId,
@@ -2058,6 +2078,34 @@ function buildProtocolRawFileNodes() {
   return { nodes, relationships };
 }
 
+function buildEcosystemInventoryNodes() {
+  const file = path.join(protocolRoot, "registry", "ecosystem-inventory.json");
+  if (!fs.existsSync(file)) return { nodes: [], relationships: [] };
+  const catalog = JSON.parse(fs.readFileSync(file, "utf8"));
+  const idFor = key => 'xananode.canonical:project/' + key;
+  const trailId = 'xananode.canonical:trail/ecosystem-inventory';
+  const nodes = catalog.entries.map(entry => ({
+    id: idFor(entry.key), type: 'project', title: entry.title, importance: 4,
+    subtype: 'ecosystem_component', summary: entry.body,
+    body: entry.body + '\n\nImplementation status: ' + entry.status + '. Local availability: ' + entry.availability + '. Reviewed: ' + catalog.reviewed_at + '.',
+    implementation_status: entry.status, local_availability: entry.availability,
+    ecosystem_category: entry.category, workspace_path: entry.location,
+    evidence_paths: entry.evidence, reviewed_at: catalog.reviewed_at,
+    relationships: []
+  }));
+  nodes.push({id:trailId,type:'trail',title:'XanaNode ecosystem inventory',importance:5,
+    summary:catalog.scope,body:'Read the component inventory in architectural order. Missing locally is not the same as unimplemented. Implementation source is not runtime certification. Private project content is excluded.',
+    nodes:nodes.map(node=>node.id),relationships:[],reviewed_at:catalog.reviewed_at});
+  const relationships = [];
+  for (const entry of catalog.entries) {
+    relationships.push({id:'xananode.canonical:rel/ecosystem-contains-'+entry.key,source:trailId,target:idFor(entry.key),type:'contains',summary:'The ecosystem inventory includes '+entry.title});
+    for (const target of entry.uses) relationships.push({id:'xananode.canonical:rel/ecosystem-'+entry.key+'-uses-'+target,source:idFor(entry.key),target:idFor(target),type:'uses',summary:entry.title+' has a documented architectural dependency on '+target});
+  }
+  for(let i=1;i<catalog.entries.length;i++) relationships.push({id:'xananode.canonical:rel/ecosystem-order-'+i,source:idFor(catalog.entries[i-1].key),target:idFor(catalog.entries[i].key),type:'continues_to',summary:'Continue through the ecosystem inventory.'});
+  relationships.push({id:'xananode.canonical:rel/ecosystem-start',source:trailId,target:idFor(catalog.entries[0].key),type:'starts_with',summary:'Start with the shared workspace.'});
+  return {nodes,relationships};
+}
+
 function buildProtocolDigitalTwinNodes(options = {}) {
   const parts = [
     buildSoftwareStackNodes(options),
@@ -2067,7 +2115,8 @@ function buildProtocolDigitalTwinNodes(options = {}) {
     buildPropertyRegistryNodes(),
     buildProtocolMetadataRegistryNodes(),
     buildCanonicalFaqNodes(),
-    buildProtocolRawFileNodes()
+    buildProtocolRawFileNodes(),
+    buildEcosystemInventoryNodes()
   ];
   const nodes = parts.flatMap((part) => part.nodes);
   const relationships = parts.flatMap((part) => part.relationships);
@@ -2195,12 +2244,48 @@ export function getBundledCanonicalPackRoot() {
   return bundledCanonicalPackRoot;
 }
 
+function applyCanonicalFragmentCorrections(nodes) {
+  const file=path.join(protocolRoot,'registry','canonical-fragment-corrections.json');
+  if(!fs.existsSync(file))return nodes;
+  const fixes=new Map(JSON.parse(fs.readFileSync(file,'utf8')).corrections.map(f=>[f.id,f]));
+  return nodes.map(node=>{
+    const fix=fixes.get(node.id);
+    if(!fix || node.version_id!==fix.previous_version_id || node.tumbler!==fix.tumbler)return node;
+    return {...node,version_id:fix.version_id,legacy_version_id:node.version_id,metadata_correction:fix.reason};
+  });
+}
+
+function applyRepositoryLinkRevision(nodes, relationships) {
+  const file = path.join(registryRoot, "canonical-repository-link-revision.json");
+  if (!fs.existsSync(file)) return nodes;
+  const revision = readJson(file);
+  const byId = new Map(nodes.map(node => [node.id, node]));
+  for (const change of revision.changes) {
+    const node = byId.get(change.node_id);
+    if (!node) throw new Error(`Revision target missing: ${change.node_id}`);
+    if (node[change.field] === change.before) node[change.field] = change.after;
+    else if (node[change.field] !== change.after) throw new Error(`Revision conflicts with ${change.node_id}.${change.field}`);
+  }
+  const targets = [...new Set(revision.changes.map(change => change.node_id))];
+  const body = revision.reason + "\n\nRecorded: " + revision.date + "\n\n" + revision.changes.map(change =>
+    `- ${change.node_id} — ${change.field}: ${change.before} → ${change.after}`).join("\n");
+  byId.set(revision.id, {id:revision.id, title:revision.title, type:"revision", subtype:"node_revision",
+    importance:5, summary:revision.reason, body, revision_id:revision.date + "-repository-links",
+    revised_at:revision.date, changes:revision.changes, relationships:[]});
+  for (const target of targets) {
+    const id = revision.id.replace(":revision/", ":rel/") + "-" + registrySlug(target);
+    if (!relationships.some(rel => rel.id === id)) relationships.push({id, source:revision.id,
+      target, type:"updates", summary:"Corrects the repository address after the organization move; preserves node identity."});
+  }
+  return [...byId.values()];
+}
+
 export function buildBundledCanonicalPack(options = {}) {
   const loaded = loadSubstratePack(options.root || bundledCanonicalPackRoot, {
     pack: { id: "xananode.canonical", mode: "mounted" }
   });
   const registryTypes = buildProtocolDigitalTwinNodes(options);
-  const cleanedLoadedNodes = loaded.nodes
+  const cleanedLoadedNodes = applyCanonicalFragmentCorrections(loaded.nodes)
     .map(cleanBundledRecord)
     .filter((node) => !isGeneratedCanonicalSyntheticRecord(node) && !isSuppressedExampleRecord(node));
   const preferredProtocolArtifactPaths = new Set(
@@ -2247,7 +2332,9 @@ export function buildBundledCanonicalPack(options = {}) {
     [...nodesById.values()],
     [...relationshipsById.values()]
   );
-  const nodes = collapsed.nodes.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  const nodes = applyRepositoryLinkRevision(collapsed.nodes, collapsed.relationships)
+    .map(foldNodeContentIntoBody)
+    .sort((a, b) => String(a.id).localeCompare(String(b.id)));
   const relationships = collapsed.relationships
     .filter((relationship) => !staleSyntheticRelationshipIds.has(relationship.id))
     .sort((a, b) => String(a.id).localeCompare(String(b.id)));

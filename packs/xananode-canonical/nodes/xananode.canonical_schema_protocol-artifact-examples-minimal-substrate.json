@@ -6,6 +6,6 @@
   "importance": 3,
   "summary": "XanaNode Hugo Theme references the protocol artifact examples/minimal-substrate/.",
   "artifact_path": "examples/minimal-substrate/",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/",
   "relationships": []
 }

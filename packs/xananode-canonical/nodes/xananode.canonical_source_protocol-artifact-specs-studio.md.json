@@ -6,21 +6,21 @@
   "importance": 4,
   "summary": "A protocol specification covering Studio.",
   "artifact_path": "specs/studio.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/studio.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/specs/studio.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# XanaNode Studio Guidance\n\nXanaNode Studio is an editor concept for local-first knowledge substrate authoring.\n\nIt should be understood as:\n\n> VS Code for knowledge substrates, hiding Git until the user is ready.\n\n## Principles\n\n- Do not reinvent Git.\n- Use Git as the substrate versioning layer.\n- Present Git concepts in human language first.\n- Keep the published substrate preview close to the real Hugo/static output.\n- Make validation actionable rather than cryptic.\n\n## Git UX Translation\n\n| Git concept | Studio language |\n|---|---|\n| commit | save snapshot |\n| branch | draft path |\n| merge | bring changes together |\n| pull request | propose changes |\n| diff | what changed |\n| log | history |\n\nPower users may reveal the Git layer directly.\n\n## Core Workspace\n\nStudio should use a three-panel model:\n\n- catalog and tools\n- live substrate view\n- node editor\n\nThe catalog is not a file tree. It should provide views by node type, trail, source, author, status, confidence, relationship cluster, recent edits, validation issues, unlinked nodes, and contradicted claims.\n\n## MVP\n\nThe first useful Studio should support:\n\n- create or open a substrate repo\n- show a node catalog\n- edit node content and metadata\n- add relationships with autocomplete\n- run validation\n- preview the Hugo implementation\n- save snapshots using Git\n- publish to GitHub Pages\n\n## Assistants\n\nFuture Studio assistants may include:\n\n- friendly validation repair\n- relationship suggestion\n- fragment maker\n- trail builder\n- source importer\n- media importer\n- review workflow\n- conflict UI\n- extension marketplace\n",
   "asset_path": "assets/raw/protocol/specs/studio.md",
   "content_id": "sha256:9e041388f1da9c6b3c40048f3850d7bb61482f4939b25681e2fadc7f05aa8df6",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/specs/studio.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/specs/studio.md",
     "method": "archive",
     "content_id": "sha256:9e041388f1da9c6b3c40048f3850d7bb61482f4939b25681e2fadc7f05aa8df6",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# XanaNode Studio Guidance\n\nXanaNode Studio is an editor concept for local-first knowledge substrate authoring.\n\nIt should be understood as:\n\n> VS Code for knowledge substrates, hiding Git until the user is ready.\n\n## Principles\n\n- Do not reinvent Git.\n- Use Git as the substrate versioning layer.\n- Present Git concepts in human language first.\n- Keep the published substrate preview close to the real Hugo/static output.\n- Make validation actionable rather than cryptic.\n\n## Git UX Translation\n\n| Git concept | Studio language |\n|---|---|\n| commit | save snapshot |\n| branch | draft path |\n| merge | bring changes together |\n| pull request | propose changes |\n| diff | what changed |\n| log | history |\n\nPower users may reveal the Git layer directly.\n\n## Core Workspace\n\nStudio should use a three-panel model:\n\n- catalog and tools\n- live substrate view\n- node editor\n\nThe catalog is not a file tree. It should provide views by node type, trail, source, author, status, confidence, relationship cluster, recent edits, validation issues, unlinked nodes, and contradicted claims.\n\n## MVP\n\nThe first useful Studio should support:\n\n- create or open a substrate repo\n- show a node catalog\n- edit node content and metadata\n- add relationships with autocomplete\n- run validation\n- preview the Hugo implementation\n- save snapshots using Git\n- publish to GitHub Pages\n\n## Assistants\n\nFuture Studio assistants may include:\n\n- friendly validation repair\n- relationship suggestion\n- fragment maker\n- trail builder\n- source importer\n- media importer\n- review workflow\n- conflict UI\n- extension marketplace\n"
 }

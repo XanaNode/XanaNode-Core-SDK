@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xananode.org/schemas/xananode-graph-projection.v0.1.0.schema.json",
+  "title": "XanaNode portable graph projection",
+  "description": "A versionable presentation record. It carries graph layout intent without modifying knowledge-node or relationship semantics.",
+  "type": "object",
+  "required": ["kind", "schema_version", "id", "focus_id", "depth", "layout"],
+  "properties": {
+    "kind": { "const": "xananode.graph_projection" },
+    "schema_version": { "const": "xananode-graph-projection@0.1.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "focus_id": { "type": "string" },
+    "depth": { "type": "integer", "minimum": 1, "maximum": 8 },
+    "viewport": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "scale": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "layout": {
+      "type": "object",
+      "required": ["mode", "positions"],
+      "properties": {
+        "mode": { "enum": ["manual", "automatic"] },
+        "positions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["x", "y"],
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

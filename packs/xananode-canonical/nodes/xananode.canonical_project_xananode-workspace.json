@@ -2,19 +2,19 @@
   "id": "xananode.canonical:project/xananode-workspace",
   "title": "XanaNode Workspace",
   "type": "project",
-  "subtype": "workspace-engine",
+  "subtype": "ecosystem_component",
   "status": "active",
   "importance": 4,
-  "summary": "Local-first workspace engine for creating, opening, validating, building, importing, and snapshotting XanaNode substrates.",
+  "summary": "Restored local shared workspace engine. Uses the live Core SDK through the development bridge. Workspace tests pass against the current Core.",
   "relationships": [],
-  "source_url": "https://github.com/kingc95/XanaNode-Workspace",
-  "repository": "kingc95/XanaNode-Workspace",
+  "source_url": "https://github.com/XanaNode/XanaNode-Workspace",
+  "repository": "XanaNode/XanaNode-Workspace",
   "protocol_role": "local-first-workspace-layer",
   "software_version": "",
   "build_metadata": {
     "version": "",
-    "repository": "kingc95/XanaNode-Workspace",
-    "generated_at": "2026-06-30T05:09:31.035Z",
+    "repository": "XanaNode/XanaNode-Workspace",
+    "generated_at": "2026-12-11T05:01:05.065Z",
     "built_by": "@xananode/core",
     "dependencies": [
       {
@@ -50,5 +50,16 @@
     "../schemas/author-profile.schema.json",
     "../schemas/substrate-manifest.schema.json",
     "../schemas/substrate-node.schema.json"
-  ]
+  ],
+  "body": "Restored local shared workspace engine. Uses the live Core SDK through the development bridge. Workspace tests pass against the current Core.\n\nImplementation status: unverified. Local availability: present. Reviewed: 2026-12-10.",
+  "implementation_status": "unverified",
+  "local_availability": "present",
+  "ecosystem_category": "management_layer",
+  "workspace_path": "XanaNode-Workspace",
+  "evidence_paths": [
+    "README.md",
+    "scripts/assemble-substrate-repos.mjs",
+    "XanaNode-Studio/package.json"
+  ],
+  "reviewed_at": "2026-12-10"
 }

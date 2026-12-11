@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/contemporary_of.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/contemporary_of.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/contemporary_of.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the contemporary_of relationship type.",
   "relationships": [],
   "content_id": "sha256:019ad8cc049fb42e1561d65c1126f20e35505a715b1289df74b4b76acb7c28cc",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/contemporary_of.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/contemporary_of.svg",
     "method": "archive",
     "content_id": "sha256:019ad8cc049fb42e1561d65c1126f20e35505a715b1289df74b4b76acb7c28cc",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Contemporary of Relationship Projection Icon"
 }

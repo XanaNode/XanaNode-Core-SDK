@@ -1,0 +1,21 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-part_of_event",
+  "title": "Part of event",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 5,
+  "summary": "The source observation is a constituent part of, or contribution to, the target event.",
+  "version": "0.5.1",
+  "registry_type": "part_of_event",
+  "registry_namespace": "xananode",
+  "category": "location",
+  "directionality": "asymmetric",
+  "inverse": "has_observation",
+  "color": "#84cc16",
+  "inverse_color": "#bef264",
+  "line_style": "solid",
+  "inverse_line_style": "dashed",
+  "default_weight": 4,
+  "default_visibility": "primary",
+  "relationships": []
+}

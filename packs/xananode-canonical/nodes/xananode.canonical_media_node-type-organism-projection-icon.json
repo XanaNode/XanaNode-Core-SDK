@@ -1,0 +1,25 @@
+{
+  "id": "xananode.canonical:media/node-type-organism-projection-icon",
+  "title": "Organism Projection Icon",
+  "type": "media",
+  "subtype": "projection_icon",
+  "media_type": "image",
+  "mime_type": "image/svg+xml",
+  "asset_path": "assets/projection/node-types/organism.svg",
+  "asset_role": "node_type_projection_icon",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/organism.svg",
+  "rights_status": "open-source",
+  "importance": 3,
+  "summary": "The canonical projection icon for the organism node type.",
+  "relationships": [],
+  "content_id": "sha256:24810c0870d0d758f5c1e2ae830b94419fe51de325252337a7e7e439a35cd2a5",
+  "source_snapshot": {
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/organism.svg",
+    "method": "archive",
+    "content_id": "sha256:24810c0870d0d758f5c1e2ae830b94419fe51de325252337a7e7e439a35cd2a5",
+    "rights_status": "open-source",
+    "tool": "@xananode/core"
+  },
+  "alt": "Organism Projection Icon"
+}

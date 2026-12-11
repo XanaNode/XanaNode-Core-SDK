@@ -1,0 +1,20 @@
+{
+  "id": "xananode.canonical:project/xananode-scribe",
+  "type": "project",
+  "title": "XanaNode Scribe",
+  "importance": 4,
+  "subtype": "ecosystem_component",
+  "summary": "Local browser/server authoring application with continuous chapter writing, revision-preserving saves, planning and ordering, chapter inclusion/exclusion, story-world records, reference panels and connection maps. Manuscript text is an assembly over records, not an unrelated duplicate.",
+  "body": "Local browser/server authoring application with continuous chapter writing, revision-preserving saves, planning and ordering, chapter inclusion/exclusion, story-world records, reference panels and connection maps. Manuscript text is an assembly over records, not an unrelated duplicate.\n\nImplementation status: implemented. Local availability: present. Reviewed: 2026-12-10.",
+  "implementation_status": "implemented",
+  "local_availability": "present",
+  "ecosystem_category": "application",
+  "workspace_path": "XanaNode-Scribe",
+  "evidence_paths": [
+    "XanaNode-Scribe/README.md",
+    "XanaNode-Scribe/writing.mjs",
+    "XanaNode-Scribe/public/writer.mjs"
+  ],
+  "reviewed_at": "2026-12-10",
+  "relationships": []
+}

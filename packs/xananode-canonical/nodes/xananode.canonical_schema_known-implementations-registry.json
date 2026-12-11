@@ -6,15 +6,15 @@
   "importance": 4,
   "summary": "The protocol registry of tools, renderers, validators, and substrates that declare XanaNode compatibility.",
   "relationships": [],
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/known-implementations.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/registry/known-implementations.json",
   "asset_path": "assets/raw/protocol/registry/known-implementations.json",
   "asset_role": "canonical_raw_source",
   "content_id": "sha256:b5356bb3586e0758db7ece62321b614d525d9d900f5ec68fd9b6f957183dc5a0",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/registry/known-implementations.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/registry/known-implementations.json",
     "method": "archive",
-    "content_id": "sha256:40fad1a6f4f139207a09fe8c98c74b734a6706a21352f8fa8180a139800d58dd",
+    "content_id": "sha256:780c24e43d6766d8ee9b385612f107ec8bd1397d9e7b9c20ae0acbdf51154212",
     "rights_status": "canonical-public",
     "tool": "@xananode/core"
   }

@@ -1,0 +1,21 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-registers_with",
+  "title": "Registers with",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 5,
+  "summary": "The source runtime, service, device, or actor registers itself or its capability with the target registry, coordinator, or control service.",
+  "version": "0.5.1",
+  "registry_type": "registers_with",
+  "registry_namespace": "xananode",
+  "category": "execution",
+  "directionality": "asymmetric",
+  "inverse": "has_registered",
+  "color": "#0891b2",
+  "inverse_color": "#67e8f9",
+  "line_style": "solid",
+  "inverse_line_style": "dashed",
+  "default_weight": 4,
+  "default_visibility": "primary",
+  "relationships": []
+}

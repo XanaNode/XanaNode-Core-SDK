@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/transcludes.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/transcludes.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/transcludes.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the transcludes relationship type.",
   "relationships": [],
   "content_id": "sha256:e4d8acb52451b01f168e98103e96b76f6baca3c6ec97b983dc50f772f013c96b",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/transcludes.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/transcludes.svg",
     "method": "archive",
     "content_id": "sha256:e4d8acb52451b01f168e98103e96b76f6baca3c6ec97b983dc50f772f013c96b",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Transcludes Relationship Projection Icon"
 }

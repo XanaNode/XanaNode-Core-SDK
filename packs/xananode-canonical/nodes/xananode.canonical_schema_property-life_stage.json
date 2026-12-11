@@ -1,0 +1,24 @@
+{
+  "id": "xananode.canonical:schema/property-life_stage",
+  "title": "Life stage",
+  "type": "schema",
+  "subtype": "property_registry_entry",
+  "importance": 4,
+  "summary": "A developmental or life-cycle stage for an organism or specimen.",
+  "registry_type": "life_stage",
+  "category": "classification",
+  "aliases": [
+    "developmental_stage"
+  ],
+  "applies_to": [
+    "organism"
+  ],
+  "unit_system": "none",
+  "value_schema": {
+    "type": "string"
+  },
+  "examples": [
+    "juvenile"
+  ],
+  "relationships": []
+}

@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/node-types/technology.svg",
   "asset_role": "node_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/technology.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/technology.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the technology node type.",
   "relationships": [],
   "content_id": "sha256:fba27205f83d807e11b844b75fbc8f45748ae0014b89fc3f7428bda394f5c57c",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/technology.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/technology.svg",
     "method": "archive",
     "content_id": "sha256:fba27205f83d807e11b844b75fbc8f45748ae0014b89fc3f7428bda394f5c57c",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Technology Projection Icon"
 }

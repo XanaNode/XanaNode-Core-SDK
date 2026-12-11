@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/anticipated.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/anticipated.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/anticipated.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the anticipated relationship type.",
   "relationships": [],
   "content_id": "sha256:fcd9957a7d6828996ebc593e32ef3e5c75ef9b2a56fcc13645c26a4e2721727a",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/anticipated.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/anticipated.svg",
     "method": "archive",
     "content_id": "sha256:fcd9957a7d6828996ebc593e32ef3e5c75ef9b2a56fcc13645c26a4e2721727a",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Anticipated Relationship Projection Icon"
 }

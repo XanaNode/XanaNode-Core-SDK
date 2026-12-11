@@ -1,0 +1,21 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-criticizes",
+  "title": "Criticizes",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 5,
+  "summary": "The source expresses critique, objection, or negative evaluation of the target.",
+  "version": "0.5.1",
+  "registry_type": "criticizes",
+  "registry_namespace": "xananode",
+  "category": "comparison",
+  "directionality": "asymmetric",
+  "inverse": "criticized_by",
+  "color": "#f87171",
+  "inverse_color": "#fecaca",
+  "line_style": "dashed",
+  "inverse_line_style": "dotted",
+  "default_weight": 3,
+  "default_visibility": "secondary",
+  "relationships": []
+}

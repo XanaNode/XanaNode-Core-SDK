@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/discovery.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/discovery.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/discovery.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the discovery relationship category.",
   "relationships": [],
   "content_id": "sha256:6386db239ccd3bb475cf9340fdca205d364f17f4234459fdad986e44881cfb3d",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/discovery.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/discovery.svg",
     "method": "archive",
     "content_id": "sha256:6386db239ccd3bb475cf9340fdca205d364f17f4234459fdad986e44881cfb3d",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "discovery Relationship Category Projection Icon"
 }

@@ -2,18 +2,18 @@
   "id": "xananode.canonical:project/xananode-mobile",
   "title": "XanaNode Mobile",
   "type": "project",
-  "subtype": "mobile-capture-companion",
+  "subtype": "ecosystem_component",
   "importance": 4,
-  "summary": "Android capture companion for quick substrate intake, field notes, media capture, file import, URL import, QR intake, and portable .substrate handoff.",
+  "summary": "Android local substrate authoring, JSON/Markdown-aware saving, and archive/JSON/JSONL interchange. Native runtime behavior is implemented separately from the filesystem-heavy Node SDK. Device execution was not verified in this review.",
   "status": "active",
-  "source_url": "https://github.com/kingc95/XanaNode-Mobile",
-  "repository": "kingc95/XanaNode-Mobile",
+  "source_url": "https://github.com/XanaNode/XanaNode-Mobile",
+  "repository": "XanaNode/XanaNode-Mobile",
   "protocol_role": "mobile-capture-interface",
   "software_version": "",
   "build_metadata": {
     "version": "",
-    "repository": "kingc95/XanaNode-Mobile",
-    "generated_at": "2026-06-30T05:09:31.035Z",
+    "repository": "XanaNode/XanaNode-Mobile",
+    "generated_at": "2026-12-11T05:01:05.065Z",
     "built_by": "@xananode/core",
     "dependencies": [
       {
@@ -52,5 +52,15 @@
     "../schemas/substrate-relationships.schema.json",
     "../media/images/xananode-icon.svg"
   ],
-  "relationships": []
+  "relationships": [],
+  "body": "Android local substrate authoring, JSON/Markdown-aware saving, and archive/JSON/JSONL interchange. Native runtime behavior is implemented separately from the filesystem-heavy Node SDK. Device execution was not verified in this review.\n\nImplementation status: implemented_source. Local availability: present. Reviewed: 2026-12-10.",
+  "implementation_status": "implemented_source",
+  "local_availability": "present",
+  "ecosystem_category": "application",
+  "workspace_path": "XanaNode-Mobile",
+  "evidence_paths": [
+    "XanaNode-Mobile/README.md",
+    "XanaNode-Mobile/app/src/main/java/com/xananode/mobile/SubstrateRepository.kt"
+  ],
+  "reviewed_at": "2026-12-10"
 }

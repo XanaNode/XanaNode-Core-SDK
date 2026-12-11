@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "The relationship list for Examples / Federation Example / Substrate B.",
   "artifact_path": "examples/federation-example/substrate-b/relationships.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-b/relationships.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-b/relationships.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\r\n  \"relationships\": [\r\n    {\r\n      \"id\": \"example.researcher_b:rel/memory-substrate-possible-match-knowledge-substrate\",\r\n      \"source\": \"example.researcher_b:concept/memory-substrate\",\r\n      \"target\": \"example.researcher_a:concept/knowledge-substrate\",\r\n      \"type\": \"possible_match\",\r\n      \"weight\": 3,\r\n      \"visibility\": \"secondary\",\r\n      \"external\": true,\r\n      \"target_substrate\": \"example.researcher_a\",\r\n      \"asserted_by\": \"example.researcher_b:person/researcher-b\",\r\n      \"asserted_at\": \"2026-01-01T00:00:00Z\",\r\n      \"confidence\": \"0.78\",\r\n      \"summary\": \"Researcher B records the reciprocal possible-match edge while preserving the local memory-substrate framing.\"\r\n    }\r\n  ]\r\n}\r\n",
   "asset_path": "assets/raw/protocol/examples/federation-example/substrate-b/relationships.json",
   "content_id": "sha256:2644bf38596caf93aedf0defef25783e67cb98c46461044420a3615f7eb89f59",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-b/relationships.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-b/relationships.json",
     "method": "archive",
     "content_id": "sha256:2644bf38596caf93aedf0defef25783e67cb98c46461044420a3615f7eb89f59",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\r\n  \"relationships\": [\r\n    {\r\n      \"id\": \"example.researcher_b:rel/memory-substrate-possible-match-knowledge-substrate\",\r\n      \"source\": \"example.researcher_b:concept/memory-substrate\",\r\n      \"target\": \"example.researcher_a:concept/knowledge-substrate\",\r\n      \"type\": \"possible_match\",\r\n      \"weight\": 3,\r\n      \"visibility\": \"secondary\",\r\n      \"external\": true,\r\n      \"target_substrate\": \"example.researcher_a\",\r\n      \"asserted_by\": \"example.researcher_b:person/researcher-b\",\r\n      \"asserted_at\": \"2026-01-01T00:00:00Z\",\r\n      \"confidence\": \"0.78\",\r\n      \"summary\": \"Researcher B records the reciprocal possible-match edge while preserving the local memory-substrate framing.\"\r\n    }\r\n  ]\r\n}\r\n"
 }

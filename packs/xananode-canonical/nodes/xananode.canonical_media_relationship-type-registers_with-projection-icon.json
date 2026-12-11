@@ -1,0 +1,25 @@
+{
+  "id": "xananode.canonical:media/relationship-type-registers_with-projection-icon",
+  "title": "Registers with Relationship Projection Icon",
+  "type": "media",
+  "subtype": "projection_icon",
+  "media_type": "image",
+  "mime_type": "image/svg+xml",
+  "asset_path": "assets/projection/relationship-types/registers_with.svg",
+  "asset_role": "relationship_type_projection_icon",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/registers_with.svg",
+  "rights_status": "open-source",
+  "importance": 3,
+  "summary": "The canonical projection icon for the registers_with relationship type.",
+  "relationships": [],
+  "content_id": "sha256:e70168c1c692b1b0e99585751dd786c242a943786f2bdf3e3f6dc1883ad138cd",
+  "source_snapshot": {
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/registers_with.svg",
+    "method": "archive",
+    "content_id": "sha256:e70168c1c692b1b0e99585751dd786c242a943786f2bdf3e3f6dc1883ad138cd",
+    "rights_status": "open-source",
+    "tool": "@xananode/core"
+  },
+  "alt": "Registers with Relationship Projection Icon"
+}

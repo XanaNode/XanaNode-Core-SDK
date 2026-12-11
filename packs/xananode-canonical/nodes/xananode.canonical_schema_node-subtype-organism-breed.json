@@ -1,0 +1,13 @@
+{
+  "id": "xananode.canonical:schema/node-subtype-organism-breed",
+  "title": "Organism subtype: breed",
+  "type": "schema",
+  "subtype": "node_subtype_schema",
+  "importance": 4,
+  "summary": "breed is an allowed subtype of the organism node type.",
+  "version": "0.3.0",
+  "registry_type": "breed",
+  "registry_namespace": "xananode",
+  "parent_node_type": "organism",
+  "relationships": []
+}

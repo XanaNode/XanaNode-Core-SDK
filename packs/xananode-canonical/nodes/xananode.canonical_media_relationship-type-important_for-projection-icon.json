@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/important_for.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/important_for.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/important_for.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the important_for relationship type.",
   "relationships": [],
   "content_id": "sha256:4f78597a47704e3346eb13fb8646425c9c7edb03f981cf56afb8442257ec07ad",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/important_for.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/important_for.svg",
     "method": "archive",
     "content_id": "sha256:4f78597a47704e3346eb13fb8646425c9c7edb03f981cf56afb8442257ec07ad",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Important for Relationship Projection Icon"
 }

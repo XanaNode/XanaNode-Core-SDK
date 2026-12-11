@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/answered_in.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/answered_in.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/answered_in.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the answered_in relationship type.",
   "relationships": [],
   "content_id": "sha256:dbf889ac9dc18b6ae4ec9ac82a388748ffd75b03c019e4d0c22728829e36ca70",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/answered_in.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/answered_in.svg",
     "method": "archive",
     "content_id": "sha256:dbf889ac9dc18b6ae4ec9ac82a388748ffd75b03c019e4d0c22728829e36ca70",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Answered in Relationship Projection Icon"
 }

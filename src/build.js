@@ -2,11 +2,117 @@ import fs from "node:fs";
 import path from "node:path";
 import { loadJsonNodes, loadJsonRelationships, loadManifest, loadMarkdownNodes, writeJson } from "./io.js";
 import { buildFragments, findXanaReferences } from "./fragments.js";
-import { relationshipsFromNode, normalizeRelationship, nodeToProtocolRecord } from "./graph.js";
+import { buildAdjacency, relationshipsFromNode, normalizeRelationship, nodeToProtocolRecord } from "./graph.js";
 import { omitUndefined, relationshipIdFor } from "./ids.js";
 import { deriveKinshipRelationships } from "./kinship.js";
 import { applySuggestionActions, buildReviewSuggestions } from "./suggestions.js";
 import { validateSubstrateArtifacts } from "./validate.js";
+
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function deriveTextReferenceRelationships(nodes, namespace) {
+  const targets = nodes.flatMap((node) => {
+    const aliases = Array.isArray(node.data?.text_reference_aliases) ? node.data.text_reference_aliases : [];
+    return aliases
+      .filter((alias) => typeof alias === "string" && alias.trim())
+      .map((alias) => ({ node, alias: alias.trim() }));
+  });
+
+  const relationships = [];
+  for (const node of nodes) {
+    const body = String(node.body || "");
+    if (!body) continue;
+    const linkedTargetIds = new Set();
+    for (const { node: target, alias } of targets) {
+      if (node.protocolId === target.protocolId || linkedTargetIds.has(target.protocolId)) continue;
+      const match = new RegExp(`\\b${escapeRegExp(alias)}\\b`, "i").exec(body);
+      if (!match) continue;
+      linkedTargetIds.add(target.protocolId);
+      const index = relationships.length;
+      relationships.push(normalizeRelationship({
+        id: relationshipIdFor(namespace, node.protocolId, "related_to", target.protocolId, index),
+        source: node.protocolId,
+        target: target.protocolId,
+        type: "related_to",
+        summary: `${node.title} explicitly mentions ${alias}; see ${target.title}.`,
+        weight: 1,
+        visibility: "secondary",
+        metadata: { derived_from: "text_reference_alias" }
+      }, { namespace, index }));
+    }
+  }
+  return relationships;
+}
+
+function deriveFrontMediaRelationships(nodes, namespace, authoredRelationships = []) {
+  const authoredPrimaryMediaSources = new Set(
+    authoredRelationships
+      .filter((relationship) => relationship.type === "has_primary_media")
+      .map((relationship) => relationship.source)
+  );
+  const relationships = [];
+  for (const node of nodes) {
+    const frontMediaId = node.data?.front_media_id;
+    if (node.type !== "item" || !frontMediaId) continue;
+    if (authoredPrimaryMediaSources.has(node.protocolId)) continue;
+    const index = relationships.length;
+    relationships.push(normalizeRelationship({
+      id: relationshipIdFor(namespace, node.protocolId, "has_primary_media", frontMediaId, index),
+      source: node.protocolId,
+      target: frontMediaId,
+      type: "has_primary_media",
+      summary: `${node.title} uses its front image as primary media.`,
+      weight: 5,
+      visibility: "primary",
+      metadata: { derived_from: "front_media_id" }
+    }, { namespace, index }));
+  }
+  return relationships;
+}
+
+function deriveSignedVariantBaseRelationships(nodes, relationships = [], namespace) {
+  const signedVariants = nodes.filter((node) => node.data?.autograph_signer && node.data?.base_card_id);
+  if (!signedVariants.length) return [];
+
+  const existing = new Set(relationships.map((relationship) => (
+    `${relationship.source}\u0000${relationship.type}\u0000${relationship.target}`
+  )));
+  const relationshipsBySource = new Map();
+  for (const relationship of relationships) {
+    if (!relationshipsBySource.has(relationship.source)) relationshipsBySource.set(relationship.source, []);
+    relationshipsBySource.get(relationship.source).push(relationship);
+  }
+
+  const derived = [];
+  for (const signedNode of signedVariants) {
+    const baseId = signedNode.data.base_card_id;
+    const baseRelationships = relationshipsBySource.get(baseId) || [];
+    for (const relationship of baseRelationships) {
+      if (relationship.type === "contains" || relationship.type === "has_primary_media") continue;
+      const key = `${signedNode.protocolId}\u0000${relationship.type}\u0000${relationship.target}`;
+      if (existing.has(key)) continue;
+      existing.add(key);
+      const index = derived.length;
+      derived.push(normalizeRelationship({
+        id: relationshipIdFor(namespace, signedNode.protocolId, relationship.type, relationship.target, index),
+        source: signedNode.protocolId,
+        target: relationship.target,
+        type: relationship.type,
+        summary: relationship.summary || `${signedNode.title} carries the same ${relationship.type} relationship as ${baseId}.`,
+        weight: relationship.weight,
+        visibility: relationship.visibility,
+        metadata: {
+          ...(relationship.metadata || {}),
+          derived_from: "base_card_id",
+          base_card_id: baseId
+        }
+      }, { namespace, index }));
+    }
+  }
+  return derived;
+}
 
 function deriveSubstrateStructures(nodes, namespace, externalRelationships = []) {
   const fragmentGroups = new Map();
@@ -83,23 +189,35 @@ function deriveSubstrateStructures(nodes, namespace, externalRelationships = [])
     });
   }
 
+  const textReferenceRelationships = deriveTextReferenceRelationships(nodes, namespace);
+  const frontMediaRelationships = deriveFrontMediaRelationships(nodes, namespace, authoredRelationships);
+
   const baseRelationships = [
     ...authoredRelationships,
     ...externalRelationships.map((relationship, index) => normalizeRelationship(relationship, { namespace, index: authoredRelationships.length + index })),
     ...fragmentDerivedRelationships,
-    ...transclusionRelationships
+    ...transclusionRelationships,
+    ...textReferenceRelationships,
+    ...frontMediaRelationships
   ];
+  const baseRelationshipIndex = buildAdjacency(nodes, baseRelationships);
   const baseProtocolNodes = [
-    ...nodes.map((node) => nodeToProtocolRecord(node, baseRelationships)),
+    ...nodes.map((node) => nodeToProtocolRecord(node, baseRelationshipIndex.get(node.protocolId))),
     ...authoredFragmentNodes
   ];
   const kinshipRelationships = deriveKinshipRelationships(baseProtocolNodes, baseRelationships, namespace);
-  const relationships = [
+  const signedVariantBaseRelationships = deriveSignedVariantBaseRelationships(nodes, [
     ...baseRelationships,
     ...kinshipRelationships
+  ], namespace);
+  const relationships = [
+    ...baseRelationships,
+    ...kinshipRelationships,
+    ...signedVariantBaseRelationships
   ];
+  const relationshipIndex = buildAdjacency(nodes, relationships);
   const protocolNodes = [
-    ...nodes.map((node) => nodeToProtocolRecord(node, relationships)),
+    ...nodes.map((node) => nodeToProtocolRecord(node, relationshipIndex.get(node.protocolId))),
     ...authoredFragmentNodes
   ];
 
@@ -253,11 +371,12 @@ export async function writeSubstrateArtifacts(rootDir, outDir, options = {}) {
   const splitArtifacts = options.splitArtifacts !== false;
   const bundleJson = options.bundleJson !== false;
   const bundleJsonl = options.bundleJsonl === true;
+  const serializedProtocolNodes = (substrate.protocolNodes || []).map((node) => serializeProtocolNodeRecord(node));
 
   if (splitArtifacts) {
     writeJson(path.join(outDir, "substrate.json"), substrate.manifest);
     writeJson(path.join(outDir, "relationships.json"), { relationships: substrate.relationships });
-    for (const node of substrate.protocolNodes) {
+    for (const node of serializedProtocolNodes) {
       const safeName = node.id.replace(/^[^:]+:/, "").replace(/[^A-Za-z0-9_.-]+/g, "_");
       writeJson(path.join(outDir, "nodes", `${safeName}.json`), node);
     }
@@ -278,7 +397,7 @@ export async function writeSubstrateArtifacts(rootDir, outDir, options = {}) {
       applied_suggestions: substrate.applied_suggestions?.length || 0,
       warnings: substrate.validation?.warnings?.length || 0
     },
-    nodes: substrate.protocolNodes,
+    nodes: serializedProtocolNodes,
     relationships: substrate.relationships,
     fragments: substrate.fragments,
     suggestions: substrate.suggestions,
@@ -324,4 +443,14 @@ export async function writeSubstrateArtifacts(rootDir, outDir, options = {}) {
 function writeJsonl(filePath, lines) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(filePath, `${lines.join("\n")}\n`);
+}
+
+function serializeProtocolNodeRecord(node = {}) {
+  if (!node || typeof node !== "object") return node;
+  if (node.body === undefined) return node;
+  if (node.content !== undefined && node.body === node.content) {
+    const { body, ...rest } = node;
+    return rest;
+  }
+  return node;
 }

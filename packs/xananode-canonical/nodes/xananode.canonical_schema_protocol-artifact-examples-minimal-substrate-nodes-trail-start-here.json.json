@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A node record from examples/minimal-substrate.",
   "artifact_path": "examples/minimal-substrate/nodes/trail-start-here.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/trail-start-here.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/trail-start-here.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\n  \"id\": \"example.minimal:trail/start-here\",\n  \"title\": \"Start Here\",\n  \"type\": \"trail\",\n  \"importance\": 5,\n  \"summary\": \"A short curated route introducing the substrate through source, claim, supporting context, and concept.\",\n  \"nodes\": [\n    \"example.minimal:source/as-we-may-think\",\n    \"example.minimal:concept/associative-trails\",\n    \"example.minimal:claim/substrate-is-structure\",\n    \"example.minimal:concept/knowledge-substrate\"\n  ],\n  \"relationships\": [\n    {\n      \"id\": \"example.minimal:rel/trail-starts-with-source\",\n      \"type\": \"starts_with\",\n      \"target\": \"example.minimal:source/as-we-may-think\",\n      \"direction\": \"outgoing\"\n    },\n    {\n      \"id\": \"example.minimal:rel/trail-includes-associative-trails\",\n      \"type\": \"features\",\n      \"target\": \"example.minimal:concept/associative-trails\",\n      \"direction\": \"outgoing\"\n    }\n  ]\n}\n",
   "asset_path": "assets/raw/protocol/examples/minimal-substrate/nodes/trail-start-here.json",
   "content_id": "sha256:355ac323837b0ceb2c247e652a3f0f563c1ff64473e365be5b50af1114298ace",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/trail-start-here.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/trail-start-here.json",
     "method": "archive",
     "content_id": "sha256:355ac323837b0ceb2c247e652a3f0f563c1ff64473e365be5b50af1114298ace",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\n  \"id\": \"example.minimal:trail/start-here\",\n  \"title\": \"Start Here\",\n  \"type\": \"trail\",\n  \"importance\": 5,\n  \"summary\": \"A short curated route introducing the substrate through source, claim, supporting context, and concept.\",\n  \"nodes\": [\n    \"example.minimal:source/as-we-may-think\",\n    \"example.minimal:concept/associative-trails\",\n    \"example.minimal:claim/substrate-is-structure\",\n    \"example.minimal:concept/knowledge-substrate\"\n  ],\n  \"relationships\": [\n    {\n      \"id\": \"example.minimal:rel/trail-starts-with-source\",\n      \"type\": \"starts_with\",\n      \"target\": \"example.minimal:source/as-we-may-think\",\n      \"direction\": \"outgoing\"\n    },\n    {\n      \"id\": \"example.minimal:rel/trail-includes-associative-trails\",\n      \"type\": \"features\",\n      \"target\": \"example.minimal:concept/associative-trails\",\n      \"direction\": \"outgoing\"\n    }\n  ]\n}\n"
 }

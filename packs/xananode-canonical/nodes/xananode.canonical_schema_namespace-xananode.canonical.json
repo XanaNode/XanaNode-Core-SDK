@@ -1,0 +1,12 @@
+{
+  "id": "xananode.canonical:schema/namespace-xananode.canonical",
+  "title": "XanaNode Canonical Substrate Namespace",
+  "type": "schema",
+  "subtype": "namespace_record",
+  "importance": 3,
+  "summary": "Namespace used by the standalone canonical XanaNode substrate.",
+  "registry_type": "xananode.canonical",
+  "schema_path": "",
+  "example_path": "",
+  "relationships": []
+}

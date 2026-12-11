@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "The notice file summarizing protocol copyright, licensing, and trademark attribution.",
   "artifact_path": "NOTICE",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/NOTICE",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/NOTICE",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "XanaNode Protocol\n\nCopyright 2026 Christian Siefen and contributors.\n\nDocumentation is licensed under CC-BY-4.0.\nSchemas, validators, and reference code are licensed under Apache-2.0.\n\nXanaNode and the XanaNode logo are trademarks of the XanaNode project.\n\n",
   "asset_path": "assets/raw/protocol/NOTICE",
   "content_id": "sha256:2907040b4f64c3a0dc983bbb463bf5ec35975fdc1c22a455d5905e6d8648c609",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/NOTICE",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/NOTICE",
     "method": "archive",
     "content_id": "sha256:2907040b4f64c3a0dc983bbb463bf5ec35975fdc1c22a455d5905e6d8648c609",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "XanaNode Protocol\n\nCopyright 2026 Christian Siefen and contributors.\n\nDocumentation is licensed under CC-BY-4.0.\nSchemas, validators, and reference code are licensed under Apache-2.0.\n\nXanaNode and the XanaNode logo are trademarks of the XanaNode project.\n\n"
 }

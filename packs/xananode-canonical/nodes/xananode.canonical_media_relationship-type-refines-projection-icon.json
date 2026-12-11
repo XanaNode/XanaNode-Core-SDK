@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/refines.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/refines.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/refines.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the refines relationship type.",
   "relationships": [],
   "content_id": "sha256:a9cd515f38a2e428aee3d05f5b6d58b1ea4fdc155298b9f1f3db71c9633ce431",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/refines.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/refines.svg",
     "method": "archive",
     "content_id": "sha256:a9cd515f38a2e428aee3d05f5b6d58b1ea4fdc155298b9f1f3db71c9633ce431",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Refines Relationship Projection Icon"
 }

@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A node record from examples/federation-example/substrate-b.",
   "artifact_path": "examples/federation-example/substrate-b/nodes/person-researcher-b.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-b/nodes/person-researcher-b.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-b/nodes/person-researcher-b.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\r\n  \"id\": \"example.researcher_b:person/researcher-b\",\r\n  \"title\": \"Researcher B\",\r\n  \"type\": \"person\",\r\n  \"importance\": 3,\r\n  \"summary\": \"The local actor responsible for assertions in federation example substrate B.\",\r\n  \"created_at\": \"2026-01-01T00:00:00Z\",\r\n  \"relationships\": []\r\n}\r\n",
   "asset_path": "assets/raw/protocol/examples/federation-example/substrate-b/nodes/person-researcher-b.json",
   "content_id": "sha256:d7988858eaeb7bc3979438cc40946e9b2ecf24e7bf32c34a23012f09bd35d1a3",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-b/nodes/person-researcher-b.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-b/nodes/person-researcher-b.json",
     "method": "archive",
     "content_id": "sha256:d7988858eaeb7bc3979438cc40946e9b2ecf24e7bf32c34a23012f09bd35d1a3",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\r\n  \"id\": \"example.researcher_b:person/researcher-b\",\r\n  \"title\": \"Researcher B\",\r\n  \"type\": \"person\",\r\n  \"importance\": 3,\r\n  \"summary\": \"The local actor responsible for assertions in federation example substrate B.\",\r\n  \"created_at\": \"2026-01-01T00:00:00Z\",\r\n  \"relationships\": []\r\n}\r\n"
 }

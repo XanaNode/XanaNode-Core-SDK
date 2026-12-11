@@ -4,7 +4,7 @@ This directory is a generated snapshot copied from the sibling canonical substra
 
 - Source of truth: `../XanaNode-Canonical-Substrate`
 - Namespace: `xananode.canonical`
-- Refreshed at: `2026-06-30T05:09:38.766Z`
+- Refreshed at: `2026-12-11T05:02:56.442Z`
 
 Do not edit this fixture directly.
 

@@ -1,0 +1,19 @@
+{
+  "id": "xananode.canonical:project/repository-substrate-sources",
+  "type": "project",
+  "title": "Repository substrate sources",
+  "importance": 4,
+  "subtype": "ecosystem_component",
+  "summary": "Generated substrate-source directories represent component repositories as knowledge with preserved artifacts. Existing layer snapshots may be older than live source. Snapshot timestamps must not be confused with a fresh canonical build time.",
+  "body": "Generated substrate-source directories represent component repositories as knowledge with preserved artifacts. Existing layer snapshots may be older than live source. Snapshot timestamps must not be confused with a fresh canonical build time.\n\nImplementation status: implemented. Local availability: distributed. Reviewed: 2026-12-10.",
+  "implementation_status": "implemented",
+  "local_availability": "distributed",
+  "ecosystem_category": "generated_data",
+  "workspace_path": "substrate-source",
+  "evidence_paths": [
+    "XanaNode-Protocol/tools/build-substrate-source.mjs",
+    "XanaNode-Core-SDK/tools/build-substrate-source.mjs"
+  ],
+  "reviewed_at": "2026-12-10",
+  "relationships": []
+}

@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/node-types/trail.svg",
   "asset_role": "node_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/trail.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/trail.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the trail node type.",
   "relationships": [],
   "content_id": "sha256:7b7ee676908e329202fd0e385b2068acfdde55624a719df3ad3a1417fb19bb65",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/trail.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/trail.svg",
     "method": "archive",
     "content_id": "sha256:7b7ee676908e329202fd0e385b2068acfdde55624a719df3ad3a1417fb19bb65",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Trail Projection Icon"
 }

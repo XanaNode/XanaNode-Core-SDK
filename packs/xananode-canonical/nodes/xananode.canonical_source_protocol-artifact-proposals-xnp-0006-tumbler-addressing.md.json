@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A XanaNode proposal covering XNP 0006 Tumbler Addressing.",
   "artifact_path": "proposals/XNP-0006-tumbler-addressing.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0006-tumbler-addressing.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0006-tumbler-addressing.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# XNP-0006: Tumbler Addressing\r\n\r\nStatus: Experimental\r\n\r\n## Summary\r\n\r\nDefines persistent addressing for nodes and fragments.\r\n\r\nThe initial accepted profile is:\r\n\r\n```text\r\n<namespace>:<node-kind>/<local-id>\n<namespace>:<node-kind>/<local-id>@<version-id>\n<namespace>:<node-kind>/<local-id>@<source-version-id>#fragment/<fragment-id>@<fragment-version-id>\n```\n\r\n## Motivation\r\n\r\nXanaNode aims to support independently authored knowledge substrates that can later interoperate. This proposal records the design expectations for tumbler addressing so implementations can converge without requiring centralized control.\r\n\r\n## Requirements\r\n\r\n- Must remain human-readable.\r\n- Must remain machine-interpretable.\r\n- Must preserve provenance.\r\n- Must avoid destructive merging.\r\n- Must allow independent substrate ownership.\r\n\r\n## Open Questions\r\n\r\n- What is the smallest useful implementation?\r\n- Which parts are required for compatibility?\r\n- Which parts should remain optional or experimental?\r\n",
   "asset_path": "assets/raw/protocol/proposals/XNP-0006-tumbler-addressing.md",
   "content_id": "sha256:a8625f3aae9404ea63bf5474f066ffc532b9166afb38462c03a7f27b8a5eed82",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0006-tumbler-addressing.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0006-tumbler-addressing.md",
     "method": "archive",
     "content_id": "sha256:a8625f3aae9404ea63bf5474f066ffc532b9166afb38462c03a7f27b8a5eed82",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# XNP-0006: Tumbler Addressing\r\n\r\nStatus: Experimental\r\n\r\n## Summary\r\n\r\nDefines persistent addressing for nodes and fragments.\r\n\r\nThe initial accepted profile is:\r\n\r\n```text\r\n<namespace>:<node-kind>/<local-id>\n<namespace>:<node-kind>/<local-id>@<version-id>\n<namespace>:<node-kind>/<local-id>@<source-version-id>#fragment/<fragment-id>@<fragment-version-id>\n```\n\r\n## Motivation\r\n\r\nXanaNode aims to support independently authored knowledge substrates that can later interoperate. This proposal records the design expectations for tumbler addressing so implementations can converge without requiring centralized control.\r\n\r\n## Requirements\r\n\r\n- Must remain human-readable.\r\n- Must remain machine-interpretable.\r\n- Must preserve provenance.\r\n- Must avoid destructive merging.\r\n- Must allow independent substrate ownership.\r\n\r\n## Open Questions\r\n\r\n- What is the smallest useful implementation?\r\n- Which parts are required for compatibility?\r\n- Which parts should remain optional or experimental?\r\n"
 }

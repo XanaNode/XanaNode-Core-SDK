@@ -6,16 +6,16 @@
   "importance": 5,
   "summary": "The canonical registry of current XanaNode relationship types and inverse semantics.",
   "version": "0.5.0",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-relationship-types.v0.5.0.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-relationship-types.v0.5.0.json",
   "relationships": [],
   "asset_path": "assets/raw/protocol/schemas/xananode-relationship-types.v0.5.0.json",
   "asset_role": "canonical_raw_source",
   "content_id": "sha256:742483160148d05ff915f24373167cd0945583946de853bd80486297301ed3a3",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/xananode-relationship-types.v0.5.0.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/xananode-relationship-types.v0.5.0.json",
     "method": "archive",
-    "content_id": "sha256:65d345b02b5d1859c2a59dbc88339973653e32d80fd2feb0156ecc377ab0b1a1",
+    "content_id": "sha256:3aff99e877d2a1938fc61137720a97d59e54f342224745dfdbbed515693b4fa6",
     "rights_status": "canonical-public",
     "tool": "@xananode/core"
   }

@@ -1,0 +1,25 @@
+{
+  "id": "xananode.canonical:schema/property-scientific_name",
+  "title": "Scientific name",
+  "type": "schema",
+  "subtype": "property_registry_entry",
+  "importance": 4,
+  "summary": "The formal biological or taxonomic name for an organism or taxon.",
+  "registry_type": "scientific_name",
+  "category": "classification",
+  "aliases": [
+    "latin_name",
+    "taxonomic_name"
+  ],
+  "applies_to": [
+    "organism"
+  ],
+  "unit_system": "none",
+  "value_schema": {
+    "type": "string"
+  },
+  "examples": [
+    "Corvus brachyrhynchos"
+  ],
+  "relationships": []
+}

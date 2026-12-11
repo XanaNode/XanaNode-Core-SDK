@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "The RO-Crate companion metadata for the minimal substrate example.",
   "artifact_path": "examples/minimal-substrate/ro-crate-metadata.json",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/ro-crate-metadata.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/ro-crate-metadata.json",
   "media_type": "document",
   "mime_type": "application/json",
   "asset_role": "canonical_raw_source",
   "rights_status": "Apache-2.0",
   "relationships": [],
-  "content": "{\n  \"@context\": [\n    \"https://w3id.org/ro/crate/1.1/context\",\n    \"../../contexts/xananode.context.jsonld\"\n  ],\n  \"@graph\": [\n    {\n      \"@id\": \"ro-crate-metadata.json\",\n      \"@type\": \"CreativeWork\",\n      \"about\": {\n        \"@id\": \"./\"\n      }\n    },\n    {\n      \"@id\": \"./\",\n      \"@type\": \"Dataset\",\n      \"name\": \"Minimal XanaNode Substrate\",\n      \"license\": \"CC0-1.0\",\n      \"hasPart\": [\n        {\n          \"@id\": \"substrate.json\"\n        },\n        {\n          \"@id\": \"relationships.json\"\n        },\n        {\n          \"@id\": \"nodes/claim-substrate-structure.json\"\n        },\n        {\n          \"@id\": \"nodes/fragment-as-we-may-think-0004.json\"\n        }\n      ]\n    }\n  ]\n}\n",
   "asset_path": "assets/raw/protocol/examples/minimal-substrate/ro-crate-metadata.json",
   "content_id": "sha256:91de93fab24f24bcc6e3b8e5b0bc9a488a2475383b5f4be37e587b23d161ea44",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/ro-crate-metadata.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/ro-crate-metadata.json",
     "method": "archive",
     "content_id": "sha256:91de93fab24f24bcc6e3b8e5b0bc9a488a2475383b5f4be37e587b23d161ea44",
     "rights_status": "Apache-2.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "{\n  \"@context\": [\n    \"https://w3id.org/ro/crate/1.1/context\",\n    \"../../contexts/xananode.context.jsonld\"\n  ],\n  \"@graph\": [\n    {\n      \"@id\": \"ro-crate-metadata.json\",\n      \"@type\": \"CreativeWork\",\n      \"about\": {\n        \"@id\": \"./\"\n      }\n    },\n    {\n      \"@id\": \"./\",\n      \"@type\": \"Dataset\",\n      \"name\": \"Minimal XanaNode Substrate\",\n      \"license\": \"CC0-1.0\",\n      \"hasPart\": [\n        {\n          \"@id\": \"substrate.json\"\n        },\n        {\n          \"@id\": \"relationships.json\"\n        },\n        {\n          \"@id\": \"nodes/claim-substrate-structure.json\"\n        },\n        {\n          \"@id\": \"nodes/fragment-as-we-may-think-0004.json\"\n        }\n      ]\n    }\n  ]\n}\n"
 }

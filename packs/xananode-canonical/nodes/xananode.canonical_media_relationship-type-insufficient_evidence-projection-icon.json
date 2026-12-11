@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/insufficient_evidence.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/insufficient_evidence.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/insufficient_evidence.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the insufficient_evidence relationship type.",
   "relationships": [],
   "content_id": "sha256:283ce6849025948b73900a59360d4c9eb6d5eba6b898d40d1465d61c14bf4dd8",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/insufficient_evidence.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/insufficient_evidence.svg",
     "method": "archive",
     "content_id": "sha256:283ce6849025948b73900a59360d4c9eb6d5eba6b898d40d1465d61c14bf4dd8",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Insufficient evidence Relationship Projection Icon"
 }

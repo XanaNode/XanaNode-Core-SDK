@@ -401,7 +401,10 @@
       "label": "Title",
       "category": "classification",
       "description": "The primary human-readable title for a node.",
-      "aliases": ["name", "headline"],
+      "aliases": [
+        "name",
+        "headline"
+      ],
       "applies_to": [
         "person",
         "concept",
@@ -442,7 +445,10 @@
       "label": "Summary",
       "category": "communication",
       "description": "A short human sentence that explains why a node exists and what it means.",
-      "aliases": ["abstract", "description_short"],
+      "aliases": [
+        "abstract",
+        "description_short"
+      ],
       "applies_to": [
         "person",
         "concept",
@@ -482,9 +488,14 @@
       "id": "content",
       "label": "Content",
       "category": "communication",
-      "description": "The authored prose, note text, or long-form body content for a node.",
-      "aliases": ["body", "authored_text", "markdown"],
+      "description": "The authored Markdown body for any node. It may contain prose, inline code, and fenced code blocks; literal source, declarations, configuration, commands, and copyable examples use fenced blocks regardless of node type.",
+      "aliases": [
+        "body",
+        "authored_text",
+        "markdown"
+      ],
       "applies_to": [
+        "person",
         "concept",
         "claim",
         "question",
@@ -497,10 +508,13 @@
         "observation",
         "essay",
         "media",
+        "item",
+        "organism",
         "event",
         "place",
         "organization",
         "project",
+        "code",
         "technology",
         "publication",
         "community",
@@ -523,7 +537,9 @@
       "label": "Subtype",
       "category": "classification",
       "description": "The primary narrower classification inside a node's main type.",
-      "aliases": ["primary_subtype"],
+      "aliases": [
+        "primary_subtype"
+      ],
       "applies_to": [
         "person",
         "concept",
@@ -564,7 +580,9 @@
       "label": "Subtypes",
       "category": "classification",
       "description": "Additional narrower classifications that stay attached to the same node without changing its primary type.",
-      "aliases": ["additional_subtypes"],
+      "aliases": [
+        "additional_subtypes"
+      ],
       "applies_to": [
         "person",
         "concept",
@@ -601,7 +619,10 @@
         "uniqueItems": true
       },
       "examples": [
-        ["writer", "researcher"]
+        [
+          "writer",
+          "researcher"
+        ]
       ]
     },
     {
@@ -609,7 +630,9 @@
       "label": "Facets",
       "category": "classification",
       "description": "Secondary roles that help a node behave like more than one kind of thing without duplicating it.",
-      "aliases": ["secondary_roles"],
+      "aliases": [
+        "secondary_roles"
+      ],
       "applies_to": [
         "person",
         "concept",
@@ -646,7 +669,10 @@
         "uniqueItems": true
       },
       "examples": [
-        ["source", "claim"]
+        [
+          "source",
+          "claim"
+        ]
       ]
     },
     {
@@ -654,7 +680,11 @@
       "label": "Sharing scope",
       "category": "workflow",
       "description": "The export and sharing intent for a node, including whether it should stay local or ship with a substrate.",
-      "aliases": ["sharing_scope", "export_scope", "privacy_scope"],
+      "aliases": [
+        "sharing_scope",
+        "export_scope",
+        "privacy_scope"
+      ],
       "applies_to": [
         "person",
         "concept",
@@ -689,7 +719,11 @@
         "properties": {
           "scope": {
             "type": "string",
-            "enum": ["public", "private", "restricted"]
+            "enum": [
+              "public",
+              "private",
+              "restricted"
+            ]
           },
           "shareable": {
             "type": "boolean"
@@ -708,14 +742,21 @@
       "label": "Gender",
       "category": "identity",
       "description": "A gender value when it matters to the record or to kinship inference.",
-      "aliases": ["sex_gender"],
+      "aliases": [
+        "sex_gender"
+      ],
       "applies_to": [
         "person"
       ],
       "unit_system": "none",
       "value_schema": {
         "type": "string",
-        "enum": ["female", "male", "nonbinary", "unknown"]
+        "enum": [
+          "female",
+          "male",
+          "nonbinary",
+          "unknown"
+        ]
       },
       "examples": [
         "female"
@@ -726,140 +767,231 @@
       "label": "Scientific name",
       "category": "classification",
       "description": "The formal biological or taxonomic name for an organism or taxon.",
-      "aliases": ["latin_name", "taxonomic_name"],
-      "applies_to": ["organism"],
+      "aliases": [
+        "latin_name",
+        "taxonomic_name"
+      ],
+      "applies_to": [
+        "organism"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string"
       },
-      "examples": ["Corvus brachyrhynchos"]
+      "examples": [
+        "Corvus brachyrhynchos"
+      ]
     },
     {
       "id": "common_name",
       "label": "Common name",
       "category": "classification",
       "description": "A vernacular or everyday biological name for an organism or taxon.",
-      "aliases": ["vernacular_name"],
-      "applies_to": ["organism"],
+      "aliases": [
+        "vernacular_name"
+      ],
+      "applies_to": [
+        "organism"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string"
       },
-      "examples": ["American crow"]
+      "examples": [
+        "American crow"
+      ]
     },
     {
       "id": "taxon_rank",
       "label": "Taxon rank",
       "category": "classification",
       "description": "The taxonomic or classification rank represented by an organism node.",
-      "aliases": ["rank"],
-      "applies_to": ["organism"],
+      "aliases": [
+        "rank"
+      ],
+      "applies_to": [
+        "organism"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string",
-        "enum": ["individual", "specimen", "species", "genus", "family", "order", "class", "phylum", "kingdom", "clade", "breed", "cultivar"]
+        "enum": [
+          "individual",
+          "specimen",
+          "species",
+          "genus",
+          "family",
+          "order",
+          "class",
+          "phylum",
+          "kingdom",
+          "clade",
+          "breed",
+          "cultivar"
+        ]
       },
-      "examples": ["species"]
+      "examples": [
+        "species"
+      ]
     },
     {
       "id": "biological_sex",
       "label": "Biological sex",
       "category": "identity",
       "description": "The biological sex for an organism when it matters to lineage, reproduction, or description.",
-      "aliases": ["sex"],
-      "applies_to": ["organism"],
+      "aliases": [
+        "sex"
+      ],
+      "applies_to": [
+        "organism"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string",
-        "enum": ["female", "male", "hermaphroditic", "asexual", "unknown"]
+        "enum": [
+          "female",
+          "male",
+          "hermaphroditic",
+          "asexual",
+          "unknown"
+        ]
       },
-      "examples": ["female"]
+      "examples": [
+        "female"
+      ]
     },
     {
       "id": "life_stage",
       "label": "Life stage",
       "category": "classification",
       "description": "A developmental or life-cycle stage for an organism or specimen.",
-      "aliases": ["developmental_stage"],
-      "applies_to": ["organism"],
+      "aliases": [
+        "developmental_stage"
+      ],
+      "applies_to": [
+        "organism"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string"
       },
-      "examples": ["juvenile"]
+      "examples": [
+        "juvenile"
+      ]
     },
     {
       "id": "habitat",
       "label": "Habitat",
       "category": "reference",
       "description": "The environment, ecological niche, range, or habitat associated with an organism or taxon.",
-      "aliases": ["ecology", "range"],
-      "applies_to": ["organism"],
+      "aliases": [
+        "ecology",
+        "range"
+      ],
+      "applies_to": [
+        "organism"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string"
       },
-      "examples": ["temperate urban woodland"]
+      "examples": [
+        "temperate urban woodland"
+      ]
     },
     {
       "id": "conservation_status",
       "label": "Conservation status",
       "category": "classification",
       "description": "A conservation or rarity status for an organism or taxon.",
-      "aliases": ["iucn_status", "rarity_status"],
-      "applies_to": ["organism"],
+      "aliases": [
+        "iucn_status",
+        "rarity_status"
+      ],
+      "applies_to": [
+        "organism"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string"
       },
-      "examples": ["least_concern"]
+      "examples": [
+        "least_concern"
+      ]
     },
     {
       "id": "death_date",
       "label": "Death date",
       "category": "time",
       "description": "Calendar date on which a person or entity ended.",
-      "aliases": ["died", "date_of_death", "closed_date"],
-      "applies_to": ["person", "organization", "project"],
+      "aliases": [
+        "died",
+        "date_of_death",
+        "closed_date"
+      ],
+      "applies_to": [
+        "person",
+        "organization",
+        "project"
+      ],
       "unit_system": "ISO-8601",
       "value_schema": {
         "type": "string",
         "format": "date"
       },
-      "examples": ["2001-05-11"]
+      "examples": [
+        "2001-05-11"
+      ]
     },
     {
       "id": "nationality",
       "label": "Nationality",
       "category": "identity",
       "description": "A nationality or national affiliation when it helps identify or contextualize a person.",
-      "aliases": ["citizenship", "national_affiliation"],
-      "applies_to": ["person"],
+      "aliases": [
+        "citizenship",
+        "national_affiliation"
+      ],
+      "applies_to": [
+        "person"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string"
       },
-      "examples": ["British"]
+      "examples": [
+        "British"
+      ]
     },
     {
       "id": "occupation",
       "label": "Occupation",
       "category": "identity",
       "description": "A short role label for a person's work or calling.",
-      "aliases": ["profession", "role"],
-      "applies_to": ["person"],
+      "aliases": [
+        "profession",
+        "role"
+      ],
+      "applies_to": [
+        "person"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string"
       },
-      "examples": ["Writer"]
+      "examples": [
+        "Writer"
+      ]
     },
     {
       "id": "aliases",
       "label": "Aliases",
       "category": "identity",
       "description": "Other names, spellings, handles, or variant titles for the same node.",
-      "aliases": ["alternate_names", "aka"],
+      "aliases": [
+        "alternate_names",
+        "aka"
+      ],
       "applies_to": [
         "person",
         "concept",
@@ -880,7 +1012,10 @@
         "uniqueItems": true
       },
       "examples": [
-        ["H2G2", "The Hitchhiker's Guide to the Galaxy"]
+        [
+          "H2G2",
+          "The Hitchhiker's Guide to the Galaxy"
+        ]
       ]
     },
     {
@@ -888,146 +1023,265 @@
       "label": "Author",
       "category": "reference",
       "description": "The credited human or organizational author of a source.",
-      "aliases": ["creator_name", "byline"],
-      "applies_to": ["source"],
+      "aliases": [
+        "creator_name",
+        "byline"
+      ],
+      "applies_to": [
+        "source"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string"
       },
-      "examples": ["Douglas Adams"]
+      "examples": [
+        "Douglas Adams"
+      ]
     },
     {
       "id": "year",
       "label": "Year",
       "category": "time",
       "description": "A publication year or best-known year for a source.",
-      "aliases": ["publication_year", "release_year"],
-      "applies_to": ["source", "publication", "media"],
+      "aliases": [
+        "publication_year",
+        "release_year"
+      ],
+      "applies_to": [
+        "source",
+        "publication",
+        "media"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string"
       },
-      "examples": ["1979"]
+      "examples": [
+        "1979"
+      ]
     },
     {
       "id": "source_url",
       "label": "Source URL",
       "category": "reference",
       "description": "The primary online location for a source, media item, or referenceable record.",
-      "aliases": ["url", "canonical_url", "origin_url"],
-      "applies_to": ["source", "media", "schema"],
+      "aliases": [
+        "url",
+        "canonical_url",
+        "origin_url"
+      ],
+      "applies_to": [
+        "source",
+        "media",
+        "schema",
+        "observation"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string",
         "format": "uri"
       },
-      "examples": ["https://xananode.com/"]
+      "examples": [
+        "https://xananode.com/"
+      ]
     },
     {
       "id": "archive_url",
       "label": "Archive URL",
       "category": "reference",
       "description": "A preserved or alternate online location for a source.",
-      "aliases": ["snapshot_url", "mirror_url"],
-      "applies_to": ["source", "media"],
+      "aliases": [
+        "snapshot_url",
+        "mirror_url"
+      ],
+      "applies_to": [
+        "source",
+        "media"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string",
         "format": "uri"
       },
-      "examples": ["https://web.archive.org/web/20260101000000/https://example.com/"]
+      "examples": [
+        "https://web.archive.org/web/20260101000000/https://example.com/"
+      ]
     },
     {
       "id": "license",
       "label": "License",
       "category": "reference",
       "description": "The declared license for a source, media asset, schema, or code artifact.",
-      "aliases": ["license_name"],
-      "applies_to": ["source", "media", "schema", "project", "technology"],
+      "aliases": [
+        "license_name"
+      ],
+      "applies_to": [
+        "source",
+        "media",
+        "schema",
+        "project",
+        "technology"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string"
       },
-      "examples": ["CC-BY 4.0"]
+      "examples": [
+        "CC-BY 4.0"
+      ]
     },
     {
       "id": "rights_status",
       "label": "Rights status",
       "category": "reference",
       "description": "A compact statement of the reuse or ownership status for a source or asset.",
-      "aliases": ["rights", "copyright_status"],
-      "applies_to": ["source", "media", "schema", "project", "technology"],
+      "aliases": [
+        "rights",
+        "copyright_status"
+      ],
+      "applies_to": [
+        "source",
+        "media",
+        "schema",
+        "project",
+        "technology"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string"
       },
-      "examples": ["external"]
+      "examples": [
+        "external"
+      ]
     },
     {
       "id": "creator",
       "label": "Creator",
       "category": "reference",
       "description": "The credited creator of a media item or asset-backed record.",
-      "aliases": ["artist", "photographer", "maker"],
-      "applies_to": ["media", "source"],
+      "aliases": [
+        "artist",
+        "photographer",
+        "maker"
+      ],
+      "applies_to": [
+        "media",
+        "source"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string"
       },
-      "examples": ["Michael Hughes"]
+      "examples": [
+        "Michael Hughes"
+      ]
     },
     {
       "id": "created_date",
       "label": "Created date",
       "category": "time",
       "description": "The date on which a media item or source asset was originally created.",
-      "aliases": ["creation_date", "captured_date"],
-      "applies_to": ["media", "source"],
+      "aliases": [
+        "creation_date",
+        "captured_date"
+      ],
+      "applies_to": [
+        "media",
+        "source"
+      ],
       "unit_system": "ISO-8601",
       "value_schema": {
         "type": "string",
         "format": "date"
       },
-      "examples": ["2010-04-16"]
+      "examples": [
+        "2010-04-16"
+      ]
     },
     {
       "id": "asset_path",
       "label": "Asset path",
       "category": "reference",
       "description": "The substrate-relative path to a bundled raw asset.",
-      "aliases": ["file_path", "bundle_path"],
-      "applies_to": ["media", "source", "schema"],
+      "aliases": [
+        "file_path",
+        "bundle_path"
+      ],
+      "applies_to": [
+        "media",
+        "source",
+        "schema"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string"
       },
-      "examples": ["assets/media/douglas-adams.jpg"]
+      "examples": [
+        "assets/media/douglas-adams.jpg"
+      ]
     },
     {
       "id": "mime_type",
       "label": "MIME type",
       "category": "reference",
       "description": "The MIME type for a bundled media or source asset.",
-      "aliases": ["content_type"],
-      "applies_to": ["media", "source"],
+      "aliases": [
+        "content_type"
+      ],
+      "applies_to": [
+        "media",
+        "source"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string"
       },
-      "examples": ["image/jpeg"]
+      "examples": [
+        "image/jpeg"
+      ]
     },
     {
       "id": "media_type",
       "label": "Media type",
       "category": "classification",
       "description": "The media-specific subtype class used for rendering or intake decisions.",
-      "aliases": ["asset_type", "visual_type"],
-      "applies_to": ["media", "source"],
+      "aliases": [
+        "asset_type",
+        "visual_type"
+      ],
+      "applies_to": [
+        "media",
+        "source"
+      ],
       "unit_system": "none",
       "value_schema": {
         "type": "string"
       },
-      "examples": ["image"]
+      "examples": [
+        "image"
+      ]
+    },
+    {
+      "id": "observed_date",
+      "label": "Observed date",
+      "category": "time",
+      "description": "The date on which an observation was made or an incident occurred.",
+      "aliases": [
+        "observed_at_date",
+        "incident_date",
+        "date_observed"
+      ],
+      "applies_to": [
+        "observation"
+      ],
+      "unit_system": "ISO-8601",
+      "value_schema": {
+        "type": "string",
+        "format": "date"
+      },
+      "examples": [
+        "2026-07-07"
+      ]
     }
   ]
 }

@@ -8,6 +8,7 @@ export function normalizeRelationship(raw = {}, context = {}) {
   const index = context.index || 0;
   const id = raw.id || relationshipIdFor(namespace, source, type, target, index);
   const relationship = {
+    ...raw, // Preserve extension metadata; normalize only the fields understood here.
     id,
     source,
     target,
@@ -61,11 +62,23 @@ export function buildAdjacency(nodes, relationships) {
   return byId;
 }
 
+function relationshipBucketsForNode(node, relationships = []) {
+  if (!Array.isArray(relationships) && relationships && typeof relationships === "object") {
+    return {
+      outgoing: asArray(relationships.outgoing),
+      incoming: asArray(relationships.incoming)
+    };
+  }
+  return {
+    outgoing: relationships.filter((relationship) => relationship.source === node.protocolId),
+    incoming: relationships.filter((relationship) => relationship.target === node.protocolId)
+  };
+}
+
 export function nodeToProtocolRecord(node, relationships = []) {
-  const outgoing = relationships.filter((relationship) => relationship.source === node.protocolId);
-  const incoming = relationships.filter((relationship) => relationship.target === node.protocolId);
+  const { outgoing, incoming } = relationshipBucketsForNode(node, relationships);
   const trailNodes = asArray(node.data?.nodes).filter(Boolean);
-  const trailBranches = asArray(node.data?.branches).filter(Boolean);
+  const trailBranches = asArray(node.data?.branches || node.data?.trail_branches).filter(Boolean);
   const preservedFields = { ...(node.data || {}) };
   delete preservedFields.id;
   delete preservedFields.protocol_id;
@@ -92,8 +105,8 @@ export function nodeToProtocolRecord(node, relationships = []) {
     trail_nodes: trailNodes.length ? trailNodes : undefined,
     trail_branches: trailBranches.length ? trailBranches : undefined,
     relationships: [
-      ...outgoing.map((relationship) => ({ id: relationship.id, type: relationship.type, source: relationship.source, target: relationship.target, direction: "outgoing", external: relationship.external || false, target_substrate: relationship.target_substrate })),
-      ...incoming.map((relationship) => ({ id: relationship.id, type: relationship.type, source: relationship.source, target: relationship.target, direction: "incoming", external: relationship.external || false, target_substrate: relationship.target_substrate }))
+      ...outgoing.map((relationship) => ({ ...relationship, id: relationship.id, type: relationship.type, source: relationship.source, target: relationship.target, direction: "outgoing", external: relationship.external || false, target_substrate: relationship.target_substrate })),
+      ...incoming.map((relationship) => ({ ...relationship, id: relationship.id, type: relationship.type, source: relationship.source, target: relationship.target, direction: "incoming", external: relationship.external || false, target_substrate: relationship.target_substrate }))
     ],
     body: node.body,
     source_file: node.relativeFile,

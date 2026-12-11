@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "The README for Examples / Federation Example / Substrate A.",
   "artifact_path": "examples/federation-example/substrate-a/README.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-a/README.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-a/README.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# substrate-a\n\nAn independently authored substrate using namespace `example.researcher_a`.\n\nThis substrate intentionally overlaps with the other example substrate without using identical node IDs.\n",
   "asset_path": "assets/raw/protocol/examples/federation-example/substrate-a/README.md",
   "content_id": "sha256:d9db627e558abdc967856811b9642bcd16013587100ec7b9bbcb19ef194e3e73",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/federation-example/substrate-a/README.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/federation-example/substrate-a/README.md",
     "method": "archive",
     "content_id": "sha256:d9db627e558abdc967856811b9642bcd16013587100ec7b9bbcb19ef194e3e73",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# substrate-a\n\nAn independently authored substrate using namespace `example.researcher_a`.\n\nThis substrate intentionally overlaps with the other example substrate without using identical node IDs.\n"
 }

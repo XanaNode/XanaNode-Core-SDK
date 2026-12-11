@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "The README for Examples / Minimal Substrate / Nodes.",
   "artifact_path": "examples/minimal-substrate/nodes/README.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/README.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/README.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# Nodes\n\nEach file in this directory is a node.\n\nEvery node in this example includes relationship references. This is intentional: the example should demonstrate a connected substrate, not just isolated nodes plus a trail.\n\nThe canonical relationship list lives in `../relationships.json`.\n",
   "asset_path": "assets/raw/protocol/examples/minimal-substrate/nodes/README.md",
   "content_id": "sha256:0df202afb3b63430208f540dfbe058aa491476a214441ceb6f9a380c42782897",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/examples/minimal-substrate/nodes/README.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/examples/minimal-substrate/nodes/README.md",
     "method": "archive",
     "content_id": "sha256:0df202afb3b63430208f540dfbe058aa491476a214441ceb6f9a380c42782897",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# Nodes\n\nEach file in this directory is a node.\n\nEvery node in this example includes relationship references. This is intentional: the example should demonstrate a connected substrate, not just isolated nodes plus a trail.\n\nThe canonical relationship list lives in `../relationships.json`.\n"
 }

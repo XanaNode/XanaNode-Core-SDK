@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A XanaNode proposal covering XNP 0010 Federation Discovery And Trust.",
   "artifact_path": "proposals/XNP-0010-federation-discovery-and-trust.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0010-federation-discovery-and-trust.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0010-federation-discovery-and-trust.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# XNP-0010: Federation Discovery and Trust\n\nStatus: Accepted\n\n## Summary\n\nDefines optional discovery and trust metadata in substrate manifests.\n\n## Decision\n\nSubstrate manifests may include:\n\n- federation inbox\n- federation outbox\n- subscription or feed URL\n- merge report endpoint\n- mapping endpoint\n- signature metadata\n- public key metadata\n- trust scopes\n\nTrust scopes are:\n\n- `local_substrate`\n- `imported_schema`\n- `mapping`\n- `assertion`\n\n## Rationale\n\nGit-backed substrates can federate through repository exchange, but active federation benefits from discoverable update and mapping endpoints. Signatures and public keys provide a path toward verifiable manifests, merge reports, mappings, and assertions.\n",
   "asset_path": "assets/raw/protocol/proposals/XNP-0010-federation-discovery-and-trust.md",
   "content_id": "sha256:7cdebf803484c1de623f59f7a931dd35d7a569c259bfe601bac65e70c6ebe2de",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/proposals/XNP-0010-federation-discovery-and-trust.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/proposals/XNP-0010-federation-discovery-and-trust.md",
     "method": "archive",
     "content_id": "sha256:7cdebf803484c1de623f59f7a931dd35d7a569c259bfe601bac65e70c6ebe2de",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# XNP-0010: Federation Discovery and Trust\n\nStatus: Accepted\n\n## Summary\n\nDefines optional discovery and trust metadata in substrate manifests.\n\n## Decision\n\nSubstrate manifests may include:\n\n- federation inbox\n- federation outbox\n- subscription or feed URL\n- merge report endpoint\n- mapping endpoint\n- signature metadata\n- public key metadata\n- trust scopes\n\nTrust scopes are:\n\n- `local_substrate`\n- `imported_schema`\n- `mapping`\n- `assertion`\n\n## Rationale\n\nGit-backed substrates can federate through repository exchange, but active federation benefits from discoverable update and mapping endpoints. Signatures and public keys provide a path toward verifiable manifests, merge reports, mappings, and assertions.\n"
 }

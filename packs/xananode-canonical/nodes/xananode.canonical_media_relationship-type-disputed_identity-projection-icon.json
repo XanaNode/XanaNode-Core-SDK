@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/disputed_identity.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/disputed_identity.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/disputed_identity.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the disputed_identity relationship type.",
   "relationships": [],
   "content_id": "sha256:89ae70191eb853c364afd182449b293890ae69135a79e0864354d2113208020a",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/disputed_identity.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/disputed_identity.svg",
     "method": "archive",
     "content_id": "sha256:89ae70191eb853c364afd182449b293890ae69135a79e0864354d2113208020a",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Disputed identity Relationship Projection Icon"
 }

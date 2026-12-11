@@ -17,5 +17,6 @@
   "color": "#fde68a",
   "inverse_color": "#facc15",
   "line_style": "dashed",
-  "inverse_line_style": "solid"
+  "inverse_line_style": "solid",
+  "directionality": "asymmetric"
 }

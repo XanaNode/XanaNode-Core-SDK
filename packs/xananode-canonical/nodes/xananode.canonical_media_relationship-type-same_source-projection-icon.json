@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/same_source.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/same_source.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/same_source.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the same_source relationship type.",
   "relationships": [],
   "content_id": "sha256:477baf5fc920f8acbfe728c7f881a61816ef21495d6d008833286128833ea189",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/same_source.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/same_source.svg",
     "method": "archive",
     "content_id": "sha256:477baf5fc920f8acbfe728c7f881a61816ef21495d6d008833286128833ea189",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Same source Relationship Projection Icon"
 }

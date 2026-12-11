@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/uncertainty.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/uncertainty.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/uncertainty.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the uncertainty relationship category.",
   "relationships": [],
   "content_id": "sha256:aed34d9069335b325a5d2caa1c4ee3823a9f4b09f9f7a85cd62a031df8a19ba1",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/uncertainty.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/uncertainty.svg",
     "method": "archive",
     "content_id": "sha256:aed34d9069335b325a5d2caa1c4ee3823a9f4b09f9f7a85cd62a031df8a19ba1",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "uncertainty Relationship Category Projection Icon"
 }

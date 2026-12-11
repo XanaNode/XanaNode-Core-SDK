@@ -5,6 +5,6 @@
   "subtype": "architectural_claim",
   "importance": 5,
   "summary": "The major XanaNode layers are published as their own substrate sources, so the stack records federation in live substrate targets rather than only describing it in prose.",
-  "content": "Protocol, Core, Workspace, Studio, Mobile, and Hugo each publish or point to their own substrate source. The canonical substrate can therefore link to real substrate targets for the stack, not only to prose about the stack. This is a stronger proof than a diagram alone because each layer is addressable, versionable, and independently federatable.",
-  "relationships": []
+  "relationships": [],
+  "body": "Protocol, Core, Workspace, Studio, Mobile, and Hugo each publish or point to their own substrate source. The canonical substrate can therefore link to real substrate targets for the stack, not only to prose about the stack. This is a stronger proof than a diagram alone because each layer is addressable, versionable, and independently federatable."
 }

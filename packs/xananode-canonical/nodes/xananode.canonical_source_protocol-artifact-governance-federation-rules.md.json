@@ -6,21 +6,21 @@
   "importance": 3,
   "summary": "A governance document covering Federation Rules.",
   "artifact_path": "governance/federation-rules.md",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/governance/federation-rules.md",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/governance/federation-rules.md",
   "media_type": "document",
   "mime_type": "text/markdown",
   "asset_role": "canonical_raw_source",
   "rights_status": "CC-BY-4.0",
   "relationships": [],
-  "content": "# Federation Rules\n\nFederation connects independently authored substrates without forcing one source of truth.\n\nA federation process should:\n\n1. Load each substrate manifest.\n2. Resolve each substrate's Git repository metadata.\n3. Validate each substrate against declared schemas.\n4. Preserve original node IDs and namespaces.\n5. Detect likely overlaps.\n6. Generate mapping relationships.\n7. Preserve conflicts and uncertainty.\n8. Avoid destructive merging.\n\nFederation should create more knowledge, not erase local context.\n\n## Never Collapse by Default\n\nTwo nodes that look similar should not automatically become one node.\n\nPrefer:\n\n- `same_entity`\n- `possible_match`\n- `disputed_identity`\n- `equivalent_to`\n\ndepending on confidence and review status.\n",
   "asset_path": "assets/raw/protocol/governance/federation-rules.md",
   "content_id": "sha256:a9f33cdd2a8eea27097f01a0dedfbb1659a81c2f3bb4094053f3544cd703fd23",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/governance/federation-rules.md",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/governance/federation-rules.md",
     "method": "archive",
     "content_id": "sha256:a9f33cdd2a8eea27097f01a0dedfbb1659a81c2f3bb4094053f3544cd703fd23",
     "rights_status": "CC-BY-4.0",
     "tool": "@xananode/core"
-  }
+  },
+  "body": "# Federation Rules\n\nFederation connects independently authored substrates without forcing one source of truth.\n\nA federation process should:\n\n1. Load each substrate manifest.\n2. Resolve each substrate's Git repository metadata.\n3. Validate each substrate against declared schemas.\n4. Preserve original node IDs and namespaces.\n5. Detect likely overlaps.\n6. Generate mapping relationships.\n7. Preserve conflicts and uncertainty.\n8. Avoid destructive merging.\n\nFederation should create more knowledge, not erase local context.\n\n## Never Collapse by Default\n\nTwo nodes that look similar should not automatically become one node.\n\nPrefer:\n\n- `same_entity`\n- `possible_match`\n- `disputed_identity`\n- `equivalent_to`\n\ndepending on confidence and review status.\n"
 }

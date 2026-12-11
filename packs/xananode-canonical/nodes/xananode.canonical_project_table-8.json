@@ -1,0 +1,18 @@
+{
+  "id": "xananode.canonical:project/table-8",
+  "type": "project",
+  "title": "Table 8 authoring substrate",
+  "importance": 4,
+  "subtype": "ecosystem_component",
+  "summary": "A real creative-authoring workload exercised through Scribe. Chapters, prior revisions, planning and story relationships share a substrate. This catalog includes only the project role and relative location; no manuscript text or private notes are bundled.",
+  "body": "A real creative-authoring workload exercised through Scribe. Chapters, prior revisions, planning and story relationships share a substrate. This catalog includes only the project role and relative location; no manuscript text or private notes are bundled.\n\nImplementation status: implemented. Local availability: present. Reviewed: 2026-12-10.",
+  "implementation_status": "implemented",
+  "local_availability": "present",
+  "ecosystem_category": "private_project",
+  "workspace_path": "projects/table-8",
+  "evidence_paths": [
+    "XanaNode-Scribe/writing.mjs"
+  ],
+  "reviewed_at": "2026-12-10",
+  "relationships": []
+}

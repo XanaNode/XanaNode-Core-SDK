@@ -9,16 +9,16 @@
   "version": "0.1.0",
   "schema_path": "../schemas/substrate-manifest.schema.json",
   "artifact_path": "",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/substrate-manifest.schema.json",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/substrate-manifest.schema.json",
   "relationships": [],
   "asset_path": "assets/raw/protocol/schemas/substrate-manifest.schema.json",
   "asset_role": "canonical_raw_source",
   "content_id": "sha256:ed1bb5aa0ff4ec9b6f4c4bed4ac2e25883e96dcd586a1b4a5e74c1b78e80cb48",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/schemas/substrate-manifest.schema.json",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/schemas/substrate-manifest.schema.json",
     "method": "archive",
-    "content_id": "sha256:70f06fa47eb996155b18c459e50ee9389d1d1501557f3320364fe06100acc592",
+    "content_id": "sha256:1859c97d26c53bdd297c0fe55170515cf1f66996c9ab3c2b92e4486f7845bfa6",
     "rights_status": "canonical-public",
     "tool": "@xananode/core"
   }

@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/node-types/question.svg",
   "asset_role": "node_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/question.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/question.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the question node type.",
   "relationships": [],
   "content_id": "sha256:423bf4ce6fba2d5c5474c4b7dfd76c92ef547ee0238ef0278e9b97e77245f425",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/question.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/question.svg",
     "method": "archive",
     "content_id": "sha256:423bf4ce6fba2d5c5474c4b7dfd76c92ef547ee0238ef0278e9b97e77245f425",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Question Projection Icon"
 }

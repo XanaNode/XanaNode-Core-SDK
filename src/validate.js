@@ -39,6 +39,18 @@ function latestSchemaFile(schemaDir, prefix) {
   return files.at(-1);
 }
 
+/**
+ * A versioned fragment tumbler must satisfy the Protocol spec:
+ *   <namespace>:<kind>/<id>@<source-version-id>#fragment/<fragment-id>@<fragment-version-id>
+ * i.e. it contains "@", "#fragment/", and the portion after "#fragment/" has exactly one "@".
+ */
+function isVersionedFragmentTumbler(value) {
+  if (typeof value !== "string") return false;
+  if (!value.includes("@") || !value.includes("#fragment/")) return false;
+  const afterFragment = value.split("#fragment/")[1] ?? "";
+  return afterFragment.split("@").length - 1 === 1;
+}
+
 export function validateWithSchema(value, schema, label = "value") {
   const ajv = createAjv();
   const validate = ajv.compile(schema);
@@ -100,6 +112,43 @@ export function validateSubstrateArtifacts(substrate, options = {}) {
     }
     if (!relationship.external && relationship.target && !nodeIds.has(relationship.target)) {
       warnings.push({ kind: "missing_target_node", relationship: relationship.id, target: relationship.target });
+    }
+    if (relationship.type === "transcludes") {
+      if (!isVersionedFragmentTumbler(relationship.tumbler)) {
+        errors.push({
+          kind: "invalid_transcludes_tumbler",
+          relationship: relationship.id,
+          message: "transcludes relationship must carry a versioned fragment tumbler: <ns>:<kind>/<id>@<source-ver>#fragment/<frag-id>@<frag-ver>",
+        });
+      }
+    }
+  }
+
+  for (const node of substrate.protocolNodes || []) {
+    if (node.type === "fragment") {
+      const tumbler = node.tumbler ?? "";
+      if (!isVersionedFragmentTumbler(tumbler)) {
+        errors.push({
+          kind: "invalid_fragment_tumbler",
+          node: node.id,
+          message: "fragment tumbler must be a versioned address: <ns>:<kind>/<id>@<source-ver>#fragment/<frag-id>@<frag-ver>",
+        });
+      } else {
+        if (node.source_version_id && !tumbler.includes(node.source_version_id)) {
+          errors.push({
+            kind: "fragment_tumbler_missing_source_version",
+            node: node.id,
+            message: `fragment tumbler must include source_version_id: ${node.source_version_id}`,
+          });
+        }
+        if (node.version_id && !tumbler.includes(node.version_id)) {
+          errors.push({
+            kind: "fragment_tumbler_missing_fragment_version",
+            node: node.id,
+            message: `fragment tumbler must include fragment version_id: ${node.version_id}`,
+          });
+        }
+      }
     }
   }
 

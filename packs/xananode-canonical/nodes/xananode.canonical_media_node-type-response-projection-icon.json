@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/node-types/response.svg",
   "asset_role": "node_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/response.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/response.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the response node type.",
   "relationships": [],
   "content_id": "sha256:10c2d0181fec2eef6c1cacbba01e926ce7ca0ac8cf303567ca01e4496e7ca75d",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/node-types/response.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/node-types/response.svg",
     "method": "archive",
     "content_id": "sha256:10c2d0181fec2eef6c1cacbba01e926ce7ca0ac8cf303567ca01e4496e7ca75d",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Response Projection Icon"
 }

@@ -1,0 +1,27 @@
+{
+  "id": "xananode.canonical:schema/property-observed_date",
+  "title": "Observed date",
+  "type": "schema",
+  "subtype": "property_registry_entry",
+  "importance": 4,
+  "summary": "The date on which an observation was made or an incident occurred.",
+  "registry_type": "observed_date",
+  "category": "time",
+  "aliases": [
+    "observed_at_date",
+    "incident_date",
+    "date_observed"
+  ],
+  "applies_to": [
+    "observation"
+  ],
+  "unit_system": "ISO-8601",
+  "value_schema": {
+    "type": "string",
+    "format": "date"
+  },
+  "examples": [
+    "2026-07-07"
+  ],
+  "relationships": []
+}

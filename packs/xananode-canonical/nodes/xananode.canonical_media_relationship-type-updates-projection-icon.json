@@ -1,0 +1,25 @@
+{
+  "id": "xananode.canonical:media/relationship-type-updates-projection-icon",
+  "title": "Updates Relationship Projection Icon",
+  "type": "media",
+  "subtype": "projection_icon",
+  "media_type": "image",
+  "mime_type": "image/svg+xml",
+  "asset_path": "assets/projection/relationship-types/updates.svg",
+  "asset_role": "relationship_type_projection_icon",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/updates.svg",
+  "rights_status": "open-source",
+  "importance": 3,
+  "summary": "The canonical projection icon for the updates relationship type.",
+  "relationships": [],
+  "content_id": "sha256:22f95423c904346e8eef72452a638d215346a724cf51f0ef4d54b56df32b8d68",
+  "source_snapshot": {
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/updates.svg",
+    "method": "archive",
+    "content_id": "sha256:22f95423c904346e8eef72452a638d215346a724cf51f0ef4d54b56df32b8d68",
+    "rights_status": "open-source",
+    "tool": "@xananode/core"
+  },
+  "alt": "Updates Relationship Projection Icon"
+}

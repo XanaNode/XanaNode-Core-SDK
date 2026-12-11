@@ -5,8 +5,8 @@
   "subtype": "git_repository",
   "importance": 4,
   "summary": "Public Git repository for XanaNode Mobile.",
-  "source_url": "https://github.com/kingc95/XanaNode-Mobile",
-  "repository": "kingc95/XanaNode-Mobile",
+  "source_url": "https://github.com/XanaNode/XanaNode-Mobile",
+  "repository": "XanaNode/XanaNode-Mobile",
   "rights_status": "external",
   "relationships": []
 }

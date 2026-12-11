@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-types/popularized.svg",
   "asset_role": "relationship_type_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/popularized.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/popularized.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the popularized relationship type.",
   "relationships": [],
   "content_id": "sha256:b703638f3444b51c08659e599ba8c8d4c560461860c23cb01ed3a8532bfc3a21",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-types/popularized.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-types/popularized.svg",
     "method": "archive",
     "content_id": "sha256:b703638f3444b51c08659e599ba8c8d4c560461860c23cb01ed3a8532bfc3a21",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "Popularized Relationship Projection Icon"
 }

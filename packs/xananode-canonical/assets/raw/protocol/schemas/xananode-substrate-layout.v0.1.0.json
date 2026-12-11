@@ -48,6 +48,14 @@
       "tools_must_preserve": true
     },
     {
+      "path": "projections/graph-views/*.json",
+      "role": "portable_graph_projections",
+      "kind": "glob",
+      "format": "json",
+      "description": "Named, portable graph-view records containing presentation scope, viewport, and authored node coordinates. They must not change node or relationship semantics.",
+      "tools_must_preserve": true
+    },
+    {
       "path": "schemas/*.json",
       "role": "local_schema_extensions",
       "kind": "glob",

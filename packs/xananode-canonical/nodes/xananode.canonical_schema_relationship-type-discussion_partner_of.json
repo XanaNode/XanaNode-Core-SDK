@@ -17,5 +17,6 @@
   "derived_inverse": true,
   "default_weight": 3,
   "default_visibility": "secondary",
-  "relationships": []
+  "relationships": [],
+  "directionality": "asymmetric"
 }

@@ -1,0 +1,19 @@
+{
+  "id": "xananode.canonical:project/xananode-augment",
+  "type": "project",
+  "title": "XanaNode Augment",
+  "importance": 4,
+  "subtype": "ecosystem_component",
+  "summary": "Source intake and assisted structuring with headless service, CLI, web and desktop clients. Candidate entities, fragments and relationships remain reviewable. Documented local deterministic extraction supports text, URL, PDF, EPUB, DOCX and public GitHub inputs; this is not a claim every ingestion path was tested in this review.",
+  "body": "Source intake and assisted structuring with headless service, CLI, web and desktop clients. Candidate entities, fragments and relationships remain reviewable. Documented local deterministic extraction supports text, URL, PDF, EPUB, DOCX and public GitHub inputs; this is not a claim every ingestion path was tested in this review.\n\nImplementation status: implemented_source. Local availability: present. Reviewed: 2026-12-10.",
+  "implementation_status": "implemented_source",
+  "local_availability": "present",
+  "ecosystem_category": "application",
+  "workspace_path": "XanaNode-Augment",
+  "evidence_paths": [
+    "XanaNode-Augment/README.md",
+    "XanaNode-Augment/package.json"
+  ],
+  "reviewed_at": "2026-12-10",
+  "relationships": []
+}

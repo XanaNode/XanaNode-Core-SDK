@@ -7,18 +7,19 @@
   "mime_type": "image/svg+xml",
   "asset_path": "assets/projection/relationship-categories/temporal.svg",
   "asset_role": "relationship_category_projection_icon",
-  "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/temporal.svg",
+  "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/temporal.svg",
   "rights_status": "open-source",
   "importance": 3,
   "summary": "The canonical projection icon for the temporal relationship category.",
   "relationships": [],
   "content_id": "sha256:ba47c9bd720072a19d36ead5dbbffeee32836c0811f8fb286f7c608336d108cd",
   "source_snapshot": {
-    "captured_at": "2026-06-30T05:09:31.104Z",
-    "source_url": "https://github.com/kingc95/XanaNode-Protocol/blob/main/media/projection/relationship-categories/temporal.svg",
+    "captured_at": "2026-12-11T05:01:05.214Z",
+    "source_url": "https://github.com/XanaNode/XanaNode/blob/main/media/projection/relationship-categories/temporal.svg",
     "method": "archive",
     "content_id": "sha256:ba47c9bd720072a19d36ead5dbbffeee32836c0811f8fb286f7c608336d108cd",
     "rights_status": "open-source",
     "tool": "@xananode/core"
-  }
+  },
+  "alt": "temporal Relationship Category Projection Icon"
 }

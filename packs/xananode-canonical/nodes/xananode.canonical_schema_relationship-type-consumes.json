@@ -1,0 +1,21 @@
+{
+  "id": "xananode.canonical:schema/relationship-type-consumes",
+  "title": "Consumes",
+  "type": "schema",
+  "subtype": "relationship_type_schema",
+  "importance": 5,
+  "summary": "The source process, component, or workflow takes the target artifact, resource, message, or input as part of its operation.",
+  "version": "0.5.1",
+  "registry_type": "consumes",
+  "registry_namespace": "xananode",
+  "category": "execution",
+  "directionality": "asymmetric",
+  "inverse": "consumed_by",
+  "color": "#0891b2",
+  "inverse_color": "#67e8f9",
+  "line_style": "solid",
+  "inverse_line_style": "dashed",
+  "default_weight": 4,
+  "default_visibility": "primary",
+  "relationships": []
+}
